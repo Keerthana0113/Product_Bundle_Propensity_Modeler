@@ -2,14 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-navy-primary: #101B36;
+  --color-navy-deep: #0A1226;
+  --color-navy-secondary: #19294A;
+  --color-accent-violet: #7665E8;
+  --color-electric-blue: #4B83F5;
+  --color-bg: #F5F7FC;
+  --color-surface: #FFFFFF;
+  --color-text-main: #18233B;
+  --color-text-secondary: #758198;
+  --color-success: #16A36A;
+  --color-border: #E5EAF3;
+}
+
 @layer base {
+  html,
   body {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    color: #0a1122;
-    background-color: #f8fafc;
+    color: var(--color-text-main);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Manrope", "Inter", system-ui, sans-serif;
   }
 }
 
 .card-shadow {
-  box-shadow: 0 1px 3px rgba(10, 17, 34, 0.06), 0 4px 14px rgba(10, 17, 34, 0.04);
+  box-shadow: 0 1px 2px rgba(16, 27, 54, 0.04), 0 6px 20px rgba(16, 27, 54, 0.045);
+}
+
+.card-shadow-hover {
+  box-shadow: 0 4px 12px rgba(16, 27, 54, 0.06), 0 14px 30px rgba(16, 27, 54, 0.08);
 }

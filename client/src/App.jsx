@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import AIAssistantDrawer from "./components/AIAssistantDrawer";
-import Footer from "./components/Footer";
-import Navbar from "./components/Navbar";
+import PremiumFooter from "./components/PremiumFooter";
+import PremiumNavbar from "./components/PremiumNavbar";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { CartProvider } from "./context/CartContext";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
@@ -17,7 +17,7 @@ import ProductsPage from "./pages/ProductsPage";
 
 function ProtectedRoute({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="p-12 text-center text-sm text-slate-500">Loading session...</div>;
+  if (loading) return <div className="p-12 text-center text-sm text-[#758198]">Loading session...</div>;
   if (!user) return <Navigate to="/login" replace />;
   if (adminOnly && user.role !== "admin") return <Navigate to="/" replace />;
   return children;
@@ -28,8 +28,8 @@ function AppShell() {
   const [activeProduct, setActiveProduct] = useState(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Navbar onOpenAI={() => setAiOpen(true)} />
+    <div className="min-h-screen flex flex-col bg-[#F5F7FC] text-[#18233B]">
+      <PremiumNavbar onOpenAI={() => setAiOpen(true)} />
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage onOpenAI={() => setAiOpen(true)} />} />
@@ -90,9 +90,10 @@ function AppShell() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <Footer />
+      <PremiumFooter />
       <AIAssistantDrawer
         open={aiOpen}
+        onOpen={() => setAiOpen(true)}
         onClose={() => setAiOpen(false)}
         activeProduct={activeProduct}
       />

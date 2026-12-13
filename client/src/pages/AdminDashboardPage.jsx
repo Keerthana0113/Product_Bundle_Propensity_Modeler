@@ -27,13 +27,14 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import ProductImage from "../components/ProductImage";
 import api from "../services/api";
 
 const TABS = [
   { id: "overview", label: "Overview", Icon: Activity },
-  { id: "dataset", label: "Dataset & EDA", Icon: Database },
+  { id: "dataset", label: "EDA & Dataset", Icon: Database },
   { id: "fpgrowth", label: "FP-Growth", Icon: Layers },
-  { id: "ml", label: "ML Regression", Icon: Brain },
+  { id: "ml", label: "Linear Regression", Icon: Brain },
   { id: "rag", label: "RAG & AI", Icon: Bot },
   { id: "products", label: "Products", Icon: Package },
   { id: "orders", label: "Orders", Icon: ShoppingBag },
@@ -64,26 +65,22 @@ export default function AdminDashboardPage() {
   const [bannerMsg, setBannerMsg] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // FP-Growth form
   const [fpConfig, setFpConfig] = useState({ min_support: 0.01, min_confidence: 0.25, max_len: 4 });
-
-  // Dataset upload
   const [datasetFile, setDatasetFile] = useState(null);
-
-  // RAG test query
   const [ragQuery, setRagQuery] = useState("Which products pair best with heart t-light holder?");
   const [ragResults, setRagResults] = useState([]);
-
-  // New Product modal/form
   const [newProd, setNewProd] = useState({
     stockCode: "",
     name: "",
     price: "",
     categoryName: "Home Decor & Lighting",
     stock: 100,
+    imageUrl: "",
     description: "",
   });
   const [prodSearch, setProdSearch] = useState("");
+  const [editingImageId, setEditingImageId] = useState(null);
+  const [editingImageUrl, setEditingImageUrl] = useState("");
 
   const notify = (msg) => {
     setBannerMsg(msg);
@@ -102,7 +99,7 @@ export default function AdminDashboardPage() {
           api.get("/ml/metrics"),
           api.get("/ml/predictions?limit=60"),
           api.get("/rag/status"),
-          api.get("/products?limit=50"),
+          api.get("/products?limit=60"),
           api.get("/orders"),
         ]);
 
@@ -132,9 +129,7 @@ export default function AdminDashboardPage() {
     try {
       const fd = new FormData();
       fd.append("file", datasetFile);
-      await api.post("/dataset/upload", fd, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      await api.post("/dataset/upload", fd, { headers: { "Content-Type": "multipart/form-data" } });
       notify("Dataset uploaded, EDA generated, and catalog synced!");
       await loadAll();
     } catch (err) {
@@ -149,9 +144,7 @@ export default function AdminDashboardPage() {
     setBusy(true);
     try {
       const res = await api.post("/fp-growth/run", fpConfig);
-      notify(
-        `FP-Growth completed: ${res.data.frequent_itemsets_count} itemsets, ${res.data.association_rules_count} rules.`
-      );
+      notify(`FP-Growth completed: ${res.data.frequent_itemsets_count} itemsets, ${res.data.association_rules_count} rules.`);
       await loadAll();
     } catch (err) {
       notify(`FP-Growth failed: ${err.response?.data?.message || err.message}`);
@@ -197,7 +190,15 @@ export default function AdminDashboardPage() {
     setBusy(true);
     try {
       await api.post("/products", { ...newProd, price: Number(newProd.price), stock: Number(newProd.stock) });
-      setNewProd({ stockCode: "", name: "", price: "", categoryName: "Home Decor & Lighting", stock: 100, description: "" });
+      setNewProd({
+        stockCode: "",
+        name: "",
+        price: "",
+        categoryName: "Home Decor & Lighting",
+        stock: 100,
+        imageUrl: "",
+        description: "",
+      });
       notify("Product created in MongoDB!");
       await loadAll();
     } catch (err) {
@@ -211,10 +212,16 @@ export default function AdminDashboardPage() {
     if (!file) return;
     const fd = new FormData();
     fd.append("image", file);
-    await api.post(`/products/${prodId}/image`, fd, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+    await api.post(`/products/${prodId}/image`, fd, { headers: { "Content-Type": "multipart/form-data" } });
     notify("Product image uploaded!");
+    await loadAll();
+  };
+
+  const handleSaveImageUrl = async (prodId) => {
+    await api.put(`/products/${prodId}`, { imageUrl: editingImageUrl.trim() });
+    setEditingImageId(null);
+    setEditingImageUrl("");
+    notify("Product image URL updated!");
     await loadAll();
   };
 
@@ -246,33 +253,33 @@ export default function AdminDashboardPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-navy-900">Admin Control & ML Operations Console</h1>
-          <p className="text-sm text-slate-500">
-            Live MongoDB metrics, dataset ingestion, FP-Growth tuning, Linear Regression & FAISS RAG management
-          </p>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#7665E8]">Business & ML Intelligence</span>
+          <h1 className="text-2xl font-extrabold text-[#101B36]">BundleIQ Admin Console</h1>
         </div>
         <button
+          type="button"
           onClick={loadAll}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-navy-800 hover:border-brand-500"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#E5EAF3] text-sm font-semibold text-[#101B36] hover:border-[#7665E8]"
         >
-          <RefreshCw className="w-4 h-4" /> Refresh All
+          <RefreshCw className="w-4 h-4" /> Refresh Data
         </button>
       </div>
 
       {bannerMsg && (
-        <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-sm font-semibold">
+        <div className="p-3.5 rounded-xl bg-[#F2F0FD] border border-[#7665E8]/30 text-[#101B36] text-sm font-semibold">
           {bannerMsg}
         </div>
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 card-shadow">
+      <div className="flex flex-wrap gap-1.5 bg-white p-2 rounded-2xl border border-[#E5EAF3] card-shadow">
         {TABS.map(({ id, label, Icon }) => (
           <button
             key={id}
+            type="button"
             onClick={() => setTab(id)}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-              tab === id ? "bg-navy-900 text-white" : "text-slate-600 hover:bg-slate-100"
+              tab === id ? "bg-[#101B36] text-white" : "text-[#758198] hover:bg-[#F5F7FC] hover:text-[#101B36]"
             }`}
           >
             <Icon className="w-4 h-4" />
@@ -286,58 +293,64 @@ export default function AdminDashboardPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {[
-              { label: "Total Users", value: overview.kpis.totalUsers },
               { label: "Total Products", value: overview.kpis.totalProducts },
               { label: "Total Orders", value: overview.kpis.totalOrders },
+              { label: "Total Customers & Users", value: overview.kpis.totalUsers },
               { label: "Order Revenue", value: `£${overview.kpis.totalRevenue.toLocaleString()}` },
               { label: "Association Rules", value: overview.kpis.totalAssociationRules },
-              { label: "Avg Order Value", value: `£${overview.kpis.avgOrderValue}` },
+              {
+                label: "Model Training",
+                value: overview.latestTraining?.status ? overview.latestTraining.status.toUpperCase() : "READY",
+              },
             ].map((k) => (
-              <div key={k.label} className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
-                <div className="text-xs font-semibold text-slate-500">{k.label}</div>
-                <div className="text-2xl font-extrabold text-navy-900 mt-1">{k.value}</div>
+              <div key={k.label} className="bg-white rounded-2xl border border-[#E5EAF3] p-4 card-shadow">
+                <div className="text-xs font-semibold text-[#758198]">{k.label}</div>
+                <div className="text-2xl font-extrabold text-[#101B36] mt-1">{k.value}</div>
               </div>
             ))}
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
-              <h3 className="font-bold text-navy-900 mb-4">Orders by Status</h3>
+            <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow">
+              <h3 className="font-bold text-[#101B36] mb-4">Order Status Breakdown</h3>
               {overview.orderStatusBreakdown?.length > 0 ? (
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={overview.orderStatusBreakdown}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E5EAF3" />
                       <XAxis dataKey="status" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} />
                       <Tooltip />
-                      <Bar dataKey="count" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="count" fill="#7665E8" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               ) : (
-                <div className="h-48 flex items-center justify-center text-sm text-slate-400">
-                  No customer orders placed yet.
+                <div className="h-48 flex items-center justify-center text-sm text-[#758198]">
+                  No orders placed yet.
                 </div>
               )}
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-4">
-              <h3 className="font-bold text-navy-900">Active Pipeline Summary</h3>
+            <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-4">
+              <h3 className="font-bold text-[#101B36]">ML & Dataset Telemetry</h3>
               <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-1">
-                  <div className="font-bold text-slate-500 uppercase">Dataset</div>
-                  <div className="font-bold text-navy-900">{overview.latestDataset?.fileName || "online_retail_II.xlsx"}</div>
+                <div className="bg-[#F5F7FC] rounded-xl p-4 border border-[#E5EAF3] space-y-1">
+                  <div className="font-bold text-[#758198] uppercase">Active Dataset</div>
+                  <div className="font-bold text-[#101B36]">{overview.latestDataset?.fileName || "online_retail_II.xlsx"}</div>
                   <div>Raw Rows: {overview.latestDataset?.rawRows?.toLocaleString() || "—"}</div>
                   <div>Cleaned Rows: {overview.latestDataset?.cleanedRows?.toLocaleString() || "—"}</div>
                 </div>
-                <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-1">
-                  <div className="font-bold text-slate-500 uppercase">Linear Regression</div>
-                  <div className="font-bold text-navy-900">R² = {mlMetrics?.r2_score ?? overview.latestTraining?.r2Score ?? "—"}</div>
+                <div className="bg-[#F5F7FC] rounded-xl p-4 border border-[#E5EAF3] space-y-1">
+                  <div className="font-bold text-[#758198] uppercase">Regression Fit</div>
+                  <div className="font-bold text-[#101B36]">R² = {mlMetrics?.r2_score ?? overview.latestTraining?.r2Score ?? "—"}</div>
                   <div>MAE = {mlMetrics?.mae ?? overview.latestTraining?.mae ?? "—"}</div>
                   <div>RMSE = {mlMetrics?.rmse ?? overview.latestTraining?.rmse ?? "—"}</div>
                 </div>
               </div>
+              <p className="text-[11px] text-[#758198]">
+                Note: R² is a regression goodness-of-fit metric measuring variance explained in bundle order revenue, not classification accuracy.
+              </p>
             </div>
           </div>
         </div>
@@ -347,60 +360,60 @@ export default function AdminDashboardPage() {
       {tab === "dataset" && (
         <div className="space-y-6">
           <div className="grid lg:grid-cols-12 gap-6">
-            <form onSubmit={handleDatasetUpload} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-4">
-              <h3 className="font-bold text-navy-900 flex items-center gap-2">
-                <Upload className="w-4 h-4 text-brand-600" /> Upload New Retail Dataset (CSV / Excel)
+            <form onSubmit={handleDatasetUpload} className="lg:col-span-5 bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-4">
+              <h3 className="font-bold text-[#101B36] flex items-center gap-2">
+                <Upload className="w-4 h-4 text-[#7665E8]" /> Upload Retail Dataset (CSV / Excel)
               </h3>
               <input
                 type="file"
                 accept=".csv,.xlsx,.xls"
                 onChange={(e) => setDatasetFile(e.target.files?.[0] || null)}
-                className="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-brand-50 file:text-brand-700 file:font-semibold"
+                className="block w-full text-xs text-[#758198] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[#F2F0FD] file:text-[#7665E8] file:font-semibold"
               />
               <div className="flex flex-wrap gap-2">
                 <button
                   type="submit"
                   disabled={!datasetFile || busy}
-                  className="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 disabled:opacity-50"
+                  className="px-4 py-2.5 rounded-xl bg-[#7665E8] text-white text-xs font-bold hover:bg-[#6351DF] disabled:opacity-50"
                 >
                   {busy ? "Processing..." : "Upload & Run EDA + Cleaning"}
                 </button>
                 <a
                   href="/api/dataset/download-cleaned"
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 text-navy-800 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-slate-200"
+                  className="px-4 py-2.5 rounded-xl bg-[#F5F7FC] border border-[#E5EAF3] text-[#101B36] text-xs font-bold inline-flex items-center gap-1.5 hover:border-[#7665E8]"
                 >
                   <Download className="w-3.5 h-3.5" /> Download Cleaned CSV
                 </a>
               </div>
             </form>
 
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-3">
-              <h3 className="font-bold text-navy-900">Preprocessing & Dataset Summary</h3>
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-3">
+              <h3 className="font-bold text-[#101B36]">Preprocessing & Dataset Summary</h3>
               {summary?.preprocessing ? (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="bg-slate-50 p-3 rounded-xl">
-                    <div className="text-slate-500">Raw Rows</div>
-                    <div className="font-extrabold text-navy-900 text-base">{summary.preprocessing.raw_rows.toLocaleString()}</div>
+                  <div className="bg-[#F5F7FC] p-3 rounded-xl border border-[#E5EAF3]">
+                    <div className="text-[#758198]">Raw Rows</div>
+                    <div className="font-extrabold text-[#101B36] text-base">{summary.preprocessing.raw_rows.toLocaleString()}</div>
                   </div>
-                  <div className="bg-slate-50 p-3 rounded-xl">
-                    <div className="text-slate-500">Cleaned Rows</div>
-                    <div className="font-extrabold text-emerald-700 text-base">{summary.preprocessing.cleaned_rows.toLocaleString()}</div>
+                  <div className="bg-[#F5F7FC] p-3 rounded-xl border border-[#E5EAF3]">
+                    <div className="text-[#758198]">Cleaned Rows</div>
+                    <div className="font-extrabold text-[#16A36A] text-base">{summary.preprocessing.cleaned_rows.toLocaleString()}</div>
                   </div>
-                  <div className="bg-slate-50 p-3 rounded-xl">
-                    <div className="text-slate-500">Valid Orders</div>
-                    <div className="font-extrabold text-navy-900 text-base">{summary.preprocessing.cleaned_summary.unique_transactions.toLocaleString()}</div>
+                  <div className="bg-[#F5F7FC] p-3 rounded-xl border border-[#E5EAF3]">
+                    <div className="text-[#758198]">Valid Orders</div>
+                    <div className="font-extrabold text-[#101B36] text-base">{summary.preprocessing.cleaned_summary.unique_transactions.toLocaleString()}</div>
                   </div>
-                  <div className="bg-slate-50 p-3 rounded-xl">
-                    <div className="text-slate-500">Unique Products</div>
-                    <div className="font-extrabold text-brand-600 text-base">{summary.preprocessing.cleaned_summary.unique_products.toLocaleString()}</div>
+                  <div className="bg-[#F5F7FC] p-3 rounded-xl border border-[#E5EAF3]">
+                    <div className="text-[#758198]">Unique Products</div>
+                    <div className="font-extrabold text-[#7665E8] text-base">{summary.preprocessing.cleaned_summary.unique_products.toLocaleString()}</div>
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-slate-500">No preprocessing summary loaded.</p>
+                <p className="text-sm text-[#758198]">No preprocessing summary loaded.</p>
               )}
               {summary?.metadata?.column_mapping && (
-                <div className="text-xs text-slate-600 pt-1">
-                  <strong>Auto-Detected Column Mapping:</strong>{" "}
+                <div className="text-xs text-[#758198] pt-1">
+                  <strong className="text-[#18233B]">Detected Column Mapping:</strong>{" "}
                   {Object.entries(summary.metadata.column_mapping)
                     .filter(([, v]) => v)
                     .map(([k, v]) => `${k}←${v}`)
@@ -413,31 +426,31 @@ export default function AdminDashboardPage() {
           {eda && (
             <>
               <div className="grid lg:grid-cols-2 gap-6">
-                <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
-                  <h3 className="font-bold text-navy-900 mb-3">Monthly Revenue Trend (EDA)</h3>
+                <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow">
+                  <h3 className="font-bold text-[#101B36] mb-3">Monthly Revenue Trend (EDA)</h3>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={eda.monthly_trends || []}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E5EAF3" />
                         <XAxis dataKey="month" tick={{ fontSize: 10 }} />
                         <YAxis tick={{ fontSize: 10 }} />
                         <Tooltip />
-                        <Line type="monotone" dataKey="revenue" stroke="#4f46e5" strokeWidth={2.5} dot={false} />
+                        <Line type="monotone" dataKey="revenue" stroke="#4B83F5" strokeWidth={2.5} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
-                  <h3 className="font-bold text-navy-900 mb-3">Top 10 Most Purchased Products</h3>
+                <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow">
+                  <h3 className="font-bold text-[#101B36] mb-3">Top Purchased Products</h3>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={(eda.top10_purchased_products || []).slice(0, 8)} layout="vertical">
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E5EAF3" />
                         <XAxis type="number" tick={{ fontSize: 10 }} />
                         <YAxis type="category" dataKey="product" width={140} tick={{ fontSize: 9 }} />
                         <Tooltip />
-                        <Bar dataKey="total_quantity" fill="#6366f1" radius={[0, 6, 6, 0]} />
+                        <Bar dataKey="total_quantity" fill="#7665E8" radius={[0, 6, 6, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -445,13 +458,13 @@ export default function AdminDashboardPage() {
               </div>
 
               {eda.plots && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-4">
-                  <h3 className="font-bold text-navy-900">Generated Matplotlib & Seaborn EDA Plots</h3>
+                <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-4">
+                  <h3 className="font-bold text-[#101B36]">Generated Matplotlib & Seaborn EDA Charts</h3>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {Object.entries(eda.plots).map(([key, url]) => (
-                      <div key={key} className="border border-slate-200 rounded-xl p-2 bg-slate-50">
+                      <div key={key} className="border border-[#E5EAF3] rounded-xl p-2 bg-[#F5F7FC]">
                         <img src={url} alt={key} className="w-full h-44 object-contain bg-white rounded-lg" />
-                        <div className="text-[11px] font-semibold text-center text-slate-600 mt-1.5 uppercase">{key.replace(/_/g, " ")}</div>
+                        <div className="text-[11px] font-semibold text-center text-[#758198] mt-1.5 uppercase">{key.replace(/_/g, " ")}</div>
                       </div>
                     ))}
                   </div>
@@ -465,9 +478,9 @@ export default function AdminDashboardPage() {
       {/* TAB 3: FP-GROWTH */}
       {tab === "fpgrowth" && (
         <div className="space-y-6">
-          <form onSubmit={handleRerunFpGrowth} className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-wrap items-end gap-4">
+          <form onSubmit={handleRerunFpGrowth} className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow flex flex-wrap items-end gap-4">
             <div>
-              <label className="text-xs font-semibold text-slate-600">Minimum Support</label>
+              <label className="text-xs font-semibold text-[#758198]">Minimum Support</label>
               <input
                 type="number"
                 step="0.001"
@@ -475,11 +488,11 @@ export default function AdminDashboardPage() {
                 max="0.5"
                 value={fpConfig.min_support}
                 onChange={(e) => setFpConfig({ ...fpConfig, min_support: Number(e.target.value) })}
-                className="mt-1 block w-36 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="mt-1 block w-36 px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-sm"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-600">Minimum Confidence</label>
+              <label className="text-xs font-semibold text-[#758198]">Minimum Confidence</label>
               <input
                 type="number"
                 step="0.05"
@@ -487,33 +500,33 @@ export default function AdminDashboardPage() {
                 max="1"
                 value={fpConfig.min_confidence}
                 onChange={(e) => setFpConfig({ ...fpConfig, min_confidence: Number(e.target.value) })}
-                className="mt-1 block w-36 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="mt-1 block w-36 px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-sm"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-600">Max Itemset Length</label>
+              <label className="text-xs font-semibold text-[#758198]">Max Itemset Length</label>
               <input
                 type="number"
                 min="2"
                 max="6"
                 value={fpConfig.max_len}
                 onChange={(e) => setFpConfig({ ...fpConfig, max_len: Number(e.target.value) })}
-                className="mt-1 block w-32 px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="mt-1 block w-32 px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={busy}
-              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-[#7665E8] hover:bg-[#6351DF] text-white text-xs font-bold"
             >
               {busy ? "Running FP-Growth..." : "Rerun FP-Growth & Sync"}
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow overflow-x-auto">
-            <h3 className="font-bold text-navy-900 mb-3">Association Rules ({rules.length} shown)</h3>
+          <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow overflow-x-auto">
+            <h3 className="font-bold text-[#101B36] mb-3">Association Rules ({rules.length} loaded)</h3>
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 text-slate-600 uppercase">
+              <thead className="bg-[#F5F7FC] text-[#758198] uppercase">
                 <tr>
                   <th className="p-2.5">Rule</th>
                   <th className="p-2.5">Antecedent</th>
@@ -525,15 +538,15 @@ export default function AdminDashboardPage() {
                   <th className="p-2.5">Conviction</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5EAF3]">
                 {rules.slice(0, 30).map((r) => (
-                  <tr key={r.rule_id} className="hover:bg-slate-50">
-                    <td className="p-2.5 font-bold text-brand-600">{r.rule_id}</td>
-                    <td className="p-2.5 font-medium text-navy-900">{r.antecedent_names}</td>
-                    <td className="p-2.5 font-medium text-navy-900">{r.consequent_names}</td>
+                  <tr key={r.rule_id} className="hover:bg-[#F5F7FC]">
+                    <td className="p-2.5 font-bold text-[#7665E8]">{r.rule_id}</td>
+                    <td className="p-2.5 font-medium text-[#18233B]">{r.antecedent_names}</td>
+                    <td className="p-2.5 font-medium text-[#18233B]">{r.consequent_names}</td>
                     <td className="p-2.5">{Number(r.support).toFixed(4)}</td>
-                    <td className="p-2.5 font-bold text-emerald-700">{(Number(r.confidence) * 100).toFixed(1)}%</td>
-                    <td className="p-2.5 font-bold">{Number(r.lift).toFixed(2)}x</td>
+                    <td className="p-2.5 font-bold text-[#16A36A]">{(Number(r.confidence) * 100).toFixed(1)}%</td>
+                    <td className="p-2.5 font-bold text-[#101B36]">{Number(r.lift).toFixed(2)}x</td>
                     <td className="p-2.5">{Number(r.leverage).toFixed(4)}</td>
                     <td className="p-2.5">{Number(r.conviction).toFixed(2)}</td>
                   </tr>
@@ -542,10 +555,10 @@ export default function AdminDashboardPage() {
             </table>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow overflow-x-auto">
-            <h3 className="font-bold text-navy-900 mb-3">Frequent Multi-Itemsets ({itemsets.length} shown)</h3>
+          <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow overflow-x-auto">
+            <h3 className="font-bold text-[#101B36] mb-3">Frequent Multi-Itemsets ({itemsets.length} loaded)</h3>
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 text-slate-600 uppercase">
+              <thead className="bg-[#F5F7FC] text-[#758198] uppercase">
                 <tr>
                   <th className="p-2.5">Itemset Names</th>
                   <th className="p-2.5">Codes</th>
@@ -554,11 +567,11 @@ export default function AdminDashboardPage() {
                   <th className="p-2.5">Est. Transactions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5EAF3]">
                 {itemsets.slice(0, 25).map((it, idx) => (
                   <tr key={idx}>
-                    <td className="p-2.5 font-medium text-navy-900">{it.itemset_names}</td>
-                    <td className="p-2.5 text-slate-500">{it.itemset_codes}</td>
+                    <td className="p-2.5 font-medium text-[#18233B]">{it.itemset_names}</td>
+                    <td className="p-2.5 text-[#758198]">{it.itemset_codes}</td>
                     <td className="p-2.5">{it.length}</td>
                     <td className="p-2.5">{Number(it.support).toFixed(4)}</td>
                     <td className="p-2.5">{it.estimated_transactions?.toLocaleString()}</td>
@@ -570,18 +583,21 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* TAB 4: ML REGRESSION */}
+      {/* TAB 4: LINEAR REGRESSION */}
       {tab === "ml" && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow">
             <div>
-              <h3 className="font-bold text-navy-900">Linear Regression Bundle Revenue Modeler</h3>
-              <p className="text-xs text-slate-500">{mlMetrics?.model_type} • Target: {mlMetrics?.target_variable}</p>
+              <h3 className="font-bold text-[#101B36]">Linear Regression Bundle Revenue Modeler</h3>
+              <p className="text-xs text-[#758198]">
+                {mlMetrics?.model_type} • Target: {mlMetrics?.target_variable}. Note: R² is a regression goodness-of-fit metric, not classification accuracy.
+              </p>
             </div>
             <button
+              type="button"
               onClick={handleTrainMl}
               disabled={busy}
-              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-[#7665E8] hover:bg-[#6351DF] text-white text-xs font-bold"
             >
               {busy ? "Training..." : "Retrain Linear Regression"}
             </button>
@@ -591,21 +607,21 @@ export default function AdminDashboardPage() {
             <>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { label: "R² Score", value: mlMetrics.r2_score },
+                  { label: "R² (Goodness-of-Fit)", value: mlMetrics.r2_score },
                   { label: "MAE", value: mlMetrics.mae },
                   { label: "MSE", value: mlMetrics.mse },
                   { label: "RMSE", value: mlMetrics.rmse },
                 ].map((m) => (
-                  <div key={m.label} className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
-                    <div className="text-xs text-slate-500 font-semibold">{m.label}</div>
-                    <div className="text-2xl font-extrabold text-navy-900 mt-1">{m.value}</div>
+                  <div key={m.label} className="bg-white rounded-2xl border border-[#E5EAF3] p-4 card-shadow">
+                    <div className="text-xs text-[#758198] font-semibold">{m.label}</div>
+                    <div className="text-2xl font-extrabold text-[#101B36] mt-1">{m.value}</div>
                   </div>
                 ))}
               </div>
 
               <div className="grid lg:grid-cols-2 gap-6">
-                <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
-                  <h3 className="font-bold text-navy-900 mb-3">Actual vs Predicted Bundle Revenue (Test Set)</h3>
+                <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow">
+                  <h3 className="font-bold text-[#101B36] mb-3">Actual vs Predicted Bundle Revenue</h3>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <ScatterChart>
@@ -613,14 +629,14 @@ export default function AdminDashboardPage() {
                         <XAxis type="number" dataKey="actual_bundle_revenue" name="Actual" tick={{ fontSize: 10 }} />
                         <YAxis type="number" dataKey="predicted_bundle_revenue" name="Predicted" tick={{ fontSize: 10 }} />
                         <Tooltip cursor={{ strokeDasharray: "3 3" }} />
-                        <Scatter data={mlMetrics.test_scatter_sample || []} fill="#4f46e5" />
+                        <Scatter data={mlMetrics.test_scatter_sample || []} fill="#7665E8" />
                       </ScatterChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
-                  <h3 className="font-bold text-navy-900 mb-3">Standardized Feature Coefficients</h3>
+                <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow">
+                  <h3 className="font-bold text-[#101B36] mb-3">Standardized Feature Coefficients</h3>
                   <div className="h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={mlMetrics.coefficients || []} layout="vertical">
@@ -628,7 +644,7 @@ export default function AdminDashboardPage() {
                         <XAxis type="number" tick={{ fontSize: 10 }} />
                         <YAxis type="category" dataKey="feature" width={155} tick={{ fontSize: 10 }} />
                         <Tooltip />
-                        <Bar dataKey="standardized_coef" fill="#0f172a" radius={[0, 6, 6, 0]} />
+                        <Bar dataKey="standardized_coef" fill="#101B36" radius={[0, 6, 6, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -638,18 +654,18 @@ export default function AdminDashboardPage() {
               {mlMetrics.plots && (
                 <div className="grid md:grid-cols-3 gap-4">
                   {Object.entries(mlMetrics.plots).map(([k, url]) => (
-                    <div key={k} className="bg-white rounded-2xl border border-slate-200 p-3 card-shadow">
+                    <div key={k} className="bg-white rounded-2xl border border-[#E5EAF3] p-3 card-shadow">
                       <img src={url} alt={k} className="w-full h-48 object-contain" />
-                      <div className="text-xs font-bold text-center text-slate-600 mt-1 uppercase">{k.replace(/_/g, " ")}</div>
+                      <div className="text-xs font-bold text-center text-[#758198] mt-1 uppercase">{k.replace(/_/g, " ")}</div>
                     </div>
                   ))}
                 </div>
               )}
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow overflow-x-auto">
-                <h3 className="font-bold text-navy-900 mb-3">Top Bundle Revenue Predictions</h3>
+              <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow overflow-x-auto">
+                <h3 className="font-bold text-[#101B36] mb-3">Predicted Bundle Revenue Rankings</h3>
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-600 uppercase">
+                  <thead className="bg-[#F5F7FC] text-[#758198] uppercase">
                     <tr>
                       <th className="p-2.5">Rule</th>
                       <th className="p-2.5">Bundle</th>
@@ -659,15 +675,15 @@ export default function AdminDashboardPage() {
                       <th className="p-2.5">Combined Score</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#E5EAF3]">
                     {mlPredictions.slice(0, 20).map((p) => (
                       <tr key={p.rule_id}>
-                        <td className="p-2.5 font-bold text-brand-600">{p.rule_id}</td>
-                        <td className="p-2.5 text-navy-900 font-medium">{p.antecedent_names} + {p.consequent_names}</td>
+                        <td className="p-2.5 font-bold text-[#7665E8]">{p.rule_id}</td>
+                        <td className="p-2.5 text-[#18233B] font-medium">{p.antecedent_names} + {p.consequent_names}</td>
                         <td className="p-2.5">{(Number(p.confidence) * 100).toFixed(1)}%</td>
                         <td className="p-2.5">{Number(p.lift).toFixed(2)}x</td>
-                        <td className="p-2.5 font-bold text-emerald-700">£{Number(p.predicted_bundle_revenue).toFixed(2)}</td>
-                        <td className="p-2.5 font-bold">{p.combined_bundle_score}</td>
+                        <td className="p-2.5 font-bold text-[#16A36A]">£{Number(p.predicted_bundle_revenue).toFixed(2)}</td>
+                        <td className="p-2.5 font-bold text-[#101B36]">{p.combined_bundle_score}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -681,45 +697,60 @@ export default function AdminDashboardPage() {
       {/* TAB 5: RAG & AI */}
       {tab === "rag" && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h3 className="font-bold text-navy-900">FAISS Vector Knowledge Base</h3>
-              <p className="text-xs text-slate-600">
-                Status: <strong>{ragStatus?.indexed ? "Indexed" : "Not Indexed"}</strong> • Documents:{" "}
-                <strong>{ragStatus?.total_documents?.toLocaleString() || 0}</strong> • Model:{" "}
-                <strong>{ragStatus?.embedding_model || "—"}</strong>
-              </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="bg-white rounded-2xl border border-[#E5EAF3] p-4 card-shadow">
+              <div className="text-xs text-[#758198] font-semibold">FAISS Index Status</div>
+              <div className="text-lg font-extrabold text-[#16A36A] mt-1">{ragStatus?.indexed ? "INDEXED" : "NOT INDEXED"}</div>
+            </div>
+            <div className="bg-white rounded-2xl border border-[#E5EAF3] p-4 card-shadow">
+              <div className="text-xs text-[#758198] font-semibold">Indexed Documents</div>
+              <div className="text-lg font-extrabold text-[#101B36] mt-1">{ragStatus?.total_documents?.toLocaleString() || 0}</div>
+            </div>
+            <div className="bg-white rounded-2xl border border-[#E5EAF3] p-4 card-shadow">
+              <div className="text-xs text-[#758198] font-semibold">Vector Store</div>
+              <div className="text-sm font-bold text-[#101B36] mt-1">{ragStatus?.vector_store || "FAISS"}</div>
+            </div>
+            <div className="bg-white rounded-2xl border border-[#E5EAF3] p-4 card-shadow">
+              <div className="text-xs text-[#758198] font-semibold">LLM Mode</div>
+              <div className="text-sm font-bold text-[#7665E8] mt-1">Configurable / Local RAG Fallback</div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow flex flex-wrap items-center justify-between gap-4">
+            <div className="text-xs text-[#758198]">
+              Embedding Model: <strong className="text-[#101B36]">{ragStatus?.embedding_model || "—"}</strong>
             </div>
             <button
+              type="button"
               onClick={handleRebuildRag}
               disabled={busy}
-              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-[#7665E8] hover:bg-[#6351DF] text-white text-xs font-bold"
             >
               {busy ? "Rebuilding Index..." : "Rebuild FAISS RAG Index"}
             </button>
           </div>
 
-          <form onSubmit={handleTestRag} className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-4">
-            <h3 className="font-bold text-navy-900">Test Semantic & Entity Retrieval</h3>
+          <form onSubmit={handleTestRag} className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-4">
+            <h3 className="font-bold text-[#101B36]">Test Semantic & Entity Retrieval</h3>
             <div className="flex gap-2">
               <input
                 value={ragQuery}
                 onChange={(e) => setRagQuery(e.target.value)}
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-sm"
               />
-              <button type="submit" className="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">
+              <button type="submit" className="px-5 py-2.5 rounded-xl bg-[#101B36] text-white text-xs font-bold">
                 Query FAISS
               </button>
             </div>
             {ragResults.length > 0 && (
               <div className="space-y-2.5">
                 {ragResults.map((doc) => (
-                  <div key={doc.doc_id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                    <div className="flex justify-between font-bold text-navy-900">
+                  <div key={doc.doc_id} className="p-3.5 rounded-xl bg-[#F5F7FC] border border-[#E5EAF3] text-xs space-y-1">
+                    <div className="flex justify-between font-bold text-[#101B36]">
                       <span>[{doc.doc_type}] {doc.title}</span>
-                      <span className="text-brand-600">Score: {doc.retrieval_score}</span>
+                      <span className="text-[#7665E8]">Score: {doc.retrieval_score}</span>
                     </div>
-                    <p className="text-slate-600">{doc.content}</p>
+                    <p className="text-[#758198]">{doc.content}</p>
                   </div>
                 ))}
               </div>
@@ -728,27 +759,27 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* TAB 6: PRODUCTS */}
+      {/* TAB 6: PRODUCTS WITH IMAGE PREVIEWS & URL/UPLOAD MANAGEMENT */}
       {tab === "products" && (
         <div className="space-y-6">
-          <form onSubmit={handleCreateProduct} className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-4">
-            <h3 className="font-bold text-navy-900 flex items-center gap-2">
-              <Plus className="w-4 h-4 text-brand-600" /> Add New Product
+          <form onSubmit={handleCreateProduct} className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-4">
+            <h3 className="font-bold text-[#101B36] flex items-center gap-2">
+              <Plus className="w-4 h-4 text-[#7665E8]" /> Add New Product
             </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
               <input
                 required
                 placeholder="StockCode (e.g. SKU901)"
                 value={newProd.stockCode}
                 onChange={(e) => setNewProd({ ...newProd, stockCode: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
               />
               <input
                 required
                 placeholder="Product Name"
                 value={newProd.name}
                 onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
               />
               <input
                 required
@@ -757,73 +788,112 @@ export default function AdminDashboardPage() {
                 placeholder="Price (£)"
                 value={newProd.price}
                 onChange={(e) => setNewProd({ ...newProd, price: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
               />
               <input
                 placeholder="Category"
                 value={newProd.categoryName}
                 onChange={(e) => setNewProd({ ...newProd, categoryName: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
               />
-              <button type="submit" disabled={busy} className="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">
+              <input
+                placeholder="Image URL (optional)"
+                value={newProd.imageUrl}
+                onChange={(e) => setNewProd({ ...newProd, imageUrl: e.target.value })}
+                className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
+              />
+              <button type="submit" disabled={busy} className="px-4 py-2 rounded-xl bg-[#7665E8] text-white text-xs font-bold">
                 Add Product
               </button>
             </div>
           </form>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-4 overflow-x-auto">
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="font-bold text-navy-900">Manage Products ({filteredProducts.length})</h3>
+          <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-4 overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-bold text-[#101B36]">Manage Products ({filteredProducts.length})</h3>
               <div className="relative w-64">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                <Search className="w-3.5 h-3.5 text-[#758198] absolute left-3 top-2.5" />
                 <input
                   value={prodSearch}
                   onChange={(e) => setProdSearch(e.target.value)}
                   placeholder="Filter loaded products..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
                 />
               </div>
             </div>
 
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 text-slate-600 uppercase">
+              <thead className="bg-[#F5F7FC] text-[#758198] uppercase">
                 <tr>
+                  <th className="p-2.5">Preview</th>
                   <th className="p-2.5">SKU</th>
                   <th className="p-2.5">Product</th>
                   <th className="p-2.5">Category</th>
                   <th className="p-2.5">Price</th>
                   <th className="p-2.5">Status</th>
-                  <th className="p-2.5">Upload Image</th>
+                  <th className="p-2.5">Image URL / Upload</th>
                   <th className="p-2.5">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5EAF3]">
                 {filteredProducts.slice(0, 35).map((p) => (
                   <tr key={p._id}>
-                    <td className="p-2.5 font-bold">{p.stockCode}</td>
-                    <td className="p-2.5 font-medium text-navy-900">{p.name}</td>
-                    <td className="p-2.5">{p.categoryName}</td>
-                    <td className="p-2.5 font-bold">£{Number(p.price).toFixed(2)}</td>
+                    <td className="p-2.5">
+                      <ProductImage product={p} className="w-11 h-11" imgClassName="object-contain p-1" rounded="rounded-lg" />
+                    </td>
+                    <td className="p-2.5 font-bold text-[#101B36]">{p.stockCode}</td>
+                    <td className="p-2.5 font-medium text-[#18233B]">{p.name}</td>
+                    <td className="p-2.5 text-[#758198]">{p.categoryName}</td>
+                    <td className="p-2.5 font-bold text-[#101B36]">£{Number(p.price).toFixed(2)}</td>
                     <td className="p-2.5">
                       <button
+                        type="button"
                         onClick={() => handleToggleProductAvail(p)}
-                        className={`px-2 py-0.5 rounded-full font-bold ${
-                          p.isAvailable ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+                        className={`px-2.5 py-0.5 rounded-full font-bold ${
+                          p.isAvailable ? "bg-emerald-50 text-[#16A36A]" : "bg-rose-50 text-rose-700"
                         }`}
                       >
                         {p.isAvailable ? "Active" : "Disabled"}
                       </button>
                     </td>
-                    <td className="p-2.5">
+                    <td className="p-2.5 space-y-1.5">
                       <input
                         type="file"
                         accept="image/*"
                         onChange={(e) => handleImageUpload(p._id, e.target.files?.[0])}
-                        className="text-[10px] w-40"
+                        className="text-[10px] w-40 block"
                       />
+                      {editingImageId === p._id ? (
+                        <div className="flex gap-1">
+                          <input
+                            value={editingImageUrl}
+                            onChange={(e) => setEditingImageUrl(e.target.value)}
+                            placeholder="https://... or /images/..."
+                            className="px-2 py-1 rounded border border-[#E5EAF3] text-[10px] w-32"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleSaveImageUrl(p._id)}
+                            className="px-2 py-1 rounded bg-[#101B36] text-white text-[10px] font-bold"
+                          >
+                            Save
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingImageId(p._id);
+                            setEditingImageUrl(p.imageUrl || "");
+                          }}
+                          className="text-[10px] font-semibold text-[#7665E8] hover:underline"
+                        >
+                          Edit Image URL
+                        </button>
+                      )}
                     </td>
                     <td className="p-2.5">
-                      <button onClick={() => handleDeleteProduct(p._id)} className="text-rose-600 hover:text-rose-800">
+                      <button type="button" onClick={() => handleDeleteProduct(p._id)} className="text-rose-600 hover:text-rose-800">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </td>
@@ -837,13 +907,13 @@ export default function AdminDashboardPage() {
 
       {/* TAB 7: ORDERS */}
       {tab === "orders" && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow overflow-x-auto">
-          <h3 className="font-bold text-navy-900 mb-4">Customer Orders ({orders.length})</h3>
+        <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow overflow-x-auto">
+          <h3 className="font-bold text-[#101B36] mb-4">Customer Orders ({orders.length})</h3>
           {orders.length === 0 ? (
-            <p className="text-sm text-slate-500">No orders placed yet.</p>
+            <p className="text-sm text-[#758198]">No orders placed yet.</p>
           ) : (
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 text-slate-600 uppercase">
+              <thead className="bg-[#F5F7FC] text-[#758198] uppercase">
                 <tr>
                   <th className="p-2.5">Order #</th>
                   <th className="p-2.5">Customer</th>
@@ -853,22 +923,22 @@ export default function AdminDashboardPage() {
                   <th className="p-2.5">Update Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5EAF3]">
                 {orders.map((o) => (
                   <tr key={o._id}>
-                    <td className="p-2.5 font-bold text-navy-900">{o.orderNumber}</td>
+                    <td className="p-2.5 font-bold text-[#101B36]">{o.orderNumber}</td>
                     <td className="p-2.5">
-                      <div className="font-semibold">{o.user?.name || o.shippingAddress?.fullName}</div>
-                      <div className="text-slate-500">{o.user?.email}</div>
+                      <div className="font-semibold text-[#18233B]">{o.user?.name || o.shippingAddress?.fullName}</div>
+                      <div className="text-[#758198]">{o.user?.email}</div>
                     </td>
                     <td className="p-2.5">{o.items?.length || 0}</td>
-                    <td className="p-2.5 font-bold">£{Number(o.totalAmount).toFixed(2)}</td>
-                    <td className="p-2.5">{o.paymentMethod}</td>
+                    <td className="p-2.5 font-bold text-[#101B36]">£{Number(o.totalAmount).toFixed(2)}</td>
+                    <td className="p-2.5 text-[#758198]">{o.paymentMethod}</td>
                     <td className="p-2.5">
                       <select
                         value={o.status}
                         onChange={(e) => handleOrderStatusChange(o._id, e.target.value)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-semibold"
+                        className="px-2.5 py-1.5 rounded-lg border border-[#E5EAF3] bg-[#F5F7FC] font-semibold text-[#18233B]"
                       >
                         {ORDER_STATUSES.map((s) => (
                           <option key={s} value={s}>

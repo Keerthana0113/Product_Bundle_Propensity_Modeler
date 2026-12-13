@@ -26,7 +26,12 @@ export async function getProductRecommendations(req, res) {
 
     const rawBundles = mlData.bundles || [];
     const allCodes = [
-      ...new Set(rawBundles.flatMap((b) => (b.recommended_items || []).map((i) => i.stock_code))),
+      ...new Set(
+        rawBundles.flatMap((b) => [
+          ...(b.recommended_items || []).map((i) => i.stock_code),
+          ...(b.required_co_antecedents || []).map((i) => i.stock_code),
+        ])
+      ),
     ];
     const dbProducts = await Product.find({ stockCode: { $in: allCodes } }).lean();
     const dbMap = new Map(dbProducts.map((p) => [p.stockCode, p]));
@@ -52,10 +57,27 @@ export async function getProductRecommendations(req, res) {
           };
         });
 
+      const coAntecedents = (b.required_co_antecedents || []).map((i) => {
+        const dbP = dbMap.get(i.stock_code);
+        return {
+          _id: dbP?._id || null,
+          stockCode: i.stock_code,
+          name: dbP?.name || i.name,
+          categoryName: dbP?.categoryName || i.category,
+          price: dbP?.price ?? i.price,
+          imageUrl: dbP?.imageUrl || "",
+          isAvailable: dbP?.isAvailable ?? true,
+        };
+      });
+
       if (items.length === 0) continue;
 
       const individualTotal = Number(
-        (anchor.price + items.reduce((acc, it) => acc + Number(it.price || 0), 0)).toFixed(2)
+        (
+          anchor.price +
+          coAntecedents.reduce((acc, it) => acc + Number(it.price || 0), 0) +
+          items.reduce((acc, it) => acc + Number(it.price || 0), 0)
+        ).toFixed(2)
       );
 
       // Persist/update bundle record in MongoDB
@@ -85,6 +107,10 @@ export async function getProductRecommendations(req, res) {
       hydratedBundles.push({
         bundleId: bundleDoc._id,
         ruleId: b.rule_id,
+        isSingleAntecedent: b.is_single_antecedent !== false,
+        antecedentCodes: b.antecedent_codes || [anchor.stockCode],
+        antecedentNames: b.antecedent_names || anchor.name,
+        requiredCoAntecedents: coAntecedents,
         selectedProduct: anchor,
         recommendedItems: items,
         support: b.support,

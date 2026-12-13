@@ -142,7 +142,7 @@ def recommend_bundles_for_product(stock_code: str, top_k: int = 5) -> Dict:
             continue
         seen_consequents.add(cons_tuple)
 
-        full_items = list(dict.fromkeys([target] + r["consequent_codes"]))
+        full_items = list(dict.fromkeys([target] + r.get("required_co_antecedents", []) + r["consequent_codes"]))
         pred_rev = 0.0
         if reg_artifacts is not None:
             pred_rev = _score_rule_row(
@@ -168,10 +168,29 @@ def recommend_bundles_for_product(stock_code: str, top_k: int = 5) -> Dict:
                 "transaction_count": int(m.get("transaction_count", 0)),
             })
 
-        individual_total = float(target_meta.get("avg_price", 0.0)) + sum(i["price"] for i in consequent_items)
+        co_antecedent_items = []
+        for c in r.get("required_co_antecedents", []):
+            m = code_to_meta.get(c, {})
+            co_antecedent_items.append({
+                "stock_code": c,
+                "name": m.get("description", c),
+                "category": m.get("category", "General Merchandise"),
+                "price": float(m.get("avg_price", 0.0)),
+                "transaction_count": int(m.get("transaction_count", 0)),
+            })
+
+        individual_total = (
+            float(target_meta.get("avg_price", 0.0))
+            + sum(i["price"] for i in co_antecedent_items)
+            + sum(i["price"] for i in consequent_items)
+        )
         candidates.append({
             "rule_id": r["rule_id"],
             "selected_product_code": target,
+            "is_single_antecedent": r.get("is_single_antecedent", True),
+            "antecedent_codes": r.get("antecedent_codes", [target]),
+            "antecedent_names": r.get("antecedent_names", target_meta.get("description", target)),
+            "required_co_antecedents": co_antecedent_items,
             "recommended_items": consequent_items,
             "support": r["support"],
             "confidence": r["confidence"],
@@ -189,7 +208,10 @@ def recommend_bundles_for_product(stock_code: str, top_k: int = 5) -> Dict:
         rev_norm = c["predicted_bundle_revenue"] / max_pred
         c["combined_bundle_score"] = round(0.65 * c["rule_strength_score"] + 0.35 * rev_norm, 4)
 
-    candidates.sort(key=lambda x: (x["combined_bundle_score"], x["lift"], x["confidence"]), reverse=True)
+    candidates.sort(
+        key=lambda x: (x["is_single_antecedent"], x["combined_bundle_score"], x["lift"], x["confidence"]),
+        reverse=True,
+    )
     return {
         "selected_product": {"stock_code": target, **target_meta},
         "bundles": candidates[:top_k],

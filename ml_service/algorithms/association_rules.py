@@ -101,7 +101,9 @@ def load_fp_artifacts() -> Dict:
 def get_rules_for_product(stock_code: str, top_k: int = 10) -> List[Dict]:
     """
     Find association rules where the selected product appears in the antecedent,
-    returning complementary consequents while never recommending the selected product again.
+    prioritizing single-antecedent rules triggered by this product alone, and clearly
+    marking any multi-antecedent rules with `required_co_antecedents` so the UI
+    never presents an (A + B -> C) rule as triggered by A alone.
     """
     artifacts = load_fp_artifacts()
     rules_df: pd.DataFrame = artifacts["rules_df"]
@@ -113,15 +115,24 @@ def get_rules_for_product(stock_code: str, top_k: int = 10) -> List[Dict]:
     if matched.empty:
         return []
 
+    matched["is_single_antecedent"] = matched["antecedent_list"].apply(lambda lst: len(lst) == 1)
+    matched = matched.sort_values(
+        ["is_single_antecedent", "rule_strength_score", "lift", "confidence"],
+        ascending=[False, False, False, False],
+    )
+
     results = []
     for _, row in matched.head(top_k * 2).iterrows():
         consequent_codes = [c for c in row["consequent_list"] if c != target]
         if not consequent_codes:
             continue
+        co_antecedents = [c for c in row["antecedent_list"] if c != target]
         results.append({
             "rule_id": row["rule_id"],
             "antecedent_codes": row["antecedent_list"],
             "consequent_codes": consequent_codes,
+            "required_co_antecedents": co_antecedents,
+            "is_single_antecedent": len(co_antecedents) == 0,
             "antecedent_names": row["antecedent_names"],
             "consequent_names": row["consequent_names"],
             "support": float(row["support"]),

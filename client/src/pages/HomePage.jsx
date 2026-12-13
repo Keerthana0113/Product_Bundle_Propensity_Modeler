@@ -1,21 +1,40 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  ArrowRight,
-  BarChart3,
-  Bot,
-  Layers,
-  Search,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
-import ProductCard from "../components/ProductCard";
-import ProductVisual from "../components/ProductVisual";
+import { Link } from "react-router-dom";
+import { ArrowRight, Layers, Search, ShoppingBag, Sparkles, TrendingUp } from "lucide-react";
+import CategoryCard from "../components/CategoryCard";
+import HeroSection from "../components/HeroSection";
+import ProductGrid from "../components/ProductGrid";
+import ProductImage from "../components/ProductImage";
 import api from "../services/api";
 
-export default function HomePage({ onOpenAI }) {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Explore Products",
+    desc: "Browse 600+ catalog items standardized from over one million historical retail transactions.",
+    Icon: Search,
+  },
+  {
+    step: "02",
+    title: "Discover Complementary Items",
+    desc: "FP-Growth identifies frequent co-purchasing baskets using support, confidence, and lift.",
+    Icon: Layers,
+  },
+  {
+    step: "03",
+    title: "Get Intelligent Bundles",
+    desc: "Linear Regression forecasts expected bundle revenue and RAG explains every pairing clearly.",
+    Icon: Sparkles,
+  },
+  {
+    step: "04",
+    title: "Shop & Save 5%",
+    desc: "Customize bundle checkboxes to select exactly what you need and unlock 5% bundle savings.",
+    Icon: ShoppingBag,
+  },
+];
+
+export default function HomePage() {
   const [categories, setCategories] = useState([]);
   const [featured, setFeatured] = useState([]);
   const [trending, setTrending] = useState([]);
@@ -29,7 +48,7 @@ export default function HomePage({ onOpenAI }) {
         const [catRes, featRes, trendRes, bunRes] = await Promise.all([
           api.get("/products/categories"),
           api.get("/products?featured=true&limit=8"),
-          api.get("/products?trending=true&limit=8"),
+          api.get("/products?trending=true&limit=4"),
           api.get("/recommendations/featured-bundles"),
         ]);
         if (!active) return;
@@ -49,232 +68,173 @@ export default function HomePage({ onOpenAI }) {
     };
   }, []);
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    navigate(search.trim() ? `/products?search=${encodeURIComponent(search.trim())}` : "/products");
-  };
-
   return (
-    <div className="space-y-14">
-      {/* Hero Banner */}
-      <section className="bg-gradient-to-br from-navy-900 via-navy-800 to-indigo-950 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-indigo-200">
-              <Sparkles className="w-3.5 h-3.5 text-brand-500" />
-              FP-Growth Association Mining + Linear Regression + FAISS RAG
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              Intelligent Product Bundles Driven by Real Purchasing Propensity
-            </h1>
-            <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-              Discover complementary product combinations mined from over one million retail
-              transactions, ranked by predicted bundle revenue, and explained with transparent AI evidence.
-            </p>
+    <div className="space-y-16">
+      <HeroSection sampleProducts={featured.slice(0, 3)} />
 
-            <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 max-w-xl">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search lanterns, mugs, gift bags, SKU..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-navy-900 text-sm focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
-              >
-                Explore Store <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link
-                to="/products?withBundlesOnly=true"
-                className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors"
-              >
-                Browse Bundle-Enabled Products
-              </Link>
-              <button
-                onClick={onOpenAI}
-                className="px-4 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 hover:bg-indigo-500/30 text-xs font-semibold inline-flex items-center gap-1.5"
-              >
-                <Bot className="w-3.5 h-3.5" /> Ask AI Shopping Assistant
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 space-y-2">
-              <Layers className="w-6 h-6 text-indigo-300" />
-              <div className="text-2xl font-extrabold">FP-Growth</div>
-              <p className="text-xs text-slate-300">
-                Extracts frequent itemsets & support, confidence, lift, leverage, and conviction rules.
-              </p>
-            </div>
-            <div className="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 space-y-2">
-              <BarChart3 className="w-6 h-6 text-emerald-300" />
-              <div className="text-2xl font-extrabold">Regression</div>
-              <p className="text-xs text-slate-300">
-                Predicts expected bundle revenue to rank high-value complementary bundles.
-              </p>
-            </div>
-            <div className="col-span-2 bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 flex items-center justify-between gap-4">
-              <div>
-                <div className="text-sm font-bold text-white">Grounded FAISS RAG Explanations</div>
-                <p className="text-xs text-slate-300 mt-1">
-                  Click "Explain Why Recommended" on any bundle to inspect exact statistical evidence.
-                </p>
-              </div>
-              <Bot className="w-9 h-9 text-brand-500 shrink-0" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        {/* Categories */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Categories Section */}
         {categories.length > 0 && (
-          <section>
-            <div className="flex items-center justify-between mb-5">
+          <section id="categories">
+            <div className="flex items-end justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-xl font-bold text-navy-900">Shop by Category</h2>
-                <p className="text-sm text-slate-500">Automatically categorized from our retail catalog</p>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7665E8]">Curated Collections</span>
+                <h2 className="text-2xl font-extrabold text-[#101B36] mt-0.5">Shop by Category</h2>
               </div>
-              <Link to="/products" className="text-sm font-semibold text-brand-600 hover:underline">
-                View all categories
+              <Link to="/products" className="text-sm font-semibold text-[#7665E8] hover:underline inline-flex items-center gap-1">
+                Browse all <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-              {categories.slice(0, 10).map((c) => (
-                <Link
-                  key={c._id}
-                  to={`/products?category=${encodeURIComponent(c.name)}`}
-                  className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow hover:border-brand-500 transition-colors"
-                >
-                  <div className="text-sm font-bold text-navy-900 truncate">{c.name}</div>
-                  <div className="text-xs text-slate-500 mt-1">{c.productCount} products</div>
-                </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {categories.slice(0, 9).map((cat) => (
+                <CategoryCard key={cat._id} category={cat} />
               ))}
             </div>
           </section>
         )}
 
-        {/* AI-Recommended Bundles Showcase */}
+        {/* AI Bundle Discovery Section */}
         <section>
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-600">
-                <Sparkles className="w-3.5 h-3.5" /> FP-Growth + Linear Regression Top Picks
-              </span>
-              <h2 className="text-2xl font-bold text-navy-900 mt-0.5">Recommended Product Bundles</h2>
+          <div className="bg-[#101B36] rounded-3xl p-6 sm:p-10 text-white space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#19294A] border border-[#4B83F5]/30 text-xs font-bold text-[#4B83F5] mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-[#7665E8]" /> Live FP-Growth Recommendations
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold">
+                  More Than a Product. Discover the Perfect Combination.
+                </h2>
+                <p className="text-sm text-slate-300 mt-2">
+                  Real product pairings mined from historical orders and ranked by association strength and predicted bundle revenue.
+                </p>
+              </div>
+              <Link
+                to="/products?withBundlesOnly=true"
+                className="px-5 py-2.5 rounded-xl bg-[#7665E8] hover:bg-[#6351DF] text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start md:self-auto"
+              >
+                Explore All Bundles <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-            <Link
-              to="/products?withBundlesOnly=true"
-              className="text-sm font-semibold text-brand-600 hover:underline inline-flex items-center gap-1"
-            >
-              Explore all <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
 
-          {loading ? (
-            <div className="grid md:grid-cols-3 gap-5">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="h-56 bg-white rounded-2xl border border-slate-200 animate-pulse" />
-              ))}
-            </div>
-          ) : bundles.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
-              No association bundles available yet. Run FP-Growth in the Admin Dashboard.
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {bundles.map((b) => (
-                <Link
-                  key={b.ruleId}
-                  to={`/products/${b.anchorProduct._id}`}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 card-shadow hover:border-brand-500 transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs mb-3">
-                      <span className="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 font-bold">
-                        {b.ruleId} • {b.lift.toFixed(2)}x Lift
-                      </span>
-                      <span className="text-emerald-700 font-semibold">
-                        {(b.confidence * 100).toFixed(1)}% Confidence
-                      </span>
-                    </div>
+            {loading ? (
+              <div className="grid md:grid-cols-3 gap-5">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="h-60 bg-[#19294A] rounded-2xl animate-pulse" />
+                ))}
+              </div>
+            ) : bundles.length === 0 ? (
+              <div className="bg-[#19294A] rounded-2xl p-8 text-center text-sm text-slate-300">
+                No association bundles found yet. Run FP-Growth in the Admin Dashboard.
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {bundles.map((b) => (
+                  <Link
+                    key={b.ruleId}
+                    to={`/products/${b.anchorProduct._id}`}
+                    className="bg-white text-[#18233B] rounded-2xl p-5 hover:-translate-y-0.5 transition-all flex flex-col justify-between card-shadow"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-xs mb-3.5">
+                        <span className="px-2.5 py-1 rounded-full bg-[#F2F0FD] text-[#7665E8] font-bold">
+                          {b.ruleId} • {b.lift.toFixed(2)}x Lift
+                        </span>
+                        <span className="text-[#16A36A] font-bold">
+                          {(b.confidence * 100).toFixed(1)}% Confidence
+                        </span>
+                      </div>
 
-                    <div className="flex items-center gap-3 mb-4">
-                      <ProductVisual product={b.anchorProduct} className="w-16 h-16 shrink-0" />
-                      <div className="min-w-0">
-                        <div className="text-[11px] font-semibold text-slate-400 uppercase">Anchor Product</div>
-                        <div className="text-sm font-bold text-navy-900 truncate">{b.anchorProduct.name}</div>
-                        <div className="text-xs text-slate-500">£{Number(b.anchorProduct.price).toFixed(2)}</div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <ProductImage product={b.anchorProduct} className="w-16 h-16 shrink-0" imgClassName="object-contain p-1.5" />
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-bold uppercase text-[#758198]">Anchor Product</div>
+                          <div className="text-sm font-bold text-[#101B36] truncate">{b.anchorProduct.name}</div>
+                          <div className="text-xs font-semibold text-[#758198]">£{Number(b.anchorProduct.price).toFixed(2)}</div>
+                        </div>
+                      </div>
+
+                      <div className="bg-[#F5F7FC] rounded-xl p-3 space-y-2 border border-[#E5EAF3]">
+                        <div className="text-[10px] font-bold uppercase text-[#758198]">Frequently Paired With</div>
+                        {b.consequents.map((c) => (
+                          <div key={c._id} className="flex items-center gap-2.5 text-xs">
+                            <ProductImage product={c} className="w-9 h-9 shrink-0" imgClassName="object-contain p-1" rounded="rounded-lg" />
+                            <span className="font-semibold text-[#18233B] truncate flex-1">{c.name}</span>
+                            <span className="font-bold text-[#101B36] shrink-0">£{Number(c.price).toFixed(2)}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
 
-                    <div className="bg-slate-50 rounded-xl p-3 space-y-1.5 border border-slate-100">
-                      <div className="text-[11px] font-semibold text-slate-500 uppercase">Paired With</div>
-                      {b.consequents.map((c) => (
-                        <div key={c._id} className="flex items-center justify-between text-xs font-medium text-navy-800">
-                          <span className="truncate pr-2">+ {c.name}</span>
-                          <span className="shrink-0 font-semibold">£{Number(c.price).toFixed(2)}</span>
-                        </div>
-                      ))}
+                    <div className="mt-4 pt-3 border-t border-[#E5EAF3] flex items-center justify-between text-xs">
+                      <span className="text-[#758198]">
+                        Est. Rev: <strong className="text-[#101B36]">£{Number(b.predictedBundleRevenue).toFixed(2)}</strong>
+                      </span>
+                      <span className="text-[#7665E8] font-bold inline-flex items-center gap-1">
+                        View Bundle <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <div>
-                      <span className="text-slate-500">Predicted Order Rev: </span>
-                      <span className="font-bold text-navy-900">£{Number(b.predictedBundleRevenue).toFixed(2)}</span>
-                    </div>
-                    <span className="text-brand-600 font-semibold inline-flex items-center gap-1">
-                      Customize Bundle <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
 
         {/* Featured Products */}
         <section>
-          <div className="flex items-center justify-between mb-5">
+          <div className="flex items-end justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-navy-900">Featured Products</h2>
-              <p className="text-sm text-slate-500">Highest transaction frequency items across the dataset</p>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7665E8]">Top Catalog Picks</span>
+              <h2 className="text-2xl font-extrabold text-[#101B36] mt-0.5">Featured Products</h2>
             </div>
-            <Link to="/products" className="text-sm font-semibold text-brand-600 hover:underline">
-              Browse catalog
+            <Link to="/products" className="text-sm font-semibold text-[#7665E8] hover:underline inline-flex items-center gap-1">
+              Shop all products <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featured.map((p) => (
-              <ProductCard key={p._id} product={p} />
-            ))}
-          </div>
+          <ProductGrid products={featured} loading={loading} />
         </section>
 
         {/* Trending Products */}
-        <section>
-          <div className="flex items-center justify-between mb-5">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-brand-600" />
-              <h2 className="text-2xl font-bold text-navy-900">Trending Products</h2>
+        {trending.length > 0 && (
+          <section>
+            <div className="flex items-end justify-between gap-4 mb-6">
+              <div className="flex items-center gap-2.5">
+                <TrendingUp className="w-6 h-6 text-[#7665E8]" />
+                <div>
+                  <h2 className="text-2xl font-extrabold text-[#101B36]">Trending in Store</h2>
+                  <p className="text-sm text-[#758198]">High-demand products across historical customer orders</p>
+                </div>
+              </div>
+              <Link to="/products?sort=revenue" className="text-sm font-semibold text-[#7665E8] hover:underline">
+                Top by revenue
+              </Link>
             </div>
-            <Link to="/products?sort=revenue" className="text-sm font-semibold text-brand-600 hover:underline">
-              Top by revenue
-            </Link>
+            <ProductGrid products={trending} loading={loading} />
+          </section>
+        )}
+
+        {/* How BundleIQ Works */}
+        <section className="bg-white rounded-3xl border border-[#E5EAF3] p-6 sm:p-10 card-shadow">
+          <div className="max-w-2xl mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#7665E8]">Methodology</span>
+            <h2 className="text-2xl font-extrabold text-[#101B36] mt-1">How BundleIQ Works</h2>
+            <p className="text-sm text-[#758198] mt-1">
+              Transparent machine learning recommendations from basket mining to checkout.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {trending.map((p) => (
-              <ProductCard key={p._id} product={p} />
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {HOW_IT_WORKS.map(({ step, title, desc, Icon }) => (
+              <div key={step} className="bg-[#F5F7FC] rounded-2xl border border-[#E5EAF3] p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-[#101B36] text-white flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[#4B83F5]" />
+                  </div>
+                  <span className="text-xs font-extrabold text-[#7665E8]">{step}</span>
+                </div>
+                <h3 className="text-base font-bold text-[#101B36]">{title}</h3>
+                <p className="text-xs text-[#758198] leading-relaxed">{desc}</p>
+              </div>
             ))}
           </div>
         </section>

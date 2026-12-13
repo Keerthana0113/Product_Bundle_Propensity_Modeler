@@ -3,22 +3,22 @@
 - **Model:** LinearRegression (StandardScaler Pipeline)
 - **Target:** expected_bundle_revenue (per bundle order)
 - **Train / Test Split:** 1093 / 274 bundle-month cohorts
-- **MAE:** 22.7621
-- **MSE:** 1040.0150
-- **RMSE:** 32.2493
-- **R² Score:** 0.5862
+- **MAE:** 25.5384
+- **MSE:** 1462.6020
+- **RMSE:** 38.2440
+- **R² Score:** 0.4499
 
 ## Standardized Feature Coefficients
 | Feature | Coefficient |
 |---|---:|
-| bundle_size | 41.1436 |
-| avg_item_price | 26.1283 |
-| bundle_unit_price_sum | -19.1622 |
-| prior_avg_bundle_qty | -6.7487 |
-| rule_lift | -6.6464 |
-| rule_support | 4.4677 |
-| prior_expected_revenue_proxy | 4.4567 |
-| rule_confidence | -3.4247 |
-| avg_item_popularity | 2.3204 |
-| is_peak_season | 1.6547 |
-| month | -1.5600 |
+| bundle_size | 43.6903 |
+| avg_item_price | 25.5710 |
+| bundle_unit_price_sum | -18.7710 |
+| rule_lift | -7.7711 |
+| prior_avg_bundle_qty | -6.6540 |
+| rule_support | 4.9273 |
+| rule_confidence | -4.2434 |
+| prior_expected_revenue_proxy | 3.1772 |
+| is_peak_season | 1.5401 |
+| month | -1.5148 |
+| avg_item_popularity | 0.9938 |
