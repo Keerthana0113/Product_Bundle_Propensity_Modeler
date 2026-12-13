@@ -1,0 +1,123 @@
+{
+  "min_support": 0.01,
+  "min_confidence": 0.25,
+  "max_len": 4,
+  "total_transactions": 39511,
+  "matrix_columns": 707,
+  "frequent_itemsets_count": 1355,
+  "multi_itemsets_count": 648,
+  "association_rules_count": 1186,
+  "rules_summary": {
+    "avg_support": 0.01392,
+    "avg_confidence": 0.4613,
+    "avg_lift": 12.2175,
+    "max_lift": 51.4424
+  },
+  "top_itemsets": [
+    {
+      "itemset_codes": "22386 | 85099B",
+      "itemset_names": "JUMBO BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT",
+      "length": 2,
+      "support": 0.036142,
+      "estimated_transactions": 1428
+    },
+    {
+      "itemset_codes": "21931 | 85099B",
+      "itemset_names": "JUMBO STORAGE BAG SUKI + JUMBO BAG RED RETROSPOT",
+      "length": 2,
+      "support": 0.033611,
+      "estimated_transactions": 1328
+    },
+    {
+      "itemset_codes": "21733 | 85123A",
+      "itemset_names": "RED HANGING HEART T-LIGHT HOLDER + WHITE HANGING HEART T-LIGHT HOLDER",
+      "length": 2,
+      "support": 0.031434,
+      "estimated_transactions": 1242
+    },
+    {
+      "itemset_codes": "20725 | 20727",
+      "itemset_names": "LUNCH BAG RED RETROSPOT + LUNCH BAG BLACK SKULL.",
+      "length": 2,
+      "support": 0.030422,
+      "estimated_transactions": 1202
+    },
+    {
+      "itemset_codes": "21212 | 84991",
+      "itemset_names": "PACK OF 72 RETROSPOT CAKE CASES + 60 TEATIME FAIRY CAKE CASES",
+      "length": 2,
+      "support": 0.030295,
+      "estimated_transactions": 1197
+    },
+    {
+      "itemset_codes": "85099B | 85099F",
+      "itemset_names": "JUMBO BAG RED RETROSPOT + JUMBO BAG STRAWBERRY",
+      "length": 2,
+      "support": 0.030093,
+      "estimated_transactions": 1189
+    },
+    {
+      "itemset_codes": "20725 | 22383",
+      "itemset_names": "LUNCH BAG RED RETROSPOT + LUNCH BAG SUKI DESIGN",
+      "length": 2,
+      "support": 0.029789,
+      "estimated_transactions": 1177
+    },
+    {
+      "itemset_codes": "22411 | 85099B",
+      "itemset_names": "JUMBO SHOPPER VINTAGE RED PAISLEY + JUMBO BAG RED RETROSPOT",
+      "length": 2,
+      "support": 0.029435,
+      "estimated_transactions": 1163
+    },
+    {
+      "itemset_codes": "20725 | 22384",
+      "itemset_names": "LUNCH BAG RED RETROSPOT + LUNCH BAG PINK POLKADOT",
+      "length": 2,
+      "support": 0.029258,
+      "estimated_transactions": 1156
+    },
+    {
+      "itemset_codes": "82482 | 82494L",
+      "itemset_names": "WOODEN PICTURE FRAME WHITE FINISH + WOODEN FRAME ANTIQUE WHITE",
+      "length": 2,
+      "support": 0.028195,
+      "estimated_transactions": 1114
+    },
+    {
+      "itemset_codes": "85099B | 85099C",
+      "itemset_names": "JUMBO BAG RED RETROSPOT + JUMBO BAG BAROQUE BLACK WHITE",
+      "length": 2,
+      "support": 0.028169,
+      "estimated_transactions": 1113
+    },
+    {
+      "itemset_codes": "21212 | 21977",
+      "itemset_names": "PACK OF 72 RETROSPOT CAKE CASES + PACK OF 60 PINK PAISLEY CAKE CASES",
+      "length": 2,
+      "support": 0.028119,
+      "estimated_transactions": 1111
+    },
+    {
+      "itemset_codes": "21231 | 21232",
+      "itemset_names": "SWEETHEART CERAMIC TRINKET BOX + STRAWBERRY CERAMIC TRINKET BOX",
+      "length": 2,
+      "support": 0.028068,
+      "estimated_transactions": 1109
+    },
+    {
+      "itemset_codes": "20725 | 85099B",
+      "itemset_names": "LUNCH BAG RED RETROSPOT + JUMBO BAG RED RETROSPOT",
+      "length": 2,
+      "support": 0.027967,
+      "estimated_transactions": 1105
+    },
+    {
+      "itemset_codes": "20724 | 22356",
+      "itemset_names": "RED RETROSPOT CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT",
+      "length": 2,
+      "support": 0.027258,
+      "estimated_transactions": 1077
+    }
+  ]
+}

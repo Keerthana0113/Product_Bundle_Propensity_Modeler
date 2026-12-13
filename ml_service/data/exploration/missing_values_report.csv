@@ -1,0 +1,11 @@
+column,dtype,missing_count,missing_pct,unique_count
+invoice,string,0,0.0,53628
+stock_code,string,0,0.0,5305
+description,string,4382,0.411,5698
+quantity,int64,0,0.0,1057
+invoice_date,datetime64[us],0,0.0,47635
+price,float64,0,0.0,2807
+customer_id,float64,243007,22.767,5942
+country,str,0,0.0,43
+_source_sheet,str,0,0.0,2
+revenue,float64,0,0.0,9113

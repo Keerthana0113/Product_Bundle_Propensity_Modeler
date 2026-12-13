@@ -1,0 +1,21 @@
+{
+  "feature_columns": [
+    "bundle_unit_price_sum",
+    "avg_item_price",
+    "bundle_size",
+    "avg_item_popularity",
+    "prior_avg_bundle_qty",
+    "prior_expected_revenue_proxy",
+    "rule_support",
+    "rule_confidence",
+    "rule_lift",
+    "month",
+    "is_peak_season"
+  ],
+  "target": "expected_bundle_revenue",
+  "test_size": 0.2,
+  "random_state": 42,
+  "training_samples": 1093,
+  "test_samples": 274,
+  "total_bundle_cohorts": 1367
+}

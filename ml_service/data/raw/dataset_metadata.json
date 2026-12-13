@@ -1,0 +1,53 @@
+{
+  "source_file": "C:\\Users\\mohan\\OneDrive\\Desktop\\5thsem_project\\ml_service\\data\\raw\\online_retail_II.xlsx",
+  "file_name": "online_retail_II.xlsx",
+  "file_size_bytes": 45642719,
+  "file_mtime": 1794575666.859069,
+  "file_format": "xlsx",
+  "sheets": [
+    {
+      "sheet": "Year 2009-2010",
+      "rows": 525461,
+      "columns": 8
+    },
+    {
+      "sheet": "Year 2010-2011",
+      "rows": 541910,
+      "columns": 8
+    }
+  ],
+  "row_count": 1067371,
+  "column_count": 8,
+  "original_columns": [
+    "Invoice",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "Price",
+    "Customer ID",
+    "Country"
+  ],
+  "column_mapping": {
+    "invoice": "Invoice",
+    "stock_code": "StockCode",
+    "description": "Description",
+    "quantity": "Quantity",
+    "price": "Price",
+    "invoice_date": "InvoiceDate",
+    "customer_id": "Customer ID",
+    "country": "Country",
+    "category": null
+  },
+  "dtypes": {
+    "Invoice": "object",
+    "StockCode": "object",
+    "Description": "object",
+    "Quantity": "int64",
+    "InvoiceDate": "datetime64[us]",
+    "Price": "float64",
+    "Customer ID": "float64",
+    "Country": "str"
+  },
+  "ingested_at": "2026-12-13T15:27:46.520778+00:00"
+}

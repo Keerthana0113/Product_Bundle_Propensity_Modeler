@@ -1,0 +1,31 @@
+{
+  "raw_rows": 1067371,
+  "cleaned_rows": 1003188,
+  "retention_pct": 93.99,
+  "steps": {
+    "duplicates_removed": 34335,
+    "cancelled_or_invalid_invoices_removed": 19110,
+    "missing_product_rows_removed": 4387,
+    "non_product_rows_removed": 4718,
+    "negative_or_invalid_qty_removed": 652,
+    "invalid_price_removed": 951,
+    "extreme_outlier_removed": 30,
+    "invalid_date_removed": 0
+  },
+  "cleaned_summary": {
+    "unique_transactions": 39511,
+    "unique_products": 4709,
+    "unique_customers_excluding_guest": 5852,
+    "guest_rows": 226639,
+    "total_revenue": 19348677.23,
+    "total_units": 10795315,
+    "avg_basket_size": 25.1,
+    "avg_order_value": 489.7
+  },
+  "files": {
+    "cleaned_parquet": "C:\\Users\\mohan\\OneDrive\\Desktop\\5thsem_project\\ml_service\\data\\processed\\cleaned_transactions.parquet",
+    "cleaned_csv": "C:\\Users\\mohan\\OneDrive\\Desktop\\5thsem_project\\ml_service\\data\\processed\\cleaned_transactions.csv",
+    "product_catalog_csv": "C:\\Users\\mohan\\OneDrive\\Desktop\\5thsem_project\\ml_service\\data\\processed\\product_catalog.csv",
+    "product_catalog_json": "C:\\Users\\mohan\\OneDrive\\Desktop\\5thsem_project\\ml_service\\data\\processed\\product_catalog.json"
+  }
+}

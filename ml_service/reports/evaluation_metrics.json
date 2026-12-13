@@ -1,0 +1,1236 @@
+{
+  "model_type": "LinearRegression (StandardScaler Pipeline)",
+  "target_variable": "expected_bundle_revenue (per bundle order)",
+  "mae": 22.7621,
+  "mse": 1040.015,
+  "rmse": 32.2493,
+  "r2_score": 0.5862,
+  "train_samples": 1093,
+  "test_samples": 274,
+  "intercept": 62.914,
+  "coefficients": [
+    {
+      "feature": "bundle_size",
+      "standardized_coef": 41.1436
+    },
+    {
+      "feature": "avg_item_price",
+      "standardized_coef": 26.1283
+    },
+    {
+      "feature": "bundle_unit_price_sum",
+      "standardized_coef": -19.1622
+    },
+    {
+      "feature": "prior_avg_bundle_qty",
+      "standardized_coef": -6.7487
+    },
+    {
+      "feature": "rule_lift",
+      "standardized_coef": -6.6464
+    },
+    {
+      "feature": "rule_support",
+      "standardized_coef": 4.4677
+    },
+    {
+      "feature": "prior_expected_revenue_proxy",
+      "standardized_coef": 4.4567
+    },
+    {
+      "feature": "rule_confidence",
+      "standardized_coef": -3.4247
+    },
+    {
+      "feature": "avg_item_popularity",
+      "standardized_coef": 2.3204
+    },
+    {
+      "feature": "is_peak_season",
+      "standardized_coef": 1.6547
+    },
+    {
+      "feature": "month",
+      "standardized_coef": -1.56
+    }
+  ],
+  "plots": {
+    "actual_vs_predicted": "/ml-static/reports/actual_vs_predicted.png",
+    "residuals_plot": "/ml-static/reports/residuals_plot.png",
+    "feature_correlations": "/ml-static/reports/feature_correlations.png"
+  },
+  "test_scatter_sample": [
+    {
+      "bundle_key": "20723 | 20724 | 22356",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 74.5364,
+      "predicted_bundle_revenue": 94.48,
+      "residual": -19.94
+    },
+    {
+      "bundle_key": "84997A | 84997D",
+      "bundle_names": "GREEN 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 115.5783,
+      "predicted_bundle_revenue": 59.28,
+      "residual": 56.3
+    },
+    {
+      "bundle_key": "20675 | 20676",
+      "bundle_names": "BLUE POLKADOT BOWL + RED RETROSPOT BOWL",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 49.7071,
+      "predicted_bundle_revenue": 31.92,
+      "residual": 17.79
+    },
+    {
+      "bundle_key": "22726 | 22727",
+      "bundle_names": "ALARM CLOCK BAKELIKE GREEN + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 66.8075,
+      "predicted_bundle_revenue": 65.93,
+      "residual": 0.88
+    },
+    {
+      "bundle_key": "21899 | 21900",
+      "bundle_names": "KEY FOB , GARAGE DESIGN + KEY FOB , SHED",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 10.694,
+      "predicted_bundle_revenue": 10.07,
+      "residual": 0.62
+    },
+    {
+      "bundle_key": "22745 | 22748",
+      "bundle_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 18.8008,
+      "predicted_bundle_revenue": 21.59,
+      "residual": -2.79
+    },
+    {
+      "bundle_key": "22423 | 22697 | 22698",
+      "bundle_names": "REGENCY CAKESTAND 3 TIER + PINK REGENCY TEACUP AND SAUCER + GREEN REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 149.0084,
+      "predicted_bundle_revenue": 114.88,
+      "residual": 34.13
+    },
+    {
+      "bundle_key": "85014A | 85014B",
+      "bundle_names": "BLACK/BLUE POLKADOT UMBRELLA + RED RETROSPOT UMBRELLA",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 62.2763,
+      "predicted_bundle_revenue": 76.81,
+      "residual": -14.53
+    },
+    {
+      "bundle_key": "21080 | 21086 | 21094",
+      "bundle_names": "SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER CUPS + SET/6 RED SPOTTY PAPER PLATES",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 29.5858,
+      "predicted_bundle_revenue": 66.96,
+      "residual": -37.37
+    },
+    {
+      "bundle_key": "84970L | 84970S",
+      "bundle_names": "SINGLE HEART ZINC T-LIGHT HOLDER + HANGING HEART ZINC T-LIGHT HOLDER",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 26.09,
+      "predicted_bundle_revenue": 37.95,
+      "residual": -11.86
+    },
+    {
+      "bundle_key": "84596B | 84596F",
+      "bundle_names": "SMALL MARSHMALLOWS PINK BOWL + SMALL DOLLY MIX DESIGN ORANGE BOWL",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 8.333,
+      "predicted_bundle_revenue": 15.02,
+      "residual": -6.69
+    },
+    {
+      "bundle_key": "21238 | 21242",
+      "bundle_names": "RED RETROSPOT PLATE + RED RETROSPOT CUP",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 37.7469,
+      "predicted_bundle_revenue": 28.55,
+      "residual": 9.2
+    },
+    {
+      "bundle_key": "20723 | 20724 | 20725",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + LUNCH BAG RED RETROSPOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 125.7848,
+      "predicted_bundle_revenue": 97.58,
+      "residual": 28.2
+    },
+    {
+      "bundle_key": "82482 | 82494L",
+      "bundle_names": "WOODEN PICTURE FRAME WHITE FINISH + WOODEN FRAME ANTIQUE WHITE",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 39.9517,
+      "predicted_bundle_revenue": 77.75,
+      "residual": -37.8
+    },
+    {
+      "bundle_key": "20719 | 20724 | 22356",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-08",
+      "actual_bundle_revenue": 97.4732,
+      "predicted_bundle_revenue": 93.31,
+      "residual": 4.16
+    },
+    {
+      "bundle_key": "21239 | 21240",
+      "bundle_names": "PINK POLKADOT CUP + BLUE POLKADOT CUP",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 20.7716,
+      "predicted_bundle_revenue": 17.71,
+      "residual": 3.06
+    },
+    {
+      "bundle_key": "20724 | 22356",
+      "bundle_names": "CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 36.9861,
+      "predicted_bundle_revenue": 47.22,
+      "residual": -10.23
+    },
+    {
+      "bundle_key": "21900 | 21901",
+      "bundle_names": "KEY FOB , BACK DOOR + KEY FOB , SHED",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 4.0727,
+      "predicted_bundle_revenue": 16.77,
+      "residual": -12.7
+    },
+    {
+      "bundle_key": "20723 | 20724 | 20725",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + LUNCH BAG RED RETROSPOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 53.2206,
+      "predicted_bundle_revenue": 94.44,
+      "residual": -41.22
+    },
+    {
+      "bundle_key": "22727 | 22729",
+      "bundle_names": "ALARM CLOCK BAKELIKE ORANGE + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 32.9055,
+      "predicted_bundle_revenue": 54.81,
+      "residual": -21.9
+    },
+    {
+      "bundle_key": "20723 | 20724 | 22356",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 99.746,
+      "predicted_bundle_revenue": 94.13,
+      "residual": 5.62
+    },
+    {
+      "bundle_key": "22726 | 22727",
+      "bundle_names": "ALARM CLOCK BAKELIKE GREEN + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 49.74,
+      "predicted_bundle_revenue": 65.4,
+      "residual": -15.66
+    },
+    {
+      "bundle_key": "22423 | 22697 | 22699",
+      "bundle_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 158.29,
+      "predicted_bundle_revenue": 122.68,
+      "residual": 35.61
+    },
+    {
+      "bundle_key": "22697 | 22698",
+      "bundle_names": "PINK REGENCY TEACUP AND SAUCER + GREEN REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 53.009,
+      "predicted_bundle_revenue": 50.67,
+      "residual": 2.34
+    },
+    {
+      "bundle_key": "21977 | 84991 | 84992",
+      "bundle_names": "PACK OF 60 PINK PAISLEY CAKE CASES + 72 SWEETHEART FAIRY CAKE CASES + 60 TEATIME FAIRY CAKE CASES",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 16.5738,
+      "predicted_bundle_revenue": 85.2,
+      "residual": -68.63
+    },
+    {
+      "bundle_key": "84997C | 84997D",
+      "bundle_names": "BLUE 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 81.4582,
+      "predicted_bundle_revenue": 59.46,
+      "residual": 22.0
+    },
+    {
+      "bundle_key": "20724 | 22356 | 85099B",
+      "bundle_names": "CHARLOTTE BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-08",
+      "actual_bundle_revenue": 87.7118,
+      "predicted_bundle_revenue": 95.73,
+      "residual": -8.02
+    },
+    {
+      "bundle_key": "22271 | 22273",
+      "bundle_names": "FELTCRAFT DOLL ROSIE + FELTCRAFT DOLL MOLLY",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 17.7,
+      "predicted_bundle_revenue": 52.45,
+      "residual": -34.75
+    },
+    {
+      "bundle_key": "22745 | 22748",
+      "bundle_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 11.6073,
+      "predicted_bundle_revenue": 23.86,
+      "residual": -12.25
+    },
+    {
+      "bundle_key": "23199 | 23200",
+      "bundle_names": "JUMBO BAG PEARS + JUMBO BAG APPLES",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 44.7645,
+      "predicted_bundle_revenue": 36.27,
+      "residual": 8.49
+    },
+    {
+      "bundle_key": "84997B | 84997C | 84997D",
+      "bundle_names": "RED 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET + BLUE 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 112.7676,
+      "predicted_bundle_revenue": 104.62,
+      "residual": 8.15
+    },
+    {
+      "bundle_key": "21136 | 84879",
+      "bundle_names": "PAINTED METAL PEARS ASSORTED + ASSORTED COLOUR BIRD ORNAMENT",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 54.1667,
+      "predicted_bundle_revenue": 42.72,
+      "residual": 11.45
+    },
+    {
+      "bundle_key": "20724 | 22356 | 85099B",
+      "bundle_names": "CHARLOTTE BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 49.2362,
+      "predicted_bundle_revenue": 97.92,
+      "residual": -48.68
+    },
+    {
+      "bundle_key": "20724 | 22356 | 85099B",
+      "bundle_names": "CHARLOTTE BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 26.2,
+      "predicted_bundle_revenue": 97.57,
+      "residual": -71.37
+    },
+    {
+      "bundle_key": "20724 | 20725 | 22355",
+      "bundle_names": "LUNCH BAG RED RETROSPOT + CHARLOTTE BAG SUKI DESIGN + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 165.3357,
+      "predicted_bundle_revenue": 97.49,
+      "residual": 67.85
+    },
+    {
+      "bundle_key": "21238 | 21239",
+      "bundle_names": "PINK POLKADOT CUP + RED RETROSPOT CUP",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 9.063,
+      "predicted_bundle_revenue": 24.64,
+      "residual": -15.58
+    },
+    {
+      "bundle_key": "20675 | 20676",
+      "bundle_names": "BLUE POLKADOT BOWL + RED RETROSPOT BOWL",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 17.8856,
+      "predicted_bundle_revenue": 31.57,
+      "residual": -13.68
+    },
+    {
+      "bundle_key": "22745 | 22748",
+      "bundle_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "year_month": "2011-08",
+      "actual_bundle_revenue": 25.984,
+      "predicted_bundle_revenue": 22.02,
+      "residual": 3.96
+    },
+    {
+      "bundle_key": "22568 | 22570",
+      "bundle_names": "FELTCRAFT CUSHION RABBIT + FELTCRAFT CUSHION OWL",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 39.343,
+      "predicted_bundle_revenue": 55.99,
+      "residual": -16.65
+    },
+    {
+      "bundle_key": "21668 | 21670",
+      "bundle_names": "BLUE SPOT CERAMIC DRAWER KNOB + RED STRIPE CERAMIC DRAWER KNOB",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 42.9647,
+      "predicted_bundle_revenue": 30.05,
+      "residual": 12.91
+    },
+    {
+      "bundle_key": "84596B | 84596F",
+      "bundle_names": "SMALL MARSHMALLOWS PINK BOWL + SMALL DOLLY MIX DESIGN ORANGE BOWL",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 9.1652,
+      "predicted_bundle_revenue": 17.29,
+      "residual": -8.12
+    },
+    {
+      "bundle_key": "20675 | 20677",
+      "bundle_names": "BLUE POLKADOT BOWL + PINK POLKADOT BOWL",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 22.2889,
+      "predicted_bundle_revenue": 21.56,
+      "residual": 0.73
+    },
+    {
+      "bundle_key": "21080 | 21086",
+      "bundle_names": "SET/6 RED SPOTTY PAPER CUPS + SET/20 RED RETROSPOT PAPER NAPKINS",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 21.435,
+      "predicted_bundle_revenue": 32.34,
+      "residual": -10.91
+    },
+    {
+      "bundle_key": "21136 | 84879",
+      "bundle_names": "PAINTED METAL PEARS ASSORTED + ASSORTED COLOUR BIRD ORNAMENT",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 48.4467,
+      "predicted_bundle_revenue": 41.76,
+      "residual": 6.69
+    },
+    {
+      "bundle_key": "84997A | 84997B",
+      "bundle_names": "GREEN 3 PIECE MINI DOTS CUTLERY SET + RED 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 27.3424,
+      "predicted_bundle_revenue": 56.78,
+      "residual": -29.44
+    },
+    {
+      "bundle_key": "20723 | 20724 | 22356",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 81.1406,
+      "predicted_bundle_revenue": 94.57,
+      "residual": -13.43
+    },
+    {
+      "bundle_key": "82483 | 82486",
+      "bundle_names": "WOOD 2 DRAWER CABINET WHITE FINISH + WOOD S/3 CABINET ANT WHITE FINISH",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 63.4486,
+      "predicted_bundle_revenue": 93.28,
+      "residual": -29.83
+    },
+    {
+      "bundle_key": "20724 | 21212 | 22356",
+      "bundle_names": "PACK OF 72 RETROSPOT CAKE CASES + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 74.3064,
+      "predicted_bundle_revenue": 87.36,
+      "residual": -13.05
+    },
+    {
+      "bundle_key": "23202 | 23203",
+      "bundle_names": "JUMBO BAG VINTAGE LEAF + JUMBO BAG VINTAGE DOILY",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 72.8659,
+      "predicted_bundle_revenue": 48.58,
+      "residual": 24.29
+    },
+    {
+      "bundle_key": "23300 | 23301",
+      "bundle_names": "GARDENERS KNEELING PAD CUP OF TEA + GARDENERS KNEELING PAD KEEP CALM",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 24.4069,
+      "predicted_bundle_revenue": 35.1,
+      "residual": -10.69
+    },
+    {
+      "bundle_key": "21668 | 21669",
+      "bundle_names": "BLUE STRIPE CERAMIC DRAWER KNOB + RED STRIPE CERAMIC DRAWER KNOB",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 38.732,
+      "predicted_bundle_revenue": 24.7,
+      "residual": 14.03
+    },
+    {
+      "bundle_key": "23199 | 23200",
+      "bundle_names": "JUMBO BAG PEARS + JUMBO BAG APPLES",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 50.889,
+      "predicted_bundle_revenue": 34.52,
+      "residual": 16.37
+    },
+    {
+      "bundle_key": "20724 | 21212 | 22356",
+      "bundle_names": "PACK OF 72 RETROSPOT CAKE CASES + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 66.2785,
+      "predicted_bundle_revenue": 87.27,
+      "residual": -20.99
+    },
+    {
+      "bundle_key": "22745 | 22746",
+      "bundle_names": "POPPY'S PLAYHOUSE LIVINGROOM + POPPY'S PLAYHOUSE BEDROOM",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 11.0775,
+      "predicted_bundle_revenue": 18.06,
+      "residual": -6.98
+    },
+    {
+      "bundle_key": "82578 | 82581",
+      "bundle_names": "KITCHEN METAL SIGN + TOILET METAL SIGN",
+      "year_month": "2011-08",
+      "actual_bundle_revenue": 8.5235,
+      "predicted_bundle_revenue": 23.39,
+      "residual": -14.87
+    },
+    {
+      "bundle_key": "22726 | 22727",
+      "bundle_names": "ALARM CLOCK BAKELIKE GREEN + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 99.7239,
+      "predicted_bundle_revenue": 66.8,
+      "residual": 32.92
+    },
+    {
+      "bundle_key": "82580 | 82581",
+      "bundle_names": "TOILET METAL SIGN + BATHROOM METAL SIGN",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 8.786,
+      "predicted_bundle_revenue": 29.16,
+      "residual": -20.37
+    },
+    {
+      "bundle_key": "82578 | 82581",
+      "bundle_names": "KITCHEN METAL SIGN + TOILET METAL SIGN",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 8.9083,
+      "predicted_bundle_revenue": 26.45,
+      "residual": -17.54
+    },
+    {
+      "bundle_key": "20971 | 20972",
+      "bundle_names": "PINK BLUE FELT CRAFT TRINKET BOX + PINK CREAM FELT CRAFT TRINKET BOX",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 33.09,
+      "predicted_bundle_revenue": 40.82,
+      "residual": -7.73
+    },
+    {
+      "bundle_key": "22727 | 22730",
+      "bundle_names": "ALARM CLOCK BAKELIKE IVORY + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 44.2464,
+      "predicted_bundle_revenue": 56.39,
+      "residual": -12.14
+    },
+    {
+      "bundle_key": "22697 | 22698 | 22699",
+      "bundle_names": "PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER + GREEN REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 124.0956,
+      "predicted_bundle_revenue": 99.93,
+      "residual": 24.17
+    },
+    {
+      "bundle_key": "15056BL | 20679",
+      "bundle_names": "EDWARDIAN PARASOL RED + EDWARDIAN PARASOL BLACK",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 95.53,
+      "predicted_bundle_revenue": 80.33,
+      "residual": 15.2
+    },
+    {
+      "bundle_key": "84997B | 84997C | 84997D",
+      "bundle_names": "RED 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET + BLUE 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 164.6641,
+      "predicted_bundle_revenue": 105.4,
+      "residual": 59.26
+    },
+    {
+      "bundle_key": "21977 | 84991 | 84992",
+      "bundle_names": "PACK OF 60 PINK PAISLEY CAKE CASES + 72 SWEETHEART FAIRY CAKE CASES + 60 TEATIME FAIRY CAKE CASES",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 62.9333,
+      "predicted_bundle_revenue": 84.32,
+      "residual": -21.39
+    },
+    {
+      "bundle_key": "20719 | 20723 | 20724 | 22356",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 174.2752,
+      "predicted_bundle_revenue": 149.59,
+      "residual": 24.69
+    },
+    {
+      "bundle_key": "21668 | 21669",
+      "bundle_names": "BLUE STRIPE CERAMIC DRAWER KNOB + RED STRIPE CERAMIC DRAWER KNOB",
+      "year_month": "2011-04",
+      "actual_bundle_revenue": 31.4922,
+      "predicted_bundle_revenue": 26.89,
+      "residual": 4.6
+    },
+    {
+      "bundle_key": "22697 | 22698",
+      "bundle_names": "PINK REGENCY TEACUP AND SAUCER + GREEN REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 31.0543,
+      "predicted_bundle_revenue": 50.23,
+      "residual": -19.18
+    },
+    {
+      "bundle_key": "84997B | 84997C",
+      "bundle_names": "BLUE 3 PIECE MINI DOTS CUTLERY SET + RED 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 90.3845,
+      "predicted_bundle_revenue": 61.14,
+      "residual": 29.24
+    },
+    {
+      "bundle_key": "22386 | 85099B | 85099F",
+      "bundle_names": "JUMBO BAG PINK POLKADOT + JUMBO BAG STRAWBERRY + JUMBO BAG RED RETROSPOT",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 195.7093,
+      "predicted_bundle_revenue": 112.34,
+      "residual": 83.37
+    },
+    {
+      "bundle_key": "20724 | 21212 | 22356",
+      "bundle_names": "PACK OF 72 RETROSPOT CAKE CASES + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 86.1887,
+      "predicted_bundle_revenue": 85.08,
+      "residual": 1.11
+    },
+    {
+      "bundle_key": "21080 | 21086",
+      "bundle_names": "SET/6 RED SPOTTY PAPER CUPS + SET/20 RED RETROSPOT PAPER NAPKINS",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 32.7685,
+      "predicted_bundle_revenue": 33.13,
+      "residual": -0.36
+    },
+    {
+      "bundle_key": "20724 | 22356",
+      "bundle_names": "CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 52.2201,
+      "predicted_bundle_revenue": 48.62,
+      "residual": 3.6
+    },
+    {
+      "bundle_key": "22568 | 22570",
+      "bundle_names": "FELTCRAFT CUSHION RABBIT + FELTCRAFT CUSHION OWL",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 119.92,
+      "predicted_bundle_revenue": 57.74,
+      "residual": 62.18
+    },
+    {
+      "bundle_key": "85099B | 85099F",
+      "bundle_names": "JUMBO BAG STRAWBERRY + JUMBO BAG RED RETROSPOT",
+      "year_month": "2011-04",
+      "actual_bundle_revenue": 73.0333,
+      "predicted_bundle_revenue": 70.4,
+      "residual": 2.63
+    },
+    {
+      "bundle_key": "84997C | 84997D",
+      "bundle_names": "BLUE 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 62.5755,
+      "predicted_bundle_revenue": 62.09,
+      "residual": 0.49
+    },
+    {
+      "bundle_key": "22697 | 22699",
+      "bundle_names": "GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 44.1553,
+      "predicted_bundle_revenue": 59.83,
+      "residual": -15.67
+    },
+    {
+      "bundle_key": "82482 | 82494L",
+      "bundle_names": "WOODEN PICTURE FRAME WHITE FINISH + WOODEN FRAME ANTIQUE WHITE",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 40.1424,
+      "predicted_bundle_revenue": 76.87,
+      "residual": -36.73
+    },
+    {
+      "bundle_key": "22386 | 85099B",
+      "bundle_names": "JUMBO BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 71.1615,
+      "predicted_bundle_revenue": 77.37,
+      "residual": -6.21
+    },
+    {
+      "bundle_key": "22271 | 22273",
+      "bundle_names": "FELTCRAFT DOLL ROSIE + FELTCRAFT DOLL MOLLY",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 36.3548,
+      "predicted_bundle_revenue": 48.96,
+      "residual": -12.61
+    },
+    {
+      "bundle_key": "21080 | 21086 | 21094",
+      "bundle_names": "SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER CUPS + SET/6 RED SPOTTY PAPER PLATES",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 51.6329,
+      "predicted_bundle_revenue": 69.59,
+      "residual": -17.96
+    },
+    {
+      "bundle_key": "22698 | 22699",
+      "bundle_names": "PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 52.4215,
+      "predicted_bundle_revenue": 53.13,
+      "residual": -0.71
+    },
+    {
+      "bundle_key": "21231 | 21232",
+      "bundle_names": "SWEETHEART CERAMIC TRINKET BOX + STRAWBERRY CERAMIC TRINKET BOX",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 27.28,
+      "predicted_bundle_revenue": 53.01,
+      "residual": -25.73
+    },
+    {
+      "bundle_key": "22423 | 22698 | 22699",
+      "bundle_names": "REGENCY CAKESTAND 3 TIER + PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 113.1508,
+      "predicted_bundle_revenue": 120.4,
+      "residual": -7.25
+    },
+    {
+      "bundle_key": "21668 | 21671",
+      "bundle_names": "RED SPOT CERAMIC DRAWER KNOB + RED STRIPE CERAMIC DRAWER KNOB",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 29.8139,
+      "predicted_bundle_revenue": 26.5,
+      "residual": 3.31
+    },
+    {
+      "bundle_key": "22745 | 22748",
+      "bundle_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 28.6143,
+      "predicted_bundle_revenue": 24.3,
+      "residual": 4.31
+    },
+    {
+      "bundle_key": "22727 | 22730",
+      "bundle_names": "ALARM CLOCK BAKELIKE IVORY + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 59.988,
+      "predicted_bundle_revenue": 57.36,
+      "residual": 2.63
+    },
+    {
+      "bundle_key": "20974 | 20975",
+      "bundle_names": "12 PENCILS SMALL TUBE SKULL + 12 PENCILS SMALL TUBE RED RETROSPOT",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 15.5585,
+      "predicted_bundle_revenue": 25.17,
+      "residual": -9.61
+    },
+    {
+      "bundle_key": "20723 | 22355 | 22356",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG SUKI DESIGN + CHARLOTTE BAG PINK POLKADOT",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 180.0517,
+      "predicted_bundle_revenue": 95.48,
+      "residual": 84.57
+    },
+    {
+      "bundle_key": "85014A | 85014B",
+      "bundle_names": "BLACK/BLUE POLKADOT UMBRELLA + RED RETROSPOT UMBRELLA",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 29.75,
+      "predicted_bundle_revenue": 77.24,
+      "residual": -47.49
+    },
+    {
+      "bundle_key": "22698 | 22699",
+      "bundle_names": "PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-12",
+      "actual_bundle_revenue": 60.2446,
+      "predicted_bundle_revenue": 52.34,
+      "residual": 7.9
+    },
+    {
+      "bundle_key": "82578 | 82580",
+      "bundle_names": "KITCHEN METAL SIGN + BATHROOM METAL SIGN",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 6.1267,
+      "predicted_bundle_revenue": 24.54,
+      "residual": -18.41
+    },
+    {
+      "bundle_key": "20724 | 22355 | 22356",
+      "bundle_names": "CHARLOTTE BAG SUKI DESIGN + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 125.6609,
+      "predicted_bundle_revenue": 97.87,
+      "residual": 27.79
+    },
+    {
+      "bundle_key": "84997B | 84997D",
+      "bundle_names": "RED 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 90.144,
+      "predicted_bundle_revenue": 65.63,
+      "residual": 24.51
+    },
+    {
+      "bundle_key": "20971 | 20972",
+      "bundle_names": "PINK BLUE FELT CRAFT TRINKET BOX + PINK CREAM FELT CRAFT TRINKET BOX",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 18.5059,
+      "predicted_bundle_revenue": 40.39,
+      "residual": -21.88
+    },
+    {
+      "bundle_key": "20971 | 20972",
+      "bundle_names": "PINK BLUE FELT CRAFT TRINKET BOX + PINK CREAM FELT CRAFT TRINKET BOX",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 15.9795,
+      "predicted_bundle_revenue": 41.79,
+      "residual": -25.81
+    },
+    {
+      "bundle_key": "20719 | 20723 | 22355",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG SUKI DESIGN",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 142.7982,
+      "predicted_bundle_revenue": 92.47,
+      "residual": 50.33
+    },
+    {
+      "bundle_key": "20724 | 20725 | 22356",
+      "bundle_names": "LUNCH BAG RED RETROSPOT + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 59.4912,
+      "predicted_bundle_revenue": 96.11,
+      "residual": -36.62
+    },
+    {
+      "bundle_key": "21238 | 21239",
+      "bundle_names": "PINK POLKADOT CUP + RED RETROSPOT CUP",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 34.09,
+      "predicted_bundle_revenue": 27.26,
+      "residual": 6.83
+    },
+    {
+      "bundle_key": "22568 | 22570",
+      "bundle_names": "FELTCRAFT CUSHION RABBIT + FELTCRAFT CUSHION OWL",
+      "year_month": "2011-09",
+      "actual_bundle_revenue": 41.4848,
+      "predicted_bundle_revenue": 54.68,
+      "residual": -13.2
+    },
+    {
+      "bundle_key": "20675 | 20676",
+      "bundle_names": "BLUE POLKADOT BOWL + RED RETROSPOT BOWL",
+      "year_month": "2011-04",
+      "actual_bundle_revenue": 22.4829,
+      "predicted_bundle_revenue": 30.61,
+      "residual": -8.13
+    },
+    {
+      "bundle_key": "85099B | 85099F",
+      "bundle_names": "JUMBO BAG STRAWBERRY + JUMBO BAG RED RETROSPOT",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 103.6338,
+      "predicted_bundle_revenue": 71.28,
+      "residual": 32.35
+    },
+    {
+      "bundle_key": "15056BL | 20679",
+      "bundle_names": "EDWARDIAN PARASOL RED + EDWARDIAN PARASOL BLACK",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 122.8556,
+      "predicted_bundle_revenue": 82.95,
+      "residual": 39.91
+    },
+    {
+      "bundle_key": "22423 | 22697 | 22699",
+      "bundle_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 145.7988,
+      "predicted_bundle_revenue": 125.75,
+      "residual": 20.05
+    },
+    {
+      "bundle_key": "20719 | 20723 | 22356",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT",
+      "year_month": "2011-03",
+      "actual_bundle_revenue": 150.2772,
+      "predicted_bundle_revenue": 95.16,
+      "residual": 55.12
+    },
+    {
+      "bundle_key": "20723 | 22355 | 22356",
+      "bundle_names": "STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG SUKI DESIGN + CHARLOTTE BAG PINK POLKADOT",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 146.4738,
+      "predicted_bundle_revenue": 94.95,
+      "residual": 51.52
+    },
+    {
+      "bundle_key": "20719 | 20723 | 20724 | 22356",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 129.3233,
+      "predicted_bundle_revenue": 150.82,
+      "residual": -21.5
+    },
+    {
+      "bundle_key": "20724 | 22356 | 85099B",
+      "bundle_names": "CHARLOTTE BAG PINK POLKADOT + JUMBO BAG RED RETROSPOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-07",
+      "actual_bundle_revenue": 46.8163,
+      "predicted_bundle_revenue": 96.17,
+      "residual": -49.35
+    },
+    {
+      "bundle_key": "22423 | 22697 | 22699",
+      "bundle_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "year_month": "2011-08",
+      "actual_bundle_revenue": 155.7721,
+      "predicted_bundle_revenue": 123.12,
+      "residual": 32.65
+    },
+    {
+      "bundle_key": "82483 | 82486",
+      "bundle_names": "WOOD 2 DRAWER CABINET WHITE FINISH + WOOD S/3 CABINET ANT WHITE FINISH",
+      "year_month": "2011-02",
+      "actual_bundle_revenue": 60.0559,
+      "predicted_bundle_revenue": 96.34,
+      "residual": -36.28
+    },
+    {
+      "bundle_key": "20719 | 20723 | 22356",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT",
+      "year_month": "2011-04",
+      "actual_bundle_revenue": 80.3769,
+      "predicted_bundle_revenue": 94.72,
+      "residual": -14.34
+    },
+    {
+      "bundle_key": "21668 | 21669",
+      "bundle_names": "BLUE STRIPE CERAMIC DRAWER KNOB + RED STRIPE CERAMIC DRAWER KNOB",
+      "year_month": "2011-05",
+      "actual_bundle_revenue": 34.584,
+      "predicted_bundle_revenue": 26.45,
+      "residual": 8.13
+    },
+    {
+      "bundle_key": "20724 | 21212 | 22356",
+      "bundle_names": "PACK OF 72 RETROSPOT CAKE CASES + CHARLOTTE BAG PINK POLKADOT + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-08",
+      "actual_bundle_revenue": 133.3075,
+      "predicted_bundle_revenue": 84.64,
+      "residual": 48.67
+    },
+    {
+      "bundle_key": "15056BL | 20679",
+      "bundle_names": "EDWARDIAN PARASOL RED + EDWARDIAN PARASOL BLACK",
+      "year_month": "2011-11",
+      "actual_bundle_revenue": 66.505,
+      "predicted_bundle_revenue": 82.16,
+      "residual": -15.66
+    },
+    {
+      "bundle_key": "21231 | 21232",
+      "bundle_names": "SWEETHEART CERAMIC TRINKET BOX + STRAWBERRY CERAMIC TRINKET BOX",
+      "year_month": "2011-10",
+      "actual_bundle_revenue": 31.6129,
+      "predicted_bundle_revenue": 54.41,
+      "residual": -22.8
+    },
+    {
+      "bundle_key": "20719 | 20724",
+      "bundle_names": "WOODLAND CHARLOTTE BAG + RED RETROSPOT CHARLOTTE BAG",
+      "year_month": "2011-01",
+      "actual_bundle_revenue": 50.0503,
+      "predicted_bundle_revenue": 49.22,
+      "residual": 0.83
+    },
+    {
+      "bundle_key": "85099B | 85099F",
+      "bundle_names": "JUMBO BAG STRAWBERRY + JUMBO BAG RED RETROSPOT",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 103.3735,
+      "predicted_bundle_revenue": 69.53,
+      "residual": 33.84
+    },
+    {
+      "bundle_key": "84997B | 84997D",
+      "bundle_names": "RED 3 PIECE MINI DOTS CUTLERY SET + PINK 3 PIECE MINI DOTS CUTLERY SET",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 78.3132,
+      "predicted_bundle_revenue": 67.91,
+      "residual": 10.4
+    },
+    {
+      "bundle_key": "21977 | 84991 | 84992",
+      "bundle_names": "PACK OF 60 PINK PAISLEY CAKE CASES + 72 SWEETHEART FAIRY CAKE CASES + 60 TEATIME FAIRY CAKE CASES",
+      "year_month": "2010-12",
+      "actual_bundle_revenue": 60.6906,
+      "predicted_bundle_revenue": 83.97,
+      "residual": -23.28
+    },
+    {
+      "bundle_key": "22749 | 22750",
+      "bundle_names": "FELTCRAFT PRINCESS LOLA DOLL + FELTCRAFT PRINCESS CHARLOTTE DOLL",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 72.0263,
+      "predicted_bundle_revenue": 44.49,
+      "residual": 27.54
+    },
+    {
+      "bundle_key": "22727 | 22729",
+      "bundle_names": "ALARM CLOCK BAKELIKE ORANGE + ALARM CLOCK BAKELIKE RED",
+      "year_month": "2011-06",
+      "actual_bundle_revenue": 46.0433,
+      "predicted_bundle_revenue": 53.5,
+      "residual": -7.46
+    }
+  ],
+  "top_predicted_bundles": [
+    {
+      "rule_id": "RULE_0021",
+      "antecedent_codes": "22423 | 22698 | 22699",
+      "consequent_codes": "22697",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "consequent_names": "GREEN REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.918955,
+      "lift": 26.835514,
+      "rule_strength_score": 0.6476,
+      "predicted_bundle_revenue": 164.9,
+      "combined_bundle_score": 0.7235
+    },
+    {
+      "rule_id": "RULE_0035",
+      "antecedent_codes": "22423 | 22698",
+      "consequent_codes": "22697 | 22699",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + PINK REGENCY TEACUP AND SAUCER",
+      "consequent_names": "GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.777976,
+      "lift": 29.727776,
+      "rule_strength_score": 0.6165,
+      "predicted_bundle_revenue": 167.5,
+      "combined_bundle_score": 0.708
+    },
+    {
+      "rule_id": "RULE_0038",
+      "antecedent_codes": "22423 | 22697 | 22698",
+      "consequent_codes": "22699",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER + PINK REGENCY TEACUP AND SAUCER",
+      "consequent_names": "ROSES REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.87069,
+      "lift": 24.15831,
+      "rule_strength_score": 0.6049,
+      "predicted_bundle_revenue": 168.4,
+      "combined_bundle_score": 0.7021
+    },
+    {
+      "rule_id": "RULE_0046",
+      "antecedent_codes": "22423 | 22697 | 22699",
+      "consequent_codes": "22698",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "consequent_names": "PINK REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.745642,
+      "lift": 28.519496,
+      "rule_strength_score": 0.593,
+      "predicted_bundle_revenue": 169.43,
+      "combined_bundle_score": 0.6963
+    },
+    {
+      "rule_id": "RULE_0001",
+      "antecedent_codes": "22746 | 22748",
+      "consequent_codes": "22745",
+      "antecedent_names": "POPPY'S PLAYHOUSE LIVINGROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "consequent_names": "POPPY'S PLAYHOUSE BEDROOM",
+      "bundle_size": 3,
+      "support": 0.010352,
+      "confidence": 0.862882,
+      "lift": 48.49561,
+      "rule_strength_score": 0.8123,
+      "predicted_bundle_revenue": 77.25,
+      "combined_bundle_score": 0.6697
+    },
+    {
+      "rule_id": "RULE_0073",
+      "antecedent_codes": "22423 | 22697",
+      "consequent_codes": "22698 | 22699",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER",
+      "consequent_names": "PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.597764,
+      "lift": 29.086864,
+      "rule_strength_score": 0.5388,
+      "predicted_bundle_revenue": 173.92,
+      "combined_bundle_score": 0.6693
+    },
+    {
+      "rule_id": "RULE_0002",
+      "antecedent_codes": "22745 | 22746",
+      "consequent_codes": "22748",
+      "antecedent_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE LIVINGROOM",
+      "consequent_names": "POPPY'S PLAYHOUSE KITCHEN",
+      "bundle_size": 3,
+      "support": 0.010352,
+      "confidence": 0.887213,
+      "lift": 47.242433,
+      "rule_strength_score": 0.8111,
+      "predicted_bundle_revenue": 77.33,
+      "combined_bundle_score": 0.6691
+    },
+    {
+      "rule_id": "RULE_0003",
+      "antecedent_codes": "22745 | 22748",
+      "consequent_codes": "22746",
+      "antecedent_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "consequent_names": "POPPY'S PLAYHOUSE LIVINGROOM",
+      "bundle_size": 3,
+      "support": 0.010352,
+      "confidence": 0.734341,
+      "lift": 51.442427,
+      "rule_strength_score": 0.7867,
+      "predicted_bundle_revenue": 79.4,
+      "combined_bundle_score": 0.657
+    },
+    {
+      "rule_id": "RULE_0098",
+      "antecedent_codes": "22698 | 22699",
+      "consequent_codes": "22423 | 22697",
+      "antecedent_names": "PINK REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
+      "consequent_names": "REGENCY CAKESTAND 3 TIER + GREEN REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.530777,
+      "lift": 29.086864,
+      "rule_strength_score": 0.512,
+      "predicted_bundle_revenue": 176.14,
+      "combined_bundle_score": 0.6559
+    },
+    {
+      "rule_id": "RULE_0004",
+      "antecedent_codes": "22746",
+      "consequent_codes": "22745 | 22748",
+      "antecedent_names": "POPPY'S PLAYHOUSE LIVINGROOM",
+      "consequent_names": "POPPY'S PLAYHOUSE BEDROOM + POPPY'S PLAYHOUSE KITCHEN",
+      "bundle_size": 3,
+      "support": 0.010352,
+      "confidence": 0.725184,
+      "lift": 51.442427,
+      "rule_strength_score": 0.783,
+      "predicted_bundle_revenue": 79.71,
+      "combined_bundle_score": 0.6552
+    },
+    {
+      "rule_id": "RULE_0103",
+      "antecedent_codes": "22423 | 22699",
+      "consequent_codes": "22697 | 22698",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + ROSES REGENCY TEACUP AND SAUCER",
+      "consequent_names": "GREEN REGENCY TEACUP AND SAUCER + PINK REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.579288,
+      "lift": 26.491442,
+      "rule_strength_score": 0.5087,
+      "predicted_bundle_revenue": 176.38,
+      "combined_bundle_score": 0.6542
+    },
+    {
+      "rule_id": "RULE_0062",
+      "antecedent_codes": "20719 | 20723 | 22356",
+      "consequent_codes": "20724",
+      "antecedent_names": "WOODLAND CHARLOTTE BAG + STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG PINK POLKADOT",
+      "consequent_names": "RED RETROSPOT CHARLOTTE BAG",
+      "bundle_size": 4,
+      "support": 0.010706,
+      "confidence": 0.903841,
+      "lift": 17.548612,
+      "rule_strength_score": 0.5595,
+      "predicted_bundle_revenue": 154.12,
+      "combined_bundle_score": 0.6464
+    },
+    {
+      "rule_id": "RULE_0025",
+      "antecedent_codes": "22423 | 22698",
+      "consequent_codes": "22697",
+      "antecedent_names": "REGENCY CAKESTAND 3 TIER + PINK REGENCY TEACUP AND SAUCER",
+      "consequent_names": "GREEN REGENCY TEACUP AND SAUCER",
+      "bundle_size": 3,
+      "support": 0.012528,
+      "confidence": 0.893517,
+      "lift": 26.092655,
+      "rule_strength_score": 0.6377,
+      "predicted_bundle_revenue": 125.29,
+      "combined_bundle_score": 0.6444
+    },
+    {
+      "rule_id": "RULE_0068",
+      "antecedent_codes": "20723 | 22355 | 22356",
+      "consequent_codes": "20724",
+      "antecedent_names": "STRAWBERRY CHARLOTTE BAG + CHARLOTTE BAG SUKI DESIGN + CHARLOTTE BAG PINK POLKADOT",
+      "consequent_names": "RED RETROSPOT CHARLOTTE BAG",
+      "bundle_size": 4,
+      "support": 0.011263,
+      "confidence": 0.888249,
+      "lift": 17.245883,
+      "rule_strength_score": 0.5529,
+      "predicted_bundle_revenue": 154.82,
+      "combined_bundle_score": 0.6434
+    },
+    {
+      "rule_id": "RULE_0153",
+      "antecedent_codes": "22697 | 22698",
+      "consequent_codes": "22423 | 22699",
+      "antecedent_names": "GREEN REGENCY TEACUP AND SAUCER + PINK REGENCY TEACUP AND SAUCER",
+      "consequent_names": "REGENCY CAKESTAND 3 TIER + ROSES REGENCY TEACUP AND SAUCER",
+      "bundle_size": 4,
+      "support": 0.010908,
+      "confidence": 0.498834,
+      "lift": 26.491442,
+      "rule_strength_score": 0.4765,
+      "predicted_bundle_revenue": 179.04,
+      "combined_bundle_score": 0.6382
+    }
+  ]
+}

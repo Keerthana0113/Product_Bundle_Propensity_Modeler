@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+venv/
+client/dist/
+__pycache__/
+*.pyc
+.env
+server/uploads/
+ml_service/data/raw/*.xlsx
+ml_service/data/raw/*.parquet
+ml_service/data/processed/*.parquet
+ml_service/data/processed/*.csv
+ml_service/models/saved/*.joblib
+ml_service/rag/store/*.bin
+ml_service/rag/store/*.joblib
+ml_service/rag/store/*.json
