@@ -1,10 +1,10 @@
-# Product Bundle Propensity Modeler
-### Complete AI-Powered E-Commerce Recommendation & Bundle Prediction System
+# AAYKE (ಆಯ್ಕೆ) — Product Bundle Propensity Modeler
+### Your Choice. Made Smarter. • AI-Powered E-Commerce & Smart Combination Platform
 
 ---
 
 ## 1. Project Introduction
-**BundleIQ — Product Bundle Propensity Modeler** is a full-stack, AI-powered e-commerce recommendation platform that analyzes customer purchasing behavior from historical retail transactions, discovers frequently co-purchased product bundles using **FP-Growth**, predicts expected bundle revenue using **Linear Regression**, and explains recommendations with **FAISS Retrieval-Augmented Generation (RAG)** and a **Generative AI** assistant.
+**AAYKE (ಆಯ್ಕೆ — meaning Choice / Selection)** is a full-stack, AI-powered e-commerce recommendation platform that analyzes customer purchasing behavior from historical retail transactions, discovers frequently co-purchased product bundles using **FP-Growth**, predicts expected bundle revenue using **Linear Regression**, and explains recommendations with **FAISS Retrieval-Augmented Generation (RAG)** and the **AAYKE Assistant**.
 
 ## 2. Problem Statement
 Traditional online stores either display static "related products" or black-box recommendations that lack commercial revenue prioritization and transparent explanations. Store owners and shoppers both need:

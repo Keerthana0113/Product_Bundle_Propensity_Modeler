@@ -26,6 +26,7 @@ export default {
           blue: "#4B83F5",
         },
         electric: "#4B83F5",
+        saffron: "#F2A93B",
         "app-bg": "#F5F7FC",
         ink: {
           DEFAULT: "#18233B",

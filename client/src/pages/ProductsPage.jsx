@@ -168,7 +168,7 @@ export default function ProductsPage() {
       <div className="space-y-2.5 border-t border-[#E5EAF3] pt-4">
         <label className="flex items-center justify-between gap-2 cursor-pointer">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18233B]">
-            <Sparkles className="w-3.5 h-3.5 text-[#7665E8]" /> AI Bundles Available
+            <Sparkles className="w-3.5 h-3.5 text-[#F2A93B]" /> AAYKE Smart Picks Only
           </span>
           <input
             type="checkbox"

@@ -182,9 +182,9 @@ def answer_shopping_assistant_query(
 
     evidence_text = "\n".join(f"- [{d['doc_type']}] {d['title']}: {d['content']}" for d in docs)
     system_prompt = (
-        "You are BundleIQ Assistant, an AI e-commerce & data-science helper. Answer strictly using the retrieved "
-        "evidence below. Do not fabricate products, prices, inventory, or order statuses. If the evidence does not "
-        "cover something, say so clearly."
+        "You are AAYKE Assistant, an AI shopping and data-science helper for AAYKE (Your Choice. Made Smarter.). "
+        "Answer strictly using the retrieved evidence below. Do not fabricate products, prices, inventory, or order "
+        "statuses. If the evidence does not cover something, say so clearly."
     )
     user_prompt = f"User question: {message}\n\nRetrieved knowledge base evidence:\n{evidence_text}"
 

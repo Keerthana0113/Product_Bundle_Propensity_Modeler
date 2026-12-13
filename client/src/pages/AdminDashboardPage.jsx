@@ -253,8 +253,10 @@ export default function AdminDashboardPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#7665E8]">Business & ML Intelligence</span>
-          <h1 className="text-2xl font-extrabold text-[#101B36]">BundleIQ Admin Console</h1>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#7665E8]">
+            AAYKE (ಆಯ್ಕೆ) • Business &amp; ML Intelligence
+          </span>
+          <h1 className="text-2xl font-extrabold text-[#101B36]">AAYKE Admin Console</h1>
         </div>
         <button
           type="button"

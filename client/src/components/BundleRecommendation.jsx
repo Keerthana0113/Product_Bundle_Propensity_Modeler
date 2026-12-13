@@ -50,10 +50,10 @@ export default function BundleRecommendation({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E5EAF3] pb-5">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2F0FD] text-[#7665E8] text-xs font-bold uppercase tracking-wide mb-2">
-            <Sparkles className="w-3.5 h-3.5" /> FP-Growth + Linear Regression
+            <Sparkles className="w-3.5 h-3.5 text-[#F2A93B]" /> AAYKE Smart Picks
           </div>
           <h2 className="text-2xl font-extrabold text-[#101B36]">
-            Frequently Bought Together — AI Recommended
+            Frequently Bought Together — Picked for You
           </h2>
           <p className="text-sm text-[#758198] mt-1">
             {rankingMethodology ||

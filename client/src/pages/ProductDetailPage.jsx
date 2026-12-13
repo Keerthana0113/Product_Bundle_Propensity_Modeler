@@ -277,7 +277,7 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
               onClick={onOpenAI}
               className="px-4 py-3 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-[#101B36] hover:border-[#7665E8] text-sm font-semibold inline-flex items-center gap-1.5"
             >
-              <Bot className="w-4 h-4 text-[#7665E8]" /> Ask AI
+              <Bot className="w-4 h-4 text-[#7665E8]" /> Ask AAYKE
             </button>
           </div>
 

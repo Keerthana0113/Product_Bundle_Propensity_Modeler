@@ -29,18 +29,18 @@ export default function HeroSection({ sampleProducts = [] }) {
     <section className="bg-[#101B36] text-white border-b border-[#19294A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#19294A] border border-[#4B83F5]/30 text-xs font-semibold text-slate-200">
-            <Sparkles className="w-3.5 h-3.5 text-[#7665E8]" />
-            <span>FP-Growth Association Mining • Linear Regression • FAISS RAG</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#19294A] border border-[#F2A93B]/35 text-xs font-semibold text-slate-200">
+            <span className="w-2 h-2 rounded-full bg-[#F2A93B]" aria-hidden="true" />
+            <span>AAYKE (ಆಯ್ಕೆ) • Your Choice. Made Smarter.</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
-            Smarter Shopping Starts With Better Bundles.
+            Find What You Love. Choose What Goes Together.
           </h1>
 
           <p className="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
-            Discover intelligent product combinations powered by AI and machine learning. Find
-            products that complement each other and shop smarter.
+            Discover products you love, explore thoughtful combinations and enjoy smarter shopping
+            with AI-powered recommendations.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -54,15 +54,18 @@ export default function HeroSection({ sampleProducts = [] }) {
               to="/products?withBundlesOnly=true"
               className="px-6 py-3.5 rounded-xl bg-[#19294A] hover:bg-[#243B6B] border border-[#4B83F5]/35 text-white font-semibold text-sm inline-flex items-center gap-2 transition-colors"
             >
-              Discover AI Bundles
+              Discover Smart Bundles
             </Link>
           </div>
+
+          <p className="text-xs font-semibold tracking-wide text-[#F2A93B]">
+            A little smarter. A lot more thoughtful.
+          </p>
         </div>
 
-        {/* Original Connected Product Node Composition */}
+        {/* Connected Product Composition */}
         <div className="lg:col-span-6">
           <div className="relative bg-[#0A1226] border border-[#19294A] rounded-3xl p-6 sm:p-8 overflow-hidden">
-            {/* Subtle SVG AI Recommendation Connection Graph */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
               viewBox="0 0 500 320"
@@ -72,7 +75,7 @@ export default function HeroSection({ sampleProducts = [] }) {
               <line x1="130" y1="100" x2="250" y2="165" stroke="#4B83F5" strokeWidth="2" strokeDasharray="5 5" />
               <line x1="370" y1="100" x2="250" y2="165" stroke="#7665E8" strokeWidth="2" strokeDasharray="5 5" />
               <line x1="130" y1="100" x2="370" y2="100" stroke="#19294A" strokeWidth="1.5" />
-              <circle cx="250" cy="165" r="24" fill="#19294A" stroke="#7665E8" strokeWidth="2" />
+              <circle cx="250" cy="165" r="24" fill="#19294A" stroke="#F2A93B" strokeWidth="2" />
             </svg>
 
             <div className="relative z-10 grid grid-cols-2 gap-4 items-center">
@@ -82,7 +85,7 @@ export default function HeroSection({ sampleProducts = [] }) {
               >
                 <ProductImage product={heroNodes[0]} className="h-28 w-full" imgClassName="object-contain p-2" />
                 <div className="mt-2.5 px-1">
-                  <div className="text-[10px] font-bold uppercase text-[#7665E8]">Anchor Node</div>
+                  <div className="text-[10px] font-bold uppercase text-[#7665E8]">Your Selection</div>
                   <div className="text-xs font-bold truncate">{heroNodes[0].name}</div>
                   <div className="text-xs font-extrabold text-[#101B36] mt-0.5">
                     £{Number(heroNodes[0].price || 3.14).toFixed(2)}
@@ -96,7 +99,7 @@ export default function HeroSection({ sampleProducts = [] }) {
               >
                 <ProductImage product={heroNodes[2]} className="h-28 w-full" imgClassName="object-contain p-2" />
                 <div className="mt-2.5 px-1">
-                  <div className="text-[10px] font-bold uppercase text-[#4B83F5]">Matched Complement</div>
+                  <div className="text-[10px] font-bold uppercase text-[#4B83F5]">Picked for You</div>
                   <div className="text-xs font-bold truncate">{heroNodes[2].name}</div>
                   <div className="text-xs font-extrabold text-[#101B36] mt-0.5">
                     £{Number(heroNodes[2].price || 2.08).toFixed(2)}
@@ -107,19 +110,19 @@ export default function HeroSection({ sampleProducts = [] }) {
               <div className="col-span-2 flex justify-center pt-1">
                 <Link
                   to={heroNodes[1]._id ? `/products/${heroNodes[1]._id}` : "/products?withBundlesOnly=true"}
-                  className="w-full sm:w-4/5 bg-[#19294A] border border-[#4B83F5]/40 rounded-2xl p-3.5 flex items-center gap-3.5 hover:border-[#7665E8] transition-colors"
+                  className="w-full sm:w-4/5 bg-[#19294A] border border-[#4B83F5]/40 rounded-2xl p-3.5 flex items-center gap-3.5 hover:border-[#F2A93B]/60 transition-colors"
                 >
                   <ProductImage product={heroNodes[1]} className="w-16 h-16 shrink-0" imgClassName="object-contain p-1.5" />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#7665E8] text-white">
-                        AI Propensity Match
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#7665E8] text-white">
+                        <Sparkles className="w-3 h-3 text-[#F2A93B]" /> AAYKE Smart Picks
                       </span>
-                      <span className="text-[11px] text-[#16A36A] font-semibold">5% Bundle Discount</span>
+                      <span className="text-[11px] text-[#F2A93B] font-semibold">5% Bundle Savings</span>
                     </div>
                     <div className="text-xs font-bold text-white truncate mt-1">{heroNodes[1].name}</div>
                     <div className="text-[11px] text-slate-300">
-                      Mined from historical basket co-occurrences
+                      Thoughtful pairings backed by real shopping patterns
                     </div>
                   </div>
                 </Link>

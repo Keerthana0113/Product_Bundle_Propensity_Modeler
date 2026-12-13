@@ -44,7 +44,7 @@ export default function ProductImage({
       <img
         ref={imgRef}
         src={currentSrc}
-        alt={alt || product?.name || "BundleIQ product"}
+        alt={alt || product?.name || "AAYKE product"}
         onLoad={() => setLoaded(true)}
         onError={handleError}
         className={`relative z-10 w-full h-full ${imgClassName}`}

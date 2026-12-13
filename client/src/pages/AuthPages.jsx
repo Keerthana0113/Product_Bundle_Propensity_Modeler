@@ -35,10 +35,10 @@ export function LoginPage() {
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md bg-white rounded-3xl border border-[#E5EAF3] p-8 card-shadow space-y-6">
         <div className="flex flex-col items-center text-center space-y-3">
-          <img src="/assets/branding/bundleiq-logo.svg" alt="BundleIQ" className="h-10 w-auto" />
+          <img src="/assets/branding/aayke-logo.png" alt="AAYKE (ಆಯ್ಕೆ)" className="h-14 w-auto object-contain" />
           <div>
-            <h1 className="text-2xl font-extrabold text-[#101B36]">Welcome Back</h1>
-            <p className="text-xs text-[#758198] mt-1">Sign in to access personalized AI bundles and orders</p>
+            <h1 className="text-2xl font-extrabold text-[#101B36]">Welcome Back to AAYKE</h1>
+            <p className="text-xs text-[#758198] mt-1">Sign in to access AAYKE Smart Picks and your orders</p>
           </div>
         </div>
 
@@ -157,9 +157,9 @@ export function RegisterPage() {
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md bg-white rounded-3xl border border-[#E5EAF3] p-8 card-shadow space-y-6">
         <div className="flex flex-col items-center text-center space-y-3">
-          <img src="/assets/branding/bundleiq-logo.svg" alt="BundleIQ" className="h-10 w-auto" />
+          <img src="/assets/branding/aayke-logo.png" alt="AAYKE (ಆಯ್ಕೆ)" className="h-14 w-auto object-contain" />
           <div>
-            <h1 className="text-2xl font-extrabold text-[#101B36]">Create Customer Account</h1>
+            <h1 className="text-2xl font-extrabold text-[#101B36]">Join AAYKE (ಆಯ್ಕೆ)</h1>
             <p className="text-xs text-[#758198] mt-1">Discover smarter combinations and track orders</p>
           </div>
         </div>

@@ -13,7 +13,7 @@ import api from "../services/api";
 
 const INITIAL_MESSAGE = {
   role: "assistant",
-  text: "Hello! I am BundleIQ AI Assistant. Ask me why a bundle is recommended, what support/confidence/lift mean, or which bundle has the highest predicted revenue. All answers are grounded in our FAISS RAG knowledge base.",
+  text: "Namaskara! Welcome to AAYKE Assistant (ಆಯ್ಕೆ). Ask me why a combination is recommended, what support/confidence/lift mean, or which bundle has the highest predicted revenue.",
   evidence: [],
   provider: null,
 };
@@ -73,7 +73,7 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
         ...prev,
         {
           role: "assistant",
-          text: `The ML/RAG service is currently unavailable (${err.response?.data?.message || err.message}). Please ensure the Python FastAPI service on port 8000 is running.`,
+          text: `AAYKE's ML/RAG service is currently unavailable (${err.response?.data?.message || err.message}). Please verify the FastAPI service on port 8000 is running.`,
           evidence: [],
           isError: true,
         },
@@ -90,22 +90,20 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
 
   return (
     <>
-      {/* Floating Assistant Trigger Button */}
       {!open && (
         <button
           type="button"
           onClick={onOpen}
-          aria-label="Open BundleIQ AI Assistant"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#101B36] hover:bg-[#19294A] text-white shadow-lg border border-[#4B83F5]/35 transition-all"
+          aria-label="Open AAYKE Assistant"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#101B36] hover:bg-[#19294A] text-white shadow-lg border border-[#F2A93B]/45 transition-all"
         >
           <span className="w-7 h-7 rounded-full bg-[#7665E8] flex items-center justify-center">
             <Bot className="w-4 h-4 text-white" />
           </span>
-          <span className="text-xs font-bold tracking-wide">BundleIQ AI</span>
+          <span className="text-xs font-bold tracking-wide">AAYKE Assistant</span>
         </button>
       )}
 
-      {/* Expandable Chat Drawer */}
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end bg-[#0A1226]/45">
           <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-[#E5EAF3]">
@@ -115,9 +113,9 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
                   <Bot className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-bold text-sm truncate">BundleIQ AI Assistant</h3>
+                  <h3 className="font-bold text-sm truncate">AAYKE Assistant (ಆಯ್ಕೆ)</h3>
                   <p className="text-[11px] text-slate-300 truncate">
-                    {activeProduct ? `Context: ${activeProduct.name}` : "Grounded FAISS RAG & ML Insights"}
+                    {activeProduct ? `Context: ${activeProduct.name}` : "Your Choice. Made Smarter."}
                   </p>
                 </div>
               </div>
@@ -133,7 +131,7 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close AI Assistant"
+                  aria-label="Close AAYKE Assistant"
                   className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
                 >
                   <X className="w-5 h-5" />
@@ -205,7 +203,7 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
                 </div>
               ))}
               {loading && (
-                <div className="text-xs text-[#758198] italic">Retrieving FAISS evidence and synthesizing answer...</div>
+                <div className="text-xs text-[#758198] italic">Retrieving FAISS evidence and preparing your answer...</div>
               )}
             </div>
 
@@ -220,7 +218,7 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about bundles, lift, or revenue..."
+                placeholder="Ask AAYKE Assistant about bundles or metrics..."
                 className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] focus:bg-white text-sm focus:outline-none focus:border-[#7665E8]"
               />
               <button
