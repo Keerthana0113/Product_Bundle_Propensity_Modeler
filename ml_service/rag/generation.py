@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Dict, List, Optional
 import httpx
 
@@ -168,17 +169,64 @@ def explain_bundle_recommendation(
     }
 
 
+_GREETING_RE = re.compile(
+    r"^\s*(?:hi+|hello+|hey+|hlo+|yo+|greetings|namaste|namaskara|"
+    r"good\s+(?:morning|afternoon|evening|day)|how\s+are\s+you(?:\s+doing)?|"
+    r"hi\s+there|hello\s+there|hey\s+there)"
+    r"(?:\s+(?:aayke|assistant|bot|there))?\s*[!.,?]*\s*$",
+    re.IGNORECASE,
+)
+
+_GREETING_PREFIX_RE = re.compile(
+    r"^\s*(?:hi+|hello+|hey+|hlo+|namaste|namaskara|good\s+(?:morning|afternoon|evening))"
+    r"(?:\s+(?:aayke|assistant|there))?[\s,!.:;-]+",
+    re.IGNORECASE,
+)
+
+_THANKS_RE = re.compile(
+    r"^\s*(?:thanks(?:\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|ty|thx)\s*[!.,]*\s*$",
+    re.IGNORECASE,
+)
+
+
 def answer_shopping_assistant_query(
     message: str,
     stock_code: Optional[str] = None,
 ) -> Dict:
     """
     Generative AI shopping & analytics assistant grounded strictly in FAISS RAG retrieval.
-    Handles conceptual ML questions (support vs confidence), bundle comparisons,
-    highest predicted revenue queries, and product-specific advice.
+    Handles conversational greetings naturally, plus conceptual ML questions (support vs confidence),
+    bundle comparisons, highest predicted revenue queries, and product-specific advice.
     """
-    docs = retrieve_relevant_context(message, stock_code=stock_code, top_k=6)
-    lower = message.lower()
+    cleaned_msg = (message or "").strip()
+    if _GREETING_RE.match(cleaned_msg):
+        return {
+            "answer": (
+                "Hi! Welcome to **AAYKE (ಆಯ್ಕೆ)** — *Your Choice. Made Smarter.* "
+                "How can I help you today? Feel free to ask about product recommendations, "
+                "support/confidence/lift metrics, or which bundles have the highest predicted revenue."
+            ),
+            "provider_used": "local_rag_fallback",
+            "external_llm_used": False,
+            "retrieved_evidence": [],
+        }
+
+    if _THANKS_RE.match(cleaned_msg):
+        return {
+            "answer": "You're welcome! Let me know if you'd like help exploring any products or smart bundles.",
+            "provider_used": "local_rag_fallback",
+            "external_llm_used": False,
+            "retrieved_evidence": [],
+        }
+
+    had_greeting_prefix = False
+    stripped_query = _GREETING_PREFIX_RE.sub("", cleaned_msg).strip()
+    if stripped_query and stripped_query != cleaned_msg:
+        had_greeting_prefix = True
+        cleaned_msg = stripped_query
+
+    docs = retrieve_relevant_context(cleaned_msg, stock_code=stock_code, top_k=6)
+    lower = cleaned_msg.lower()
 
     evidence_text = "\n".join(f"- [{d['doc_type']}] {d['title']}: {d['content']}" for d in docs)
     system_prompt = (
@@ -186,12 +234,15 @@ def answer_shopping_assistant_query(
         "Answer strictly using the retrieved evidence below. Do not fabricate products, prices, inventory, or order "
         "statuses. If the evidence does not cover something, say so clearly."
     )
-    user_prompt = f"User question: {message}\n\nRetrieved knowledge base evidence:\n{evidence_text}"
+    user_prompt = f"User question: {cleaned_msg}\n\nRetrieved knowledge base evidence:\n{evidence_text}"
 
     llm_res = _call_external_llm(system_prompt, user_prompt)
     if llm_res:
+        text = llm_res["text"]
+        if had_greeting_prefix and not re.match(r"^\s*(?:hi|hello|hey|namaskara)", text, re.IGNORECASE):
+            text = f"Hi! {text}"
         return {
-            "answer": llm_res["text"],
+            "answer": text,
             "provider_used": llm_res["provider"],
             "external_llm_used": True,
             "retrieved_evidence": docs,
@@ -205,14 +256,17 @@ def answer_shopping_assistant_query(
 
     parts: List[str] = []
 
-    if "support" in lower and "confidence" in lower:
+    if ("support" in lower and "confidence" in lower) or (
+        any(m in lower for m in ("support", "confidence", "lift", "leverage", "conviction"))
+        and any(q in lower for q in ("what", "mean", "explain", "difference", "define", "is "))
+    ):
         parts.append(
-            "**Support vs. Confidence (FP-Growth Metrics):**\n"
+            "**FP-Growth Association Metrics (Support, Confidence & Lift):**\n"
             "- **Support** measures how frequently a product combination appears across *all* cleaned transactions "
             "(e.g., Support = 0.02 means 2% of all orders contain both items).\n"
             "- **Confidence** measures the conditional probability that a customer buys the recommended item "
             "*given* they already selected the antecedent item (e.g., Confidence = 0.65 means 65% of buyers of Product A also bought Product B).\n"
-            "- **Lift** compares Confidence to the baseline popularity of Product B; Lift > 1.0 indicates genuine positive affinity rather than coincidence."
+            "- **Lift** compares Confidence to the baseline popularity of Product B; **Lift > 1.0** indicates genuine positive co-purchase affinity rather than coincidence (association, not causation)."
         )
 
     if "highest" in lower and ("revenue" in lower or "bundle" in lower or "predicted" in lower):
@@ -271,8 +325,12 @@ def answer_shopping_assistant_query(
                 "Please select a product or ensure the ML pipeline has been run."
             )
 
+    answer_text = "\n\n".join(parts)
+    if had_greeting_prefix:
+        answer_text = f"Hi!\n\n{answer_text}"
+
     return {
-        "answer": "\n\n".join(parts),
+        "answer": answer_text,
         "provider_used": "local_rag_fallback",
         "external_llm_used": False,
         "retrieved_evidence": docs,

@@ -25,6 +25,7 @@
     color: var(--color-text-main);
     background-color: var(--color-cream);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   h1,

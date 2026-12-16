@@ -95,7 +95,7 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
           type="button"
           onClick={onOpen}
           aria-label="Open AAYKE Assistant"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#4A2D22] hover:bg-[#76513B] text-[#FFF8F0] shadow-lg border border-[#D9AD7A]/60 transition-all"
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2 sm:gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-[#4A2D22] hover:bg-[#76513B] text-[#FFF8F0] shadow-lg border border-[#D9AD7A]/60 transition-all"
         >
           <span className="w-7 h-7 rounded-full bg-[#C7652B] flex items-center justify-center">
             <Bot className="w-4 h-4 text-white" />
@@ -139,13 +139,13 @@ export default function AIAssistantDrawer({ open, onOpen, onClose, activeProduct
               </div>
             </div>
 
-            <div className="px-4 py-2.5 bg-[#FFF8F0] border-b border-[#EAD8C4] flex flex-wrap gap-1.5">
+            <div className="px-4 py-2.5 bg-[#FFF8F0] border-b border-[#EAD8C4] flex items-center gap-1.5 overflow-x-auto sm:flex-wrap">
               {SUGGESTED_PROMPTS.map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => sendMessage(p)}
-                  className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-[#EAD8C4] text-[#35251D] hover:border-[#C7652B] hover:text-[#C7652B] transition-colors"
+                  className="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-[#EAD8C4] text-[#35251D] hover:border-[#C7652B] hover:text-[#C7652B] transition-colors whitespace-nowrap"
                 >
                   {p}
                 </button>

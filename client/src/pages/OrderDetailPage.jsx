@@ -127,11 +127,11 @@ export default function OrderDetailPage() {
             <div className="mt-4 bg-[#FFF8F0] rounded-xl p-4 space-y-2 border border-[#EAD8C4]">
               <div className="text-xs font-bold text-[#806D5E] uppercase">Status History Log</div>
               {order.statusHistory.map((h, i) => (
-                <div key={i} className="flex justify-between text-xs text-[#35251D]">
+                <div key={i} className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 text-xs text-[#35251D]">
                   <span>
                     <strong>{h.status}</strong> — {h.note}
                   </span>
-                  <span className="text-[#806D5E]">{new Date(h.updatedAt).toLocaleString()}</span>
+                  <span className="text-[#806D5E] shrink-0">{new Date(h.updatedAt).toLocaleString()}</span>
                 </div>
               ))}
             </div>

@@ -30,7 +30,7 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF8F0] text-[#35251D]">
       <PremiumNavbar onOpenAI={() => setAiOpen(true)} />
-      <main className="flex-1">
+      <main className="flex-1 min-w-0">
         <Routes>
           <Route path="/" element={<HomePage onOpenAI={() => setAiOpen(true)} />} />
           <Route path="/products" element={<ProductsPage />} />

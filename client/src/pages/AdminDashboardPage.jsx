@@ -19,6 +19,7 @@ import {
   Database,
   Download,
   Layers,
+  Maximize2,
   Package,
   Plus,
   RefreshCw,
@@ -26,6 +27,7 @@ import {
   ShoppingBag,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 import ProductImage from "../components/ProductImage";
 import api, { resolveBackendAssetUrl } from "../services/api";
@@ -50,8 +52,25 @@ const ORDER_STATUSES = [
   "Cancelled",
 ];
 
+const formatAxisLabel = (val, maxLen) => {
+  const str = String(val ?? "");
+  return str.length > maxLen ? `${str.slice(0, maxLen - 1)}…` : str;
+};
+
+const formatCompactNumber = (val) => {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return val;
+  if (Math.abs(num) >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
+  if (Math.abs(num) >= 1_000) return `${(num / 1_000).toFixed(0)}k`;
+  return String(num);
+};
+
 export default function AdminDashboardPage() {
   const [tab, setTab] = useState("overview");
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 639px)").matches : false
+  );
+  const [previewPlot, setPreviewPlot] = useState(null);
   const [overview, setOverview] = useState(null);
   const [eda, setEda] = useState(null);
   const [summary, setSummary] = useState(null);
@@ -83,6 +102,15 @@ export default function AdminDashboardPage() {
   const [prodSearch, setProdSearch] = useState("");
   const [editingImageId, setEditingImageId] = useState(null);
   const [editingImageUrl, setEditingImageUrl] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const notify = (msg, isError = false) => {
     setBannerMsg(msg);
@@ -350,17 +378,17 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 bg-white p-2 rounded-2xl border border-[#EAD8C4] card-shadow">
+      <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 bg-white p-2 rounded-2xl border border-[#EAD8C4] card-shadow">
         {TABS.map(({ id, label, Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
               tab === id ? "bg-[#C7652B] text-white" : "text-[#806D5E] hover:bg-[#FFF8F0] hover:text-[#4A2D22]"
             }`}
           >
-            <Icon className="w-4 h-4" />
+            <Icon className="w-4 h-4 shrink-0" />
             {label}
           </button>
         ))}
@@ -369,7 +397,7 @@ export default function AdminDashboardPage() {
       {/* TAB 1: OVERVIEW */}
       {tab === "overview" && overview && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             {[
               { label: "Total Products", value: overview.kpis.totalProducts },
               { label: "Total Orders", value: overview.kpis.totalOrders },
@@ -381,23 +409,33 @@ export default function AdminDashboardPage() {
                 value: overview.latestTraining?.status ? overview.latestTraining.status.toUpperCase() : "READY",
               },
             ].map((k) => (
-              <div key={k.label} className="bg-white rounded-2xl border border-[#EAD8C4] p-4 card-shadow">
-                <div className="text-xs font-semibold text-[#806D5E]">{k.label}</div>
-                <div className="text-2xl font-extrabold text-[#4A2D22] mt-1">{k.value}</div>
+              <div key={k.label} className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-3.5 sm:p-4 card-shadow">
+                <div className="text-[11px] sm:text-xs font-semibold text-[#806D5E]">{k.label}</div>
+                <div className="text-xl sm:text-2xl font-extrabold text-[#4A2D22] mt-1 break-words">{k.value}</div>
               </div>
             ))}
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow">
+            <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow">
               <h3 className="font-bold text-[#4A2D22] mb-4">Order Status Breakdown</h3>
               {overview.orderStatusBreakdown?.length > 0 ? (
-                <div className="h-64">
+                <div className="h-56 sm:h-64 lg:h-72 w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={overview.orderStatusBreakdown}>
+                    <BarChart
+                      data={overview.orderStatusBreakdown}
+                      margin={{ top: 8, right: 8, left: isMobile ? -16 : 0, bottom: isMobile ? 20 : 4 }}
+                    >
                       <CartesianGrid strokeDasharray="3 3" stroke="#EAD8C4" />
-                      <XAxis dataKey="status" tick={{ fontSize: 11 }} />
-                      <YAxis allowDecimals={false} />
+                      <XAxis
+                        dataKey="status"
+                        interval={0}
+                        angle={isMobile ? -25 : 0}
+                        textAnchor={isMobile ? "end" : "middle"}
+                        height={isMobile ? 48 : 30}
+                        tick={{ fontSize: isMobile ? 9 : 11 }}
+                      />
+                      <YAxis allowDecimals={false} width={isMobile ? 32 : 42} tick={{ fontSize: isMobile ? 10 : 11 }} />
                       <Tooltip />
                       <Bar dataKey="count" fill="#C7652B" radius={[6, 6, 0, 0]} />
                     </BarChart>
@@ -410,7 +448,7 @@ export default function AdminDashboardPage() {
               )}
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-4">
+            <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow space-y-4">
               <h3 className="font-bold text-[#4A2D22]">ML &amp; Dataset Telemetry</h3>
               <div className="grid sm:grid-cols-2 gap-3 text-xs">
                 <div className="bg-[#FFF8F0] rounded-xl p-4 border border-[#EAD8C4] space-y-1">
@@ -438,7 +476,7 @@ export default function AdminDashboardPage() {
       {tab === "dataset" && (
         <div className="space-y-6">
           <div className="grid lg:grid-cols-12 gap-6">
-            <form onSubmit={handleDatasetUpload} className="lg:col-span-5 bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-4">
+            <form onSubmit={handleDatasetUpload} className="min-w-0 lg:col-span-5 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow space-y-4">
               <h3 className="font-bold text-[#4A2D22] flex items-center gap-2">
                 <Upload className="w-4 h-4 text-[#C7652B]" /> Upload Retail Dataset (CSV / Excel)
               </h3>
@@ -468,7 +506,7 @@ export default function AdminDashboardPage() {
               </div>
             </form>
 
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-3">
+            <div className="min-w-0 lg:col-span-7 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow space-y-3">
               <h3 className="font-bold text-[#4A2D22]">Preprocessing &amp; Dataset Summary</h3>
               {summary?.preprocessing ? (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -507,14 +545,25 @@ export default function AdminDashboardPage() {
           {eda && (
             <>
               <div className="grid lg:grid-cols-2 gap-6">
-                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow">
+                <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow">
                   <h3 className="font-bold text-[#4A2D22] mb-3">Monthly Revenue Trend (EDA)</h3>
-                  <div className="h-64">
+                  <div className="h-56 sm:h-64 lg:h-72 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={eda.monthly_trends || []}>
+                      <LineChart
+                        data={eda.monthly_trends || []}
+                        margin={{ top: 8, right: 8, left: isMobile ? -12 : 4, bottom: 4 }}
+                      >
                         <CartesianGrid strokeDasharray="3 3" stroke="#EAD8C4" />
-                        <XAxis dataKey="month" tick={{ fontSize: 10 }} />
-                        <YAxis tick={{ fontSize: 10 }} />
+                        <XAxis
+                          dataKey="month"
+                          minTickGap={isMobile ? 28 : 16}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
+                        <YAxis
+                          width={isMobile ? 44 : 56}
+                          tickFormatter={(v) => `£${formatCompactNumber(v)}`}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
                         <Tooltip />
                         <Line type="monotone" dataKey="revenue" stroke="#C7652B" strokeWidth={2.5} dot={false} />
                       </LineChart>
@@ -522,14 +571,28 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow">
+                <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow">
                   <h3 className="font-bold text-[#4A2D22] mb-3">Top Purchased Products</h3>
-                  <div className="h-64">
+                  <div className="h-64 sm:h-72 lg:h-80 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={(eda.top10_purchased_products || []).slice(0, 8)} layout="vertical">
+                      <BarChart
+                        data={(eda.top10_purchased_products || []).slice(0, 8)}
+                        layout="vertical"
+                        margin={{ top: 4, right: 12, left: 4, bottom: 4 }}
+                      >
                         <CartesianGrid strokeDasharray="3 3" stroke="#EAD8C4" />
-                        <XAxis type="number" tick={{ fontSize: 10 }} />
-                        <YAxis type="category" dataKey="product" width={140} tick={{ fontSize: 9 }} />
+                        <XAxis
+                          type="number"
+                          tickFormatter={formatCompactNumber}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
+                        <YAxis
+                          type="category"
+                          dataKey="product"
+                          width={isMobile ? 96 : 150}
+                          tickFormatter={(v) => formatAxisLabel(v, isMobile ? 14 : 24)}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
                         <Tooltip />
                         <Bar dataKey="total_quantity" fill="#E58A45" radius={[0, 6, 6, 0]} />
                       </BarChart>
@@ -539,15 +602,37 @@ export default function AdminDashboardPage() {
               </div>
 
               {eda.plots && (
-                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-4">
-                  <h3 className="font-bold text-[#4A2D22]">Generated Matplotlib &amp; Seaborn EDA Charts</h3>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {Object.entries(eda.plots).map(([key, url]) => (
-                      <div key={key} className="border border-[#EAD8C4] rounded-xl p-2 bg-[#FFF8F0]">
-                        <img src={resolveBackendAssetUrl(url)} alt={key} className="w-full h-44 object-contain bg-white rounded-lg" />
-                        <div className="text-[11px] font-semibold text-center text-[#806D5E] mt-1.5 uppercase">{key.replace(/_/g, " ")}</div>
-                      </div>
-                    ))}
+                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-bold text-[#4A2D22]">Generated Matplotlib &amp; Seaborn EDA Charts</h3>
+                    <span className="text-[11px] text-[#806D5E]">Click any chart to expand full view</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {Object.entries(eda.plots).map(([key, url]) => {
+                      const title = key.replace(/_/g, " ");
+                      const resolvedUrl = resolveBackendAssetUrl(url);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setPreviewPlot({ title, url: resolvedUrl })}
+                          className="group min-w-0 text-left border border-[#EAD8C4] hover:border-[#C7652B] rounded-xl p-2.5 bg-[#FFF8F0] transition-colors"
+                        >
+                          <div className="relative aspect-[16/10] w-full bg-white rounded-lg overflow-hidden">
+                            <img
+                              src={resolvedUrl}
+                              alt={title}
+                              loading="lazy"
+                              className="w-full h-full object-contain"
+                            />
+                            <span className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#4A2D22]/80 text-white opacity-85 group-hover:opacity-100">
+                              <Maximize2 className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                          <div className="text-[11px] font-semibold text-center text-[#806D5E] mt-2 uppercase">{title}</div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -604,9 +689,9 @@ export default function AdminDashboardPage() {
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow overflow-x-auto">
+          <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow overflow-x-auto">
             <h3 className="font-bold text-[#4A2D22] mb-3">Association Rules ({rules.length} loaded)</h3>
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[680px] text-xs text-left">
               <thead className="bg-[#FFF8F0] text-[#806D5E] uppercase">
                 <tr>
                   <th className="p-2.5">Rule</th>
@@ -636,9 +721,9 @@ export default function AdminDashboardPage() {
             </table>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow overflow-x-auto">
+          <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow overflow-x-auto">
             <h3 className="font-bold text-[#4A2D22] mb-3">Frequent Multi-Itemsets ({itemsets.length} loaded)</h3>
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[560px] text-xs text-left">
               <thead className="bg-[#FFF8F0] text-[#806D5E] uppercase">
                 <tr>
                   <th className="p-2.5">Itemset Names</th>
@@ -701,14 +786,27 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="grid lg:grid-cols-2 gap-6">
-                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow">
+                <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow">
                   <h3 className="font-bold text-[#4A2D22] mb-3">Actual vs Predicted Bundle Revenue</h3>
-                  <div className="h-64">
+                  <div className="h-56 sm:h-64 lg:h-72 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
-                      <ScatterChart>
+                      <ScatterChart margin={{ top: 8, right: 12, left: isMobile ? -12 : 4, bottom: 4 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#EAD8C4" />
-                        <XAxis type="number" dataKey="actual_bundle_revenue" name="Actual" tick={{ fontSize: 10 }} />
-                        <YAxis type="number" dataKey="predicted_bundle_revenue" name="Predicted" tick={{ fontSize: 10 }} />
+                        <XAxis
+                          type="number"
+                          dataKey="actual_bundle_revenue"
+                          name="Actual"
+                          tickFormatter={(v) => `£${formatCompactNumber(v)}`}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
+                        <YAxis
+                          type="number"
+                          dataKey="predicted_bundle_revenue"
+                          name="Predicted"
+                          width={isMobile ? 44 : 56}
+                          tickFormatter={(v) => `£${formatCompactNumber(v)}`}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
                         <Tooltip cursor={{ strokeDasharray: "3 3" }} />
                         <Scatter data={mlMetrics.test_scatter_sample || []} fill="#C7652B" />
                       </ScatterChart>
@@ -716,14 +814,24 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow">
+                <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow">
                   <h3 className="font-bold text-[#4A2D22] mb-3">Standardized Feature Coefficients</h3>
-                  <div className="h-64">
+                  <div className="h-60 sm:h-64 lg:h-72 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={mlMetrics.coefficients || []} layout="vertical">
+                      <BarChart
+                        data={mlMetrics.coefficients || []}
+                        layout="vertical"
+                        margin={{ top: 4, right: 12, left: 4, bottom: 4 }}
+                      >
                         <CartesianGrid strokeDasharray="3 3" stroke="#EAD8C4" />
-                        <XAxis type="number" tick={{ fontSize: 10 }} />
-                        <YAxis type="category" dataKey="feature" width={155} tick={{ fontSize: 10 }} />
+                        <XAxis type="number" tick={{ fontSize: isMobile ? 9 : 10 }} />
+                        <YAxis
+                          type="category"
+                          dataKey="feature"
+                          width={isMobile ? 105 : 165}
+                          tickFormatter={(v) => formatAxisLabel(v, isMobile ? 15 : 26)}
+                          tick={{ fontSize: isMobile ? 9 : 10 }}
+                        />
                         <Tooltip />
                         <Bar dataKey="standardized_coef" fill="#4A2D22" radius={[0, 6, 6, 0]} />
                       </BarChart>
@@ -733,19 +841,39 @@ export default function AdminDashboardPage() {
               </div>
 
               {mlMetrics.plots && (
-                <div className="grid md:grid-cols-3 gap-4">
-                  {Object.entries(mlMetrics.plots).map(([k, url]) => (
-                    <div key={k} className="bg-white rounded-2xl border border-[#EAD8C4] p-3 card-shadow">
-                      <img src={resolveBackendAssetUrl(url)} alt={k} className="w-full h-48 object-contain" />
-                      <div className="text-xs font-bold text-center text-[#806D5E] mt-1 uppercase">{k.replace(/_/g, " ")}</div>
-                    </div>
-                  ))}
+                <div className="bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-bold text-[#4A2D22]">Linear Regression Diagnostic Plots</h3>
+                    <span className="text-[11px] text-[#806D5E]">Click any chart to expand full view</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {Object.entries(mlMetrics.plots).map(([k, url]) => {
+                      const title = k.replace(/_/g, " ");
+                      const resolvedUrl = resolveBackendAssetUrl(url);
+                      return (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => setPreviewPlot({ title, url: resolvedUrl })}
+                          className="group min-w-0 text-left bg-[#FFF8F0] rounded-2xl border border-[#EAD8C4] hover:border-[#C7652B] p-2.5 transition-colors"
+                        >
+                          <div className="relative aspect-[16/10] w-full bg-white rounded-xl overflow-hidden">
+                            <img src={resolvedUrl} alt={title} loading="lazy" className="w-full h-full object-contain" />
+                            <span className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#4A2D22]/80 text-white opacity-85 group-hover:opacity-100">
+                              <Maximize2 className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-center text-[#806D5E] mt-2 uppercase">{title}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
-              <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow overflow-x-auto">
+              <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow overflow-x-auto">
                 <h3 className="font-bold text-[#4A2D22] mb-3">Predicted Bundle Revenue Rankings</h3>
-                <table className="w-full text-xs text-left">
+                <table className="w-full min-w-[640px] text-xs text-left">
                   <thead className="bg-[#FFF8F0] text-[#806D5E] uppercase">
                     <tr>
                       <th className="p-2.5">Rule</th>
@@ -813,13 +941,13 @@ export default function AdminDashboardPage() {
 
           <form onSubmit={handleTestRag} className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-4">
             <h3 className="font-bold text-[#4A2D22]">Test Semantic &amp; Entity Retrieval</h3>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <input
                 value={ragQuery}
                 onChange={(e) => setRagQuery(e.target.value)}
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-sm"
+                className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-sm"
               />
-              <button type="submit" className="px-5 py-2.5 rounded-xl bg-[#4A2D22] text-white text-xs font-bold">
+              <button type="submit" className="px-5 py-2.5 rounded-xl bg-[#4A2D22] text-white text-xs font-bold shrink-0">
                 Query FAISS
               </button>
             </div>
@@ -889,10 +1017,10 @@ export default function AdminDashboardPage() {
             </div>
           </form>
 
-          <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-4 overflow-x-auto">
+          <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow space-y-4 overflow-x-auto">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-bold text-[#4A2D22]">Manage Products ({filteredProducts.length})</h3>
-              <div className="relative w-64">
+              <div className="relative w-full sm:w-64">
                 <Search className="w-3.5 h-3.5 text-[#806D5E] absolute left-3 top-2.5" />
                 <input
                   value={prodSearch}
@@ -903,7 +1031,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[720px] text-xs text-left">
               <thead className="bg-[#FFF8F0] text-[#806D5E] uppercase">
                 <tr>
                   <th className="p-2.5">Preview</th>
@@ -988,12 +1116,12 @@ export default function AdminDashboardPage() {
 
       {/* TAB 7: ORDERS */}
       {tab === "orders" && (
-        <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow overflow-x-auto">
+        <div className="min-w-0 bg-white rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 card-shadow overflow-x-auto">
           <h3 className="font-bold text-[#4A2D22] mb-4">Customer Orders ({orders.length})</h3>
           {orders.length === 0 ? (
             <p className="text-sm text-[#806D5E]">No orders placed yet.</p>
           ) : (
-            <table className="w-full text-xs text-left">
+            <table className="w-full min-w-[640px] text-xs text-left">
               <thead className="bg-[#FFF8F0] text-[#806D5E] uppercase">
                 <tr>
                   <th className="p-2.5">Order #</th>
@@ -1033,6 +1161,42 @@ export default function AdminDashboardPage() {
               </tbody>
             </table>
           )}
+        </div>
+      )}
+
+      {previewPlot && (
+        <div
+          className="fixed inset-0 z-50 bg-[#35251D]/70 p-4 flex items-center justify-center"
+          onClick={() => setPreviewPlot(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewPlot.title}
+        >
+          <div
+            className="bg-white rounded-2xl border border-[#EAD8C4] max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 bg-[#FFF8F0] border-b border-[#EAD8C4] flex items-center justify-between gap-3">
+              <h4 className="font-bold text-xs sm:text-sm text-[#4A2D22] uppercase truncate">
+                {previewPlot.title}
+              </h4>
+              <button
+                type="button"
+                onClick={() => setPreviewPlot(null)}
+                aria-label="Close chart preview"
+                className="p-1.5 rounded-lg text-[#4A2D22] hover:bg-[#EAD8C4]/40"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-3 sm:p-6 overflow-auto bg-white flex items-center justify-center">
+              <img
+                src={previewPlot.url}
+                alt={previewPlot.title}
+                className="w-full h-auto max-h-[75vh] object-contain"
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

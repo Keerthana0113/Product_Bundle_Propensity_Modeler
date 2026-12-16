@@ -64,8 +64,8 @@ export default function HeroSection({ sampleProducts = [] }) {
         </div>
 
         {/* Connected Product Studio Composition */}
-        <div className="lg:col-span-6">
-          <div className="relative bg-[#4A2D22] border border-[#76513B] rounded-3xl p-6 sm:p-8 overflow-hidden shadow-lg">
+        <div className="lg:col-span-6 min-w-0">
+          <div className="relative bg-[#4A2D22] border border-[#76513B] rounded-3xl p-4 sm:p-6 lg:p-8 overflow-hidden shadow-lg">
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none opacity-75"
               viewBox="0 0 500 320"
@@ -78,7 +78,7 @@ export default function HeroSection({ sampleProducts = [] }) {
               <circle cx="250" cy="165" r="24" fill="#76513B" stroke="#E58A45" strokeWidth="2" />
             </svg>
 
-            <div className="relative z-10 grid grid-cols-2 gap-4 items-center">
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 items-center">
               <Link
                 to={heroNodes[0]._id ? `/products/${heroNodes[0]._id}` : "/products"}
                 className="bg-white rounded-2xl p-3 text-[#35251D] hover:-translate-y-0.5 transition-transform shadow-sm"
@@ -107,7 +107,7 @@ export default function HeroSection({ sampleProducts = [] }) {
                 </div>
               </Link>
 
-              <div className="col-span-2 flex justify-center pt-1">
+              <div className="sm:col-span-2 flex justify-center pt-1">
                 <Link
                   to={heroNodes[1]._id ? `/products/${heroNodes[1]._id}` : "/products?withBundlesOnly=true"}
                   className="w-full sm:w-4/5 bg-[#FFF8F0] border border-[#D9AD7A] rounded-2xl p-3.5 flex items-center gap-3.5 hover:border-[#E58A45] transition-colors"

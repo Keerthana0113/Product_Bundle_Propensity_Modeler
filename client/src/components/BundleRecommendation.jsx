@@ -45,7 +45,7 @@ export default function BundleRecommendation({
   const selectedFinalTotal = selectedIndividualSum - bundleDiscount;
 
   return (
-    <section className="bg-white rounded-3xl border border-[#EAD8C4] p-6 sm:p-8 card-shadow space-y-6">
+    <section className="bg-white rounded-3xl border border-[#EAD8C4] p-4 sm:p-6 lg:p-8 card-shadow space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#EAD8C4] pb-5">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3E6D6] text-[#A9471D] text-xs font-bold uppercase tracking-wide mb-2">
@@ -97,7 +97,7 @@ export default function BundleRecommendation({
         </div>
       ) : (
         <div className="grid lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8 space-y-3">
+          <div className="lg:col-span-8 min-w-0 space-y-3">
             {!activeBundle.isSingleAntecedent && coAntecedents.length > 0 && (
               <div className="p-3.5 rounded-2xl bg-[#FFF8F0] border border-[#D9AD7A] text-[#4A2D22] text-xs flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#C7652B]" />
@@ -111,9 +111,9 @@ export default function BundleRecommendation({
             )}
 
             {/* Selected Anchor Product */}
-            <div className="bg-[#FFF8F0] rounded-2xl border-2 border-[#4A2D22] p-4 flex items-center gap-4">
+            <div className="bg-[#FFF8F0] rounded-2xl border-2 border-[#4A2D22] p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
               <CheckCircle2 className="w-5 h-5 text-[#2E7D4F] shrink-0" />
-              <ProductImage product={product} className="w-16 h-16 shrink-0" imgClassName="object-cover" />
+              <ProductImage product={product} className="w-12 h-12 sm:w-16 sm:h-16 shrink-0" imgClassName="object-cover" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#4A2D22] text-white">
@@ -130,9 +130,9 @@ export default function BundleRecommendation({
             </div>
 
             {coAntecedents.map((co) => (
-              <div key={co.stockCode} className="bg-[#FFF8F0] rounded-2xl border border-[#D9AD7A] p-4 flex items-center gap-4">
+              <div key={co.stockCode} className="bg-[#FFF8F0] rounded-2xl border border-[#D9AD7A] p-3 sm:p-4 flex items-center gap-3 sm:gap-4">
                 <CheckCircle2 className="w-5 h-5 text-[#C7652B] shrink-0" />
-                <ProductImage product={co} className="w-16 h-16 shrink-0" imgClassName="object-cover" />
+                <ProductImage product={co} className="w-12 h-12 sm:w-16 sm:h-16 shrink-0" imgClassName="object-cover" />
                 <div className="flex-1 min-w-0">
                   <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#F3E6D6] text-[#4A2D22]">
                     Required Co-Antecedent
@@ -162,7 +162,7 @@ export default function BundleRecommendation({
           </div>
 
           {/* Summary, Metrics & Actions */}
-          <div className="lg:col-span-4 bg-[#FFF8F0] rounded-2xl border border-[#EAD8C4] p-5 space-y-4">
+          <div className="lg:col-span-4 min-w-0 bg-[#FFF8F0] rounded-2xl border border-[#EAD8C4] p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase text-[#806D5E]">Rule {activeBundle.ruleId}</span>
               <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#2E7D4F] text-xs font-bold inline-flex items-center gap-1">
