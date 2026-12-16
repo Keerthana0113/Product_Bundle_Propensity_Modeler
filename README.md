@@ -126,7 +126,12 @@ npm run dev
 ```
 
 ### Cloud Deployment (Vercel + Render + MongoDB Atlas)
-See [docs/deployment_guide.md](docs/deployment_guide.md) and [docs/deployment_audit.md](docs/deployment_audit.md) for the complete step-by-step cloud setup, environment variables, and health-check endpoints.
+- **Frontend (Vercel):** https://productbundlepropensitymodeler-clie.vercel.app
+- **Node.js API (Render):** https://product-bundle-propensity-modeler-1.onrender.com (`GET /api/health`)
+- **Python ML & RAG Service (Render):** https://product-bundle-propensity-modeler.onrender.com (`GET /api/ml-service/health`)
+- **Database:** MongoDB Atlas (`bundle_propensity_db`)
+
+See [docs/deployment_guide.md](docs/deployment_guide.md) and [docs/deployment_audit.md](docs/deployment_audit.md) for the complete cloud setup, environment variables, and troubleshooting guide.
 
 ## 20. Screenshots & Generated Visual Reports
 Generated analytical plots are viewable in the Admin Dashboard under **Dataset & EDA** and **ML Regression**, and saved on disk at:
