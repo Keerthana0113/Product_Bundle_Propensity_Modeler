@@ -7,7 +7,16 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 
 function normalizeOrigin(url) {
-  return String(url || "").trim().replace(/\/+$/, "");
+  let cleaned = String(url || "")
+    .trim()
+    .replace(/^['"]|['"]$/g, "")
+    .replace(/\/+$/, "");
+  if (!cleaned) return "";
+  if (!/^https?:\/\//i.test(cleaned) && cleaned !== "*") {
+    const proto = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleaned) ? "http://" : "https://";
+    cleaned = `${proto}${cleaned}`;
+  }
+  return cleaned;
 }
 
 const extraOrigins = String(process.env.CORS_ORIGINS || "")
