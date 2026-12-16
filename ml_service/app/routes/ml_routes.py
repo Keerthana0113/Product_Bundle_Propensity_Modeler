@@ -1,11 +1,14 @@
 import io
 import json
+import logging
 from pathlib import Path
 import shutil
 from typing import Optional
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 import pandas as pd
+import pyarrow.csv as pacsv
+import pyarrow.parquet as pq
 
 from algorithms.association_rules import ASSOCIATION_RULES_CSV, FP_ARTIFACTS_PATH, load_fp_artifacts
 from algorithms.fp_growth import FP_REPORT_JSON, FREQUENT_ITEMSETS_CSV, run_fpgrowth_pipeline
@@ -19,6 +22,7 @@ from app.config import (
     PRODUCT_CATALOG_JSON,
     RAG_DIR,
     RAW_DIR,
+    RAW_SNAPSHOT_PARQUET,
     REPORTS_DIR,
 )
 from app.schemas.requests import (
@@ -38,6 +42,7 @@ from rag.generation import answer_shopping_assistant_query, explain_bundle_recom
 from rag.retrieval import retrieve_relevant_context
 
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -117,21 +122,75 @@ def get_eda_report():
     return json.loads(eda_path.read_text(encoding="utf-8"))
 
 
+def _stream_parquet_as_csv(parquet_path: Path):
+    """Yield UTF-8 CSV bytes in 25,000-row Arrow batches to avoid OOM on 512 MB containers."""
+    pf = pq.ParquetFile(parquet_path)
+    first = True
+    for batch in pf.iter_batches(batch_size=25_000):
+        buf = io.BytesIO()
+        if first:
+            buf.write(b"\xef\xbb\xbf")  # UTF-8 BOM for clean Excel opening
+        pacsv.write_csv(
+            batch,
+            buf,
+            write_options=pacsv.WriteOptions(include_header=first, quoting_style="needed"),
+        )
+        first = False
+        yield buf.getvalue()
+
+
 @router.get("/dataset/download-cleaned")
 def download_cleaned_dataset():
-    if CLEANED_CSV.exists():
-        return FileResponse(CLEANED_CSV, media_type="text/csv", filename="cleaned_transactions.csv")
-    if CLEANED_PARQUET.exists():
-        df = pd.read_parquet(CLEANED_PARQUET)
-        buf = io.StringIO()
-        df.to_csv(buf, index=False)
-        buf.seek(0)
-        return StreamingResponse(
-            iter([buf.getvalue()]),
-            media_type="text/csv",
-            headers={"Content-Disposition": 'attachment; filename="cleaned_transactions.csv"'},
-        )
-    raise HTTPException(status_code=404, detail="Cleaned dataset not generated yet.")
+    try:
+        # Regenerate from raw dataset if neither cleaned artifact exists
+        if not CLEANED_CSV.exists() and not CLEANED_PARQUET.exists():
+            source_path = None
+            if DEFAULT_RAW_DATASET.exists():
+                source_path = DEFAULT_RAW_DATASET
+            elif RAW_SNAPSHOT_PARQUET.exists():
+                raw_df = pd.read_parquet(RAW_SNAPSHOT_PARQUET)
+                cleaned_df, _, _ = preprocess_dataset(raw_df)
+                if cleaned_df.empty:
+                    raise HTTPException(status_code=422, detail="Regenerated cleaned dataset is empty.")
+            else:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Cleaned dataset not found and no raw dataset is available for regeneration.",
+                )
+
+            if source_path is not None:
+                raw_df, _ = ingest_dataset(file_path=source_path, force_reload=False)
+                cleaned_df, _, _ = preprocess_dataset(raw_df)
+                if cleaned_df.empty:
+                    raise HTTPException(status_code=422, detail="Regenerated cleaned dataset is empty.")
+
+        if CLEANED_PARQUET.exists() and CLEANED_PARQUET.stat().st_size > 0:
+            # Verify Parquet file is readable before starting stream
+            pf_check = pq.ParquetFile(CLEANED_PARQUET)
+            if pf_check.metadata.num_rows == 0:
+                raise HTTPException(status_code=422, detail="Cleaned dataset contains zero rows.")
+            return StreamingResponse(
+                _stream_parquet_as_csv(CLEANED_PARQUET),
+                media_type="text/csv; charset=utf-8",
+                headers={"Content-Disposition": 'attachment; filename="cleaned_transactions.csv"'},
+            )
+
+        if CLEANED_CSV.exists() and CLEANED_CSV.stat().st_size > 0:
+            return FileResponse(
+                CLEANED_CSV,
+                media_type="text/csv; charset=utf-8",
+                filename="cleaned_transactions.csv",
+            )
+
+        raise HTTPException(status_code=404, detail="Cleaned dataset file is missing or empty.")
+    except HTTPException:
+        raise
+    except PermissionError as exc:
+        logger.exception("Permission error serving cleaned dataset: %s", exc)
+        raise HTTPException(status_code=403, detail="Permission denied reading cleaned dataset file.")
+    except Exception as exc:
+        logger.exception("Failed to serve cleaned dataset: %s", exc)
+        raise HTTPException(status_code=500, detail=f"Failed to stream cleaned dataset: {exc}")
 
 
 @router.get("/catalog")

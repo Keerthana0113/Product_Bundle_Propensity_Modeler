@@ -123,17 +123,80 @@ export async function getDatasetEda(_req, res) {
   }
 }
 
-export async function downloadCleanedDataset(_req, res) {
+async function readErrorStream(stream) {
+  if (!stream || typeof stream.on !== "function") return "";
+  return new Promise((resolve) => {
+    const chunks = [];
+    let total = 0;
+    stream.on("data", (chunk) => {
+      if (total < 4096) {
+        chunks.push(Buffer.from(chunk));
+        total += chunk.length;
+      }
+    });
+    stream.on("end", () => resolve(Buffer.concat(chunks).toString("utf-8")));
+    stream.on("error", () => resolve(""));
+  });
+}
+
+export async function downloadCleanedDataset(req, res) {
   try {
     const mlRes = await axios.get(`${env.mlServiceUrl}/api/ml-service/dataset/download-cleaned`, {
       responseType: "stream",
-      timeout: 120000,
+      timeout: 300000,
+      maxContentLength: Infinity,
+      maxBodyLength: Infinity,
     });
-    res.setHeader("Content-Disposition", 'attachment; filename="cleaned_transactions.csv"');
-    res.setHeader("Content-Type", "text/csv");
+
+    const disposition =
+      mlRes.headers["content-disposition"] || 'attachment; filename="cleaned_transactions.csv"';
+    const contentType = mlRes.headers["content-type"] || "text/csv; charset=utf-8";
+
+    res.setHeader("Content-Disposition", disposition);
+    res.setHeader("Content-Type", contentType);
+    res.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+
+    mlRes.data.on("error", (streamErr) => {
+      console.error("downloadCleanedDataset stream error:", streamErr);
+      if (!res.headersSent) {
+        res.status(502).json({ message: "Upstream dataset stream interrupted." });
+      } else {
+        res.destroy(streamErr);
+      }
+    });
+
+    req.on("close", () => {
+      if (!res.writableEnded && mlRes.data && typeof mlRes.data.destroy === "function") {
+        mlRes.data.destroy();
+      }
+    });
+
     mlRes.data.pipe(res);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    let status = err.response?.status || 500;
+    let detail = err.message;
+    if (err.response?.data) {
+      const raw = await readErrorStream(err.response.data);
+      try {
+        const parsed = JSON.parse(raw);
+        detail = parsed.detail || parsed.message || detail;
+      } catch {
+        if (raw) detail = raw.slice(0, 200);
+      }
+    }
+    if (status === 502 || err.code === "ECONNREFUSED" || err.code === "ETIMEDOUT") {
+      status = 502;
+    }
+    console.error("downloadCleanedDataset failed:", {
+      status,
+      code: err.code,
+      message: err.message,
+      detail,
+      mlServiceUrl: env.mlServiceUrl,
+    });
+    if (!res.headersSent) {
+      res.status(status).json({ message: detail || "Failed to download cleaned dataset." });
+    }
   }
 }
 

@@ -63,7 +63,9 @@ export default function AdminDashboardPage() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [bannerMsg, setBannerMsg] = useState("");
+  const [bannerError, setBannerError] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [downloadingCsv, setDownloadingCsv] = useState(false);
 
   const [fpConfig, setFpConfig] = useState({ min_support: 0.01, min_confidence: 0.25, max_len: 4 });
   const [datasetFile, setDatasetFile] = useState(null);
@@ -82,9 +84,13 @@ export default function AdminDashboardPage() {
   const [editingImageId, setEditingImageId] = useState(null);
   const [editingImageUrl, setEditingImageUrl] = useState("");
 
-  const notify = (msg) => {
+  const notify = (msg, isError = false) => {
     setBannerMsg(msg);
-    setTimeout(() => setBannerMsg(""), 4000);
+    setBannerError(isError);
+    setTimeout(() => {
+      setBannerMsg("");
+      setBannerError(false);
+    }, 5000);
   };
 
   const loadAll = async () => {
@@ -237,21 +243,66 @@ export default function AdminDashboardPage() {
   };
 
   const handleDownloadCleanedCsv = async () => {
-    setBusy(true);
+    if (downloadingCsv) return;
+    setDownloadingCsv(true);
     try {
-      const res = await api.get("/dataset/download-cleaned", { responseType: "blob" });
-      const blobUrl = window.URL.createObjectURL(new Blob([res.data], { type: "text/csv" }));
+      const res = await api.get("/dataset/download-cleaned", {
+        responseType: "blob",
+        timeout: 300000,
+      });
+
+      const contentType = (res.headers["content-type"] || "").toLowerCase();
+      if (contentType.includes("text/html") || contentType.includes("application/json")) {
+        const text = res.data instanceof Blob ? await res.data.text() : "";
+        let errMsg = "Unexpected non-CSV response from server.";
+        try {
+          const parsed = JSON.parse(text);
+          errMsg = parsed.message || parsed.detail || errMsg;
+        } catch {
+          // Ignore non-JSON error text
+        }
+        throw new Error(errMsg);
+      }
+
+      const disposition = res.headers["content-disposition"] || "";
+      const utf8Match = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+      const basicMatch = disposition.match(/filename="?([^";]+)"?/i);
+      const filename = utf8Match?.[1]
+        ? decodeURIComponent(utf8Match[1])
+        : basicMatch?.[1] || "cleaned_transactions.csv";
+
+      const blob =
+        res.data instanceof Blob ? res.data : new Blob([res.data], { type: "text/csv;charset=utf-8;" });
+      if (blob.size === 0) {
+        throw new Error("Downloaded file is empty.");
+      }
+
+      const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = blobUrl;
-      link.setAttribute("download", "cleaned_transactions.csv");
+      link.setAttribute("download", filename);
       document.body.appendChild(link);
       link.click();
       link.remove();
-      window.URL.revokeObjectURL(blobUrl);
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
+
+      notify(`Cleaned dataset downloaded (${filename}).`);
     } catch (err) {
-      notify(`Download failed: ${err.response?.data?.message || err.message}`);
+      let message = err.message || "Unable to download cleaned dataset.";
+      if (err.response?.data instanceof Blob) {
+        try {
+          const raw = await err.response.data.text();
+          const parsed = JSON.parse(raw);
+          message = parsed.message || parsed.detail || message;
+        } catch {
+          // Keep original error message if blob is not JSON
+        }
+      } else if (err.response?.data?.message || err.response?.data?.detail) {
+        message = err.response.data.message || err.response.data.detail;
+      }
+      notify(`Download failed: ${message}`, true);
     } finally {
-      setBusy(false);
+      setDownloadingCsv(false);
     }
   };
 
@@ -287,7 +338,13 @@ export default function AdminDashboardPage() {
       </div>
 
       {bannerMsg && (
-        <div className="p-3.5 rounded-xl bg-[#F3E6D6] border border-[#D9AD7A] text-[#4A2D22] text-sm font-semibold">
+        <div
+          className={`p-3.5 rounded-xl border text-sm font-semibold ${
+            bannerError
+              ? "bg-rose-50 border-rose-200 text-rose-800"
+              : "bg-[#F3E6D6] border-[#D9AD7A] text-[#4A2D22]"
+          }`}
+        >
           {bannerMsg}
         </div>
       )}
@@ -402,10 +459,11 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={handleDownloadCleanedCsv}
-                  disabled={busy}
+                  disabled={downloadingCsv}
                   className="px-4 py-2.5 rounded-xl bg-[#FFF8F0] border border-[#EAD8C4] text-[#4A2D22] text-xs font-bold inline-flex items-center gap-1.5 hover:border-[#C7652B] disabled:opacity-50"
                 >
-                  <Download className="w-3.5 h-3.5" /> Download Cleaned CSV
+                  <Download className="w-3.5 h-3.5" />
+                  {downloadingCsv ? "Downloading CSV..." : "Download Cleaned CSV"}
                 </button>
               </div>
             </form>
