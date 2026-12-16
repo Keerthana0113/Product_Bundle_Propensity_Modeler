@@ -164,7 +164,7 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="h-96 bg-white rounded-3xl border border-[#E5EAF3] animate-pulse" />
+        <div className="h-96 bg-white rounded-3xl border border-[#EAD8C4] animate-pulse" />
       </div>
     );
   }
@@ -172,8 +172,8 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
-        <h2 className="text-xl font-bold text-[#101B36]">Product not found</h2>
-        <Link to="/products" className="text-[#7665E8] font-semibold hover:underline">
+        <h2 className="text-xl font-bold text-[#4A2D22]">Product not found</h2>
+        <Link to="/products" className="text-[#C7652B] font-semibold hover:underline">
           Back to Catalogue
         </Link>
       </div>
@@ -184,29 +184,29 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       <Link
         to="/products"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#758198] hover:text-[#101B36]"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#806D5E] hover:text-[#4A2D22]"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Product Catalogue
       </Link>
 
       {/* Main Product Details */}
-      <div className="bg-white rounded-3xl border border-[#E5EAF3] p-6 sm:p-8 card-shadow grid lg:grid-cols-12 gap-8 items-start">
+      <div className="bg-white rounded-3xl border border-[#EAD8C4] p-6 sm:p-8 card-shadow grid lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-5">
-          <ProductImage product={product} className="h-80 sm:h-96 w-full" imgClassName="object-contain p-6" rounded="rounded-2xl" />
+          <ProductImage product={product} className="h-80 sm:h-96 w-full" imgClassName="object-cover" rounded="rounded-2xl" />
         </div>
 
         <div className="lg:col-span-7 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#F2F0FD] text-[#7665E8] text-xs font-bold">
+            <span className="px-3 py-1 rounded-full bg-[#F3E6D6] text-[#A9471D] text-xs font-bold">
               {product.categoryName}
             </span>
-            <span className="px-3 py-1 rounded-full bg-[#F5F7FC] border border-[#E5EAF3] text-[#758198] text-xs font-semibold">
+            <span className="px-3 py-1 rounded-full bg-[#FFF8F0] border border-[#EAD8C4] text-[#806D5E] text-xs font-semibold">
               SKU {product.stockCode}
             </span>
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 ${
                 product.isAvailable && product.stock > 0
-                  ? "bg-emerald-50 text-[#16A36A]"
+                  ? "bg-emerald-50 text-[#2E7D4F]"
                   : "bg-rose-50 text-rose-700"
               }`}
             >
@@ -215,40 +215,40 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#101B36]">{product.name}</h1>
-          <p className="text-[#758198] text-sm leading-relaxed">{product.description}</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#4A2D22]">{product.name}</h1>
+          <p className="text-[#806D5E] text-sm leading-relaxed">{product.description}</p>
 
-          <div className="grid grid-cols-3 gap-3 bg-[#F5F7FC] rounded-2xl p-4 border border-[#E5EAF3]">
+          <div className="grid grid-cols-3 gap-3 bg-[#FFF8F0] rounded-2xl p-4 border border-[#EAD8C4]">
             <div>
-              <div className="text-xs text-[#758198]">Price</div>
-              <div className="text-2xl font-extrabold text-[#101B36]">£{Number(product.price).toFixed(2)}</div>
+              <div className="text-xs text-[#806D5E]">Price</div>
+              <div className="text-2xl font-extrabold text-[#4A2D22]">£{Number(product.price).toFixed(2)}</div>
             </div>
             <div>
-              <div className="text-xs text-[#758198]">Historical Orders</div>
-              <div className="text-lg font-bold text-[#18233B]">
+              <div className="text-xs text-[#806D5E]">Historical Orders</div>
+              <div className="text-lg font-bold text-[#35251D]">
                 {product.transactionCount?.toLocaleString() || 0}
               </div>
             </div>
             <div>
-              <div className="text-xs text-[#758198]">Catalog Rank</div>
-              <div className="text-lg font-bold text-[#7665E8]">#{product.popularityRank || "—"}</div>
+              <div className="text-xs text-[#806D5E]">Catalog Rank</div>
+              <div className="text-lg font-bold text-[#C7652B]">#{product.popularityRank || "—"}</div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <div className="flex items-center border border-[#E5EAF3] rounded-xl overflow-hidden bg-white">
+            <div className="flex items-center border border-[#EAD8C4] rounded-xl overflow-hidden bg-white">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="px-3.5 py-2.5 text-sm font-bold hover:bg-[#F5F7FC]"
+                className="px-3.5 py-2.5 text-sm font-bold hover:bg-[#FFF8F0]"
               >
                 -
               </button>
-              <span className="px-4 py-2.5 text-sm font-bold text-[#101B36]">{qty}</span>
+              <span className="px-4 py-2.5 text-sm font-bold text-[#4A2D22]">{qty}</span>
               <button
                 type="button"
                 onClick={() => setQty((q) => q + 1)}
-                className="px-3.5 py-2.5 text-sm font-bold hover:bg-[#F5F7FC]"
+                className="px-3.5 py-2.5 text-sm font-bold hover:bg-[#FFF8F0]"
               >
                 +
               </button>
@@ -258,7 +258,7 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
               type="button"
               onClick={() => handleAddSingle(false)}
               disabled={!product.isAvailable}
-              className="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-[#7665E8] hover:bg-[#6351DF] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+              className="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-[#C7652B] hover:bg-[#A9471D] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               <ShoppingCart className="w-4 h-4" /> Add to Cart
             </button>
@@ -267,7 +267,7 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
               type="button"
               onClick={() => handleAddSingle(true)}
               disabled={!product.isAvailable}
-              className="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-[#101B36] hover:bg-[#19294A] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+              className="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-[#4A2D22] hover:bg-[#76513B] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               <Zap className="w-4 h-4" /> Buy Now
             </button>
@@ -275,14 +275,14 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
             <button
               type="button"
               onClick={onOpenAI}
-              className="px-4 py-3 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-[#101B36] hover:border-[#7665E8] text-sm font-semibold inline-flex items-center gap-1.5"
+              className="px-4 py-3 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-[#4A2D22] hover:border-[#C7652B] text-sm font-semibold inline-flex items-center gap-1.5"
             >
-              <Bot className="w-4 h-4 text-[#7665E8]" /> Ask AAYKE
+              <Bot className="w-4 h-4 text-[#C7652B]" /> Ask AAYKE
             </button>
           </div>
 
           {addingMsg && (
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#16A36A] text-sm font-semibold flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#2E7D4F] text-sm font-semibold flex items-center justify-between">
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" /> {addingMsg}
               </span>
@@ -294,7 +294,7 @@ export default function ProductDetailPage({ onSetActiveProduct, onOpenAI }) {
         </div>
       </div>
 
-      {/* Frequently Bought Together — AI Recommended */}
+      {/* Frequently Bought Together — AAYKE Smart Picks */}
       <BundleRecommendation
         product={product}
         qty={qty}

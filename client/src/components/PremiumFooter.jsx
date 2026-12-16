@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function PremiumFooter() {
   return (
-    <footer className="bg-[#101B36] text-slate-300 mt-20 border-t border-[#19294A]">
+    <footer className="bg-[#4A2D22] text-[#F3E6D6] mt-20 border-t border-[#76513B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-5 space-y-4">
           <img
@@ -11,19 +11,19 @@ export default function PremiumFooter() {
             alt="AAYKE (ಆಯ್ಕೆ) — Your Choice. Made Smarter."
             className="h-14 w-auto"
           />
-          <p className="text-sm text-slate-300/90 max-w-md leading-relaxed">
+          <p className="text-sm text-[#F3E6D6]/90 max-w-md leading-relaxed">
             <strong className="text-white">AAYKE (ಆಯ್ಕೆ)</strong> means <em>Choice</em>. Discover
-            better, choose smarter, and shop together with AI-powered product combinations tailored
-            from real purchasing insights.
+            better, choose smarter, and shop together with curated homeware, gifts, and AI-powered
+            combinations built from real purchasing insights.
           </p>
-          <p className="text-xs font-semibold text-[#F2A93B]">
+          <p className="text-xs font-semibold text-[#E58A45]">
             Your Choice. Made Smarter. • A little smarter. A lot more thoughtful.
           </p>
         </div>
 
         <div className="md:col-span-3">
-          <h4 className="text-white font-bold text-sm mb-3.5 tracking-wide">Shop & Explore</h4>
-          <ul className="space-y-2.5 text-sm text-slate-300/80">
+          <h4 className="text-white font-bold text-sm mb-3.5 tracking-wide">Shop &amp; Explore</h4>
+          <ul className="space-y-2.5 text-sm text-[#F3E6D6]/85">
             <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
             <li><Link to="/products" className="hover:text-white transition-colors">Shop Catalogue</Link></li>
             <li><Link to="/products?withBundlesOnly=true" className="hover:text-white transition-colors">AAYKE Smart Picks</Link></li>
@@ -34,7 +34,7 @@ export default function PremiumFooter() {
 
         <div className="md:col-span-4 space-y-3">
           <h4 className="text-white font-bold text-sm tracking-wide">Smart Shopping Intelligence</h4>
-          <p className="text-xs text-slate-300/80 leading-relaxed">
+          <p className="text-xs text-[#F3E6D6]/85 leading-relaxed">
             Powered by FP-Growth association rule mining, Linear Regression bundle revenue
             prediction, and FAISS Retrieval-Augmented Generation. Built as a 5th Semester Academic
             Project.
@@ -43,7 +43,7 @@ export default function PremiumFooter() {
             {["AAYKE Smart Picks", "FP-Growth", "Linear Regression", "FAISS RAG"].map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 rounded-md bg-[#19294A] border border-[#4B83F5]/25 text-[11px] font-semibold text-slate-200"
+                className="px-2.5 py-1 rounded-md bg-[#76513B]/60 border border-[#D9AD7A]/40 text-[11px] font-semibold text-[#FFF8F0]"
               >
                 {tag}
               </span>
@@ -52,8 +52,8 @@ export default function PremiumFooter() {
         </div>
       </div>
 
-      <div className="bg-[#0A1226] py-4 border-t border-[#19294A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div className="bg-[#35251D] py-4 border-t border-[#76513B]/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#D9AD7A]">
           <span>© {new Date().getFullYear()} AAYKE (ಆಯ್ಕೆ) — Your Choice. Made Smarter.</span>
           <span>Discover better. Choose smarter. Shop together.</span>
         </div>

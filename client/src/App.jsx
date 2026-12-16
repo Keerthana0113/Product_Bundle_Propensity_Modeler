@@ -17,7 +17,7 @@ import ProductsPage from "./pages/ProductsPage";
 
 function ProtectedRoute({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="p-12 text-center text-sm text-[#758198]">Loading session...</div>;
+  if (loading) return <div className="p-12 text-center text-sm text-[#806D5E]">Loading session...</div>;
   if (!user) return <Navigate to="/login" replace />;
   if (adminOnly && user.role !== "admin") return <Navigate to="/" replace />;
   return children;
@@ -28,7 +28,7 @@ function AppShell() {
   const [activeProduct, setActiveProduct] = useState(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FC] text-[#18233B]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8F0] text-[#35251D]">
       <PremiumNavbar onOpenAI={() => setAiOpen(true)} />
       <main className="flex-1">
         <Routes>

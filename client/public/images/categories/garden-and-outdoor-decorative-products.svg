@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFF8F0"/>
+  <ellipse cx="200" cy="336" rx="120" ry="15" fill="#D9AD7A" fill-opacity="0.35"/>
+  <!-- Terracotta planter -->
+  <path d="M105 206H225L210 318C209 324 203 328 196 328H134C127 328 121 324 120 318L105 206Z" fill="#C7652B"/>
+  <rect x="96" y="186" width="138" height="24" rx="8" fill="#A9471D"/>
+  <!-- Botanical leaves -->
+  <path d="M165 186C165 148 138 118 116 112C122 142 140 166 165 186Z" fill="#4A6B47"/>
+  <path d="M165 186C165 140 165 102 165 86C182 114 184 150 165 186Z" fill="#5D8259"/>
+  <path d="M165 186C174 148 202 122 222 118C212 148 190 172 165 186Z" fill="#4A6B47"/>
+  <!-- Copper watering can -->
+  <rect x="242" y="232" width="78" height="84" rx="14" fill="#76513B"/>
+  <path d="M242 262L214 234" stroke="#E58A45" stroke-width="10" stroke-linecap="round"/>
+  <path d="M320 244C344 244 348 296 320 296" stroke="#4A2D22" stroke-width="8" stroke-linecap="round"/>
+</svg>

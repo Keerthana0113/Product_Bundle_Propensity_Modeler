@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 from fastapi import FastAPI
@@ -14,14 +15,18 @@ from app.routes.ml_routes import router as ml_router
 
 
 app = FastAPI(
-    title="Product Bundle Propensity Modeler - ML & RAG Service",
+    title="AAYKE - Product Bundle Propensity Modeler ML & RAG Service",
     version="1.0.0",
 )
 
+raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
+origins = [o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip()] or ["*"]
+is_wildcard = origins == ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=origins,
+    allow_credentials=not is_wildcard,
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -3,18 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --color-navy-primary: #101B36;
-  --color-navy-deep: #0A1226;
-  --color-navy-secondary: #19294A;
-  --color-accent-violet: #7665E8;
-  --color-electric-blue: #4B83F5;
-  --color-saffron: #F2A93B;
-  --color-bg: #F5F7FC;
+  --color-orange-primary: #C7652B;
+  --color-orange-deep: #A9471D;
+  --color-orange-warm: #E58A45;
+  --color-brown-dark: #4A2D22;
+  --color-brown-medium: #76513B;
+  --color-caramel: #D9AD7A;
+  --color-cream: #FFF8F0;
+  --color-beige: #F3E6D6;
   --color-surface: #FFFFFF;
-  --color-text-main: #18233B;
-  --color-text-secondary: #758198;
-  --color-success: #16A36A;
-  --color-border: #E5EAF3;
+  --color-text-main: #35251D;
+  --color-text-secondary: #806D5E;
+  --color-border: #EAD8C4;
+  --color-success: #2E7D4F;
 }
 
 @layer base {
@@ -22,7 +23,7 @@
   body {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     color: var(--color-text-main);
-    background-color: var(--color-bg);
+    background-color: var(--color-cream);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -31,13 +32,14 @@
   h3,
   h4 {
     font-family: "Manrope", "Inter", system-ui, sans-serif;
+    color: var(--color-brown-dark);
   }
 }
 
 .card-shadow {
-  box-shadow: 0 1px 2px rgba(16, 27, 54, 0.04), 0 6px 20px rgba(16, 27, 54, 0.045);
+  box-shadow: 0 2px 6px rgba(74, 45, 34, 0.05), 0 10px 24px rgba(74, 45, 34, 0.04);
 }
 
 .card-shadow-hover {
-  box-shadow: 0 4px 12px rgba(16, 27, 54, 0.06), 0 14px 30px rgba(16, 27, 54, 0.08);
+  box-shadow: 0 6px 14px rgba(74, 45, 34, 0.08), 0 16px 32px rgba(199, 101, 43, 0.1);
 }

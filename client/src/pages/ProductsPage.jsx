@@ -88,16 +88,16 @@ export default function ProductsPage() {
   };
 
   const FilterPanel = (
-    <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow space-y-6">
+    <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow space-y-6">
       <div className="flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#101B36]">
-          <Filter className="w-4 h-4 text-[#7665E8]" /> Filter Catalog
+        <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#4A2D22]">
+          <Filter className="w-4 h-4 text-[#C7652B]" /> Filter Catalogue
         </div>
         {(search || category !== "All" || minPrice || maxPrice || withBundlesOnly || availableOnly) && (
           <button
             type="button"
             onClick={() => setSearchParams({})}
-            className="text-xs font-semibold text-rose-600 hover:underline"
+            className="text-xs font-semibold text-[#A9471D] hover:underline"
           >
             Reset
           </button>
@@ -106,13 +106,13 @@ export default function ProductsPage() {
 
       {/* Category Filter */}
       <div className="space-y-2">
-        <div className="text-xs font-bold text-[#18233B]">Category</div>
+        <div className="text-xs font-bold text-[#35251D]">Category</div>
         <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
           <button
             type="button"
             onClick={() => updateParam("category", "All")}
             className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              category === "All" ? "bg-[#101B36] text-white" : "text-[#758198] hover:bg-[#F5F7FC] hover:text-[#18233B]"
+              category === "All" ? "bg-[#C7652B] text-white" : "text-[#806D5E] hover:bg-[#FFF8F0] hover:text-[#4A2D22]"
             }`}
           >
             All Categories
@@ -123,7 +123,7 @@ export default function ProductsPage() {
               type="button"
               onClick={() => updateParam("category", c.name)}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                category === c.name ? "bg-[#101B36] text-white" : "text-[#758198] hover:bg-[#F5F7FC] hover:text-[#18233B]"
+                category === c.name ? "bg-[#C7652B] text-white" : "text-[#806D5E] hover:bg-[#FFF8F0] hover:text-[#4A2D22]"
               }`}
             >
               <span className="truncate pr-2">{c.name}</span>
@@ -134,8 +134,8 @@ export default function ProductsPage() {
       </div>
 
       {/* Price Range */}
-      <form onSubmit={applyPriceRange} className="space-y-2.5 border-t border-[#E5EAF3] pt-4">
-        <div className="text-xs font-bold text-[#18233B]">Price Range (£)</div>
+      <form onSubmit={applyPriceRange} className="space-y-2.5 border-t border-[#EAD8C4] pt-4">
+        <div className="text-xs font-bold text-[#35251D]">Price Range (£)</div>
         <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
@@ -144,7 +144,7 @@ export default function ProductsPage() {
             placeholder="Min"
             value={priceMinInput}
             onChange={(e) => setPriceMinInput(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
+            className="px-3 py-2 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-xs"
           />
           <input
             type="number"
@@ -153,37 +153,37 @@ export default function ProductsPage() {
             placeholder="Max"
             value={priceMaxInput}
             onChange={(e) => setPriceMaxInput(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs"
+            className="px-3 py-2 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-xs"
           />
         </div>
         <button
           type="submit"
-          className="w-full py-2 rounded-xl bg-[#F5F7FC] hover:bg-[#E5EAF3] text-xs font-bold text-[#101B36] transition-colors"
+          className="w-full py-2 rounded-xl bg-[#F3E6D6] hover:bg-[#E8D0B5] text-xs font-bold text-[#4A2D22] transition-colors"
         >
           Apply Price Filter
         </button>
       </form>
 
       {/* AI Bundles & Availability */}
-      <div className="space-y-2.5 border-t border-[#E5EAF3] pt-4">
+      <div className="space-y-2.5 border-t border-[#EAD8C4] pt-4">
         <label className="flex items-center justify-between gap-2 cursor-pointer">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18233B]">
-            <Sparkles className="w-3.5 h-3.5 text-[#F2A93B]" /> AAYKE Smart Picks Only
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#35251D]">
+            <Sparkles className="w-3.5 h-3.5 text-[#C7652B]" /> AAYKE Smart Picks Only
           </span>
           <input
             type="checkbox"
             checked={withBundlesOnly}
             onChange={() => updateParam("withBundlesOnly", !withBundlesOnly)}
-            className="accent-[#7665E8] w-4 h-4"
+            className="accent-[#C7652B] w-4 h-4"
           />
         </label>
         <label className="flex items-center justify-between gap-2 cursor-pointer">
-          <span className="text-xs font-semibold text-[#18233B]">In Stock Only</span>
+          <span className="text-xs font-semibold text-[#35251D]">In Stock Only</span>
           <input
             type="checkbox"
             checked={availableOnly}
             onChange={() => updateParam("availableOnly", !availableOnly)}
-            className="accent-[#7665E8] w-4 h-4"
+            className="accent-[#C7652B] w-4 h-4"
           />
         </label>
       </div>
@@ -193,10 +193,10 @@ export default function ProductsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header + Search + Sort */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF3] p-5 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#EAD8C4] p-5 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#101B36]">Product Catalogue</h1>
-          <p className="text-xs text-[#758198] mt-0.5">
+          <h1 className="text-2xl font-extrabold text-[#4A2D22]">Product Catalogue</h1>
+          <p className="text-xs text-[#806D5E] mt-0.5">
             {pagination.total.toLocaleString()} standardized products from verified retail data
           </p>
         </div>
@@ -210,18 +210,18 @@ export default function ProductsPage() {
             className="flex gap-2 flex-1 sm:w-72"
           >
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#758198] absolute left-3 top-2.5" />
+              <Search className="w-4 h-4 text-[#806D5E] absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search name or SKU..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-sm focus:bg-white focus:outline-none focus:border-[#7665E8]"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-sm focus:bg-white focus:outline-none focus:border-[#C7652B]"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#101B36] text-white text-xs font-semibold hover:bg-[#19294A]"
+              className="px-4 py-2 rounded-xl bg-[#C7652B] text-white text-xs font-semibold hover:bg-[#A9471D]"
             >
               Search
             </button>
@@ -231,7 +231,7 @@ export default function ProductsPage() {
             value={sort}
             onChange={(e) => updateParam("sort", e.target.value)}
             aria-label="Sort products"
-            className="px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs font-semibold text-[#18233B]"
+            className="px-3 py-2 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-xs font-semibold text-[#35251D]"
           >
             <option value="popular">Sort: Most Popular</option>
             <option value="revenue">Sort: Highest Revenue</option>
@@ -242,17 +242,15 @@ export default function ProductsPage() {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5EAF3] bg-[#F5F7FC] text-xs font-bold text-[#101B36]"
+            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EAD8C4] bg-[#FFF8F0] text-xs font-bold text-[#4A2D22]"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" /> Filters
           </button>
         </div>
       </div>
 
-      {/* Mobile Collapsible Filter Bar */}
       {mobileFiltersOpen && <div className="lg:hidden">{FilterPanel}</div>}
 
-      {/* Desktop Sidebar + Grid */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         <aside className="hidden lg:block lg:col-span-3 sticky top-20">{FilterPanel}</aside>
 
@@ -265,18 +263,18 @@ export default function ProductsPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => updateParam("page", page - 1)}
-                className="px-4 py-2 rounded-xl border border-[#E5EAF3] bg-white text-xs font-bold text-[#101B36] disabled:opacity-40 hover:border-[#7665E8]"
+                className="px-4 py-2 rounded-xl border border-[#EAD8C4] bg-white text-xs font-bold text-[#4A2D22] disabled:opacity-40 hover:border-[#C7652B]"
               >
                 Previous
               </button>
-              <span className="text-xs font-semibold text-[#758198] px-3">
+              <span className="text-xs font-semibold text-[#806D5E] px-3">
                 Page {pagination.page} of {pagination.pages}
               </span>
               <button
                 type="button"
                 disabled={page >= pagination.pages}
                 onClick={() => updateParam("page", page + 1)}
-                className="px-4 py-2 rounded-xl border border-[#E5EAF3] bg-white text-xs font-bold text-[#101B36] disabled:opacity-40 hover:border-[#7665E8]"
+                className="px-4 py-2 rounded-xl border border-[#EAD8C4] bg-white text-xs font-bold text-[#4A2D22] disabled:opacity-40 hover:border-[#C7652B]"
               >
                 Next
               </button>

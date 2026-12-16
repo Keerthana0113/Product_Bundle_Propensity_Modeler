@@ -27,16 +27,30 @@ function generateProductDescription(item) {
   return `${item.description} — curated ${cat.toLowerCase()} item from our verified retail catalog. Frequently purchased across ${item.transaction_count?.toLocaleString() || "multiple"} customer orders.`;
 }
 
-export async function syncCatalogAndMLToMongo(userId = null) {
+async function loadCatalogItems() {
+  try {
+    const res = await mlClient.get("/catalog?limit=5000");
+    if (Array.isArray(res.data?.products) && res.data.products.length > 0) {
+      return res.data.products;
+    }
+  } catch {
+    // Fallback to local filesystem when running monorepo locally
+  }
   const catalogPath = path.join(ML_DIR, "data", "processed", "product_catalog.json");
-  if (!fs.existsSync(catalogPath)) {
-    console.log("Product catalog JSON not found yet; skipping catalog sync.");
+  if (fs.existsSync(catalogPath)) {
+    return JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+  }
+  return [];
+}
+
+export async function syncCatalogAndMLToMongo(userId = null) {
+  const catalog = await loadCatalogItems();
+  if (!catalog || catalog.length === 0) {
+    console.log("Product catalog not available from ML service or disk; skipping catalog sync.");
     return { syncedProducts: 0, syncedRules: 0 };
   }
 
-  const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
-
-  // Collect all stock codes referenced in association rules so every recommendation links cleanly to a MongoDB Product
+  // Collect all stock codes referenced in association rules so every recommendation links to a MongoDB Product
   const ruleCodes = new Set();
   let rulesData = [];
   try {
@@ -46,9 +60,7 @@ export async function syncCatalogAndMLToMongo(userId = null) {
     const rulesCsvPath = path.join(ML_DIR, "reports", "association_rules.csv");
     if (fs.existsSync(rulesCsvPath)) {
       const lines = fs.readFileSync(rulesCsvPath, "utf-8").split(/\r?\n/).filter(Boolean);
-      const headers = lines[0]?.split(",") || [];
       for (let i = 1; i < lines.length; i++) {
-        // Basic fallback parse only if ML service is offline during boot
         const cols = lines[i].split(",");
         if (cols.length >= 3) {
           cols[1].split("|").forEach((c) => ruleCodes.add(c.trim()));
@@ -130,9 +142,9 @@ export async function syncCatalogAndMLToMongo(userId = null) {
     await Product.bulkWrite(bulkOps);
   }
 
-  // Sync Association Rules + Predictions into MongoDB
+  // Sync Association Rules + Predictions into MongoDB (idempotent upsert via bulkWrite)
   let syncedRules = 0;
-  let predMap = new Map();
+  const predMap = new Map();
   try {
     const predRes = await mlClient.get("/ml/predictions?limit=2000");
     (predRes.data?.predictions || []).forEach((p) => {
@@ -146,92 +158,140 @@ export async function syncCatalogAndMLToMongo(userId = null) {
   }
 
   if (rulesData.length > 0) {
-    await AssociationRule.deleteMany({});
-    const ruleDocs = rulesData.map((r) => {
+    const ruleBulkOps = rulesData.map((r) => {
       const pred = predMap.get(r.rule_id) || {};
       return {
-        ruleId: r.rule_id,
-        antecedentCodes: String(r.antecedent_codes || "").split("|").map((s) => s.trim()).filter(Boolean),
-        consequentCodes: String(r.consequent_codes || "").split("|").map((s) => s.trim()).filter(Boolean),
-        antecedentNames: r.antecedent_names,
-        consequentNames: r.consequent_names,
-        support: Number(r.support),
-        confidence: Number(r.confidence),
-        lift: Number(r.lift),
-        leverage: Number(r.leverage || 0),
-        conviction: Number(r.conviction || 1),
-        ruleStrengthScore: Number(r.rule_strength_score || 0),
-        estimatedCoOccurrences: Number(r.estimated_co_occurrences || 0),
-        predictedBundleRevenue: pred.predictedBundleRevenue || 0,
-        combinedBundleScore: pred.combinedBundleScore || Number(r.rule_strength_score || 0),
+        updateOne: {
+          filter: { ruleId: r.rule_id },
+          update: {
+            $set: {
+              ruleId: r.rule_id,
+              antecedentCodes: String(r.antecedent_codes || "").split("|").map((s) => s.trim()).filter(Boolean),
+              consequentCodes: String(r.consequent_codes || "").split("|").map((s) => s.trim()).filter(Boolean),
+              antecedentNames: r.antecedent_names,
+              consequentNames: r.consequent_names,
+              support: Number(r.support),
+              confidence: Number(r.confidence),
+              lift: Number(r.lift),
+              leverage: Number(r.leverage || 0),
+              conviction: Number(r.conviction || 1),
+              ruleStrengthScore: Number(r.rule_strength_score || 0),
+              estimatedCoOccurrences: Number(r.estimated_co_occurrences || 0),
+              predictedBundleRevenue: pred.predictedBundleRevenue || 0,
+              combinedBundleScore: pred.combinedBundleScore || Number(r.rule_strength_score || 0),
+            },
+          },
+          upsert: true,
+        },
       };
     });
-    await AssociationRule.insertMany(ruleDocs);
-    syncedRules = ruleDocs.length;
+    await AssociationRule.bulkWrite(ruleBulkOps);
+    syncedRules = ruleBulkOps.length;
   }
 
-  // Sync Dataset & ModelTraining metadata records
-  const metaPath = path.join(ML_DIR, "data", "raw", "dataset_metadata.json");
-  const prepPath = path.join(ML_DIR, "data", "processed", "preprocessing_report.json");
-  const edaPath = path.join(ML_DIR, "data", "exploration", "eda_report.json");
-  if (metaPath && fs.existsSync(metaPath) && fs.existsSync(prepPath)) {
-    const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
-    const prep = JSON.parse(fs.readFileSync(prepPath, "utf-8"));
-    const eda = fs.existsSync(edaPath) ? JSON.parse(fs.readFileSync(edaPath, "utf-8")) : {};
-    const existingDs = await Dataset.findOne({ fileName: meta.file_name });
-    if (!existingDs) {
-      await Dataset.create({
-        fileName: meta.file_name,
-        fileFormat: meta.file_format || "xlsx",
-        rawRows: prep.raw_rows || meta.row_count,
-        cleanedRows: prep.cleaned_rows || 0,
-        columnCount: meta.column_count || 8,
-        uniqueProducts: prep.cleaned_summary?.unique_products || 0,
-        uniqueTransactions: prep.cleaned_summary?.unique_transactions || 0,
-        uniqueCustomers: prep.cleaned_summary?.unique_customers_excluding_guest || 0,
-        columnMapping: meta.column_mapping || {},
-        edaSummary: { shape: eda.shape, entities: eda.entities },
-        preprocessingSummary: prep.cleaned_summary || {},
-        uploadedBy: userId,
-      });
+  // Sync Dataset metadata (HTTP-first via mlClient, disk fallback)
+  try {
+    let meta = null;
+    let prep = null;
+    let eda = {};
+    try {
+      const [sumRes, edaRes] = await Promise.all([
+        mlClient.get("/dataset/summary"),
+        mlClient.get("/dataset/eda"),
+      ]);
+      meta = sumRes.data?.metadata;
+      prep = sumRes.data?.preprocessing;
+      eda = edaRes.data || {};
+    } catch {
+      const metaPath = path.join(ML_DIR, "data", "raw", "dataset_metadata.json");
+      const prepPath = path.join(ML_DIR, "data", "processed", "preprocessing_report.json");
+      const edaPath = path.join(ML_DIR, "data", "exploration", "eda_report.json");
+      if (fs.existsSync(metaPath) && fs.existsSync(prepPath)) {
+        meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
+        prep = JSON.parse(fs.readFileSync(prepPath, "utf-8"));
+        eda = fs.existsSync(edaPath) ? JSON.parse(fs.readFileSync(edaPath, "utf-8")) : {};
+      }
     }
+    if (meta && prep) {
+      const existingDs = await Dataset.findOne({ fileName: meta.file_name });
+      if (!existingDs) {
+        await Dataset.create({
+          fileName: meta.file_name,
+          fileFormat: meta.file_format || "xlsx",
+          rawRows: prep.raw_rows || meta.row_count,
+          cleanedRows: prep.cleaned_rows || 0,
+          columnCount: meta.column_count || 8,
+          uniqueProducts: prep.cleaned_summary?.unique_products || 0,
+          uniqueTransactions: prep.cleaned_summary?.unique_transactions || 0,
+          uniqueCustomers: prep.cleaned_summary?.unique_customers_excluding_guest || 0,
+          columnMapping: meta.column_mapping || {},
+          edaSummary: { shape: eda.shape, entities: eda.entities },
+          preprocessingSummary: prep.cleaned_summary || {},
+          uploadedBy: userId,
+        });
+      }
+    }
+  } catch {
+    // Non-fatal metadata sync
   }
 
-  const evalPath = path.join(ML_DIR, "reports", "evaluation_metrics.json");
-  const fpPath = path.join(ML_DIR, "reports", "fp_growth_report.json");
-  if (fs.existsSync(evalPath)) {
-    const ev = JSON.parse(fs.readFileSync(evalPath, "utf-8"));
-    const fp = fs.existsSync(fpPath) ? JSON.parse(fs.readFileSync(fpPath, "utf-8")) : {};
+  // Sync ModelTraining metadata (HTTP-first via mlClient, disk fallback)
+  try {
     const count = await ModelTraining.countDocuments();
     if (count === 0) {
-      await ModelTraining.create({
-        modelType: ev.model_type || "LinearRegression",
-        targetVariable: ev.target_variable || "expected_bundle_revenue",
-        status: "completed",
-        mae: ev.mae || 0,
-        mse: ev.mse || 0,
-        rmse: ev.rmse || 0,
-        r2Score: ev.r2_score || 0,
-        trainSamples: ev.train_samples || 0,
-        testSamples: ev.test_samples || 0,
-        fpGrowthConfig: {
-          minSupport: fp.min_support || 0.01,
-          minConfidence: fp.min_confidence || 0.25,
-          maxLen: fp.max_len || 4,
-          frequentItemsetsCount: fp.frequent_itemsets_count || 0,
-          associationRulesCount: fp.association_rules_count || 0,
-        },
-        coefficients: ev.coefficients || [],
-        trainedBy: userId,
-      });
+      let ev = null;
+      let fp = {};
+      try {
+        const [mlRes, isRes] = await Promise.all([
+          mlClient.get("/ml/metrics"),
+          mlClient.get("/fp-growth/itemsets?limit=1"),
+        ]);
+        ev = mlRes.data;
+        fp = {
+          min_support: isRes.data?.config?.min_support,
+          min_confidence: isRes.data?.config?.min_confidence,
+          frequent_itemsets_count: isRes.data?.total || 0,
+          association_rules_count: syncedRules,
+        };
+      } catch {
+        const evalPath = path.join(ML_DIR, "reports", "evaluation_metrics.json");
+        const fpPath = path.join(ML_DIR, "reports", "fp_growth_report.json");
+        if (fs.existsSync(evalPath)) {
+          ev = JSON.parse(fs.readFileSync(evalPath, "utf-8"));
+          fp = fs.existsSync(fpPath) ? JSON.parse(fs.readFileSync(fpPath, "utf-8")) : {};
+        }
+      }
+      if (ev) {
+        await ModelTraining.create({
+          modelType: ev.model_type || "LinearRegression",
+          targetVariable: ev.target_variable || "expected_bundle_revenue",
+          status: "completed",
+          mae: ev.mae || 0,
+          mse: ev.mse || 0,
+          rmse: ev.rmse || 0,
+          r2Score: ev.r2_score || 0,
+          trainSamples: ev.train_samples || 0,
+          testSamples: ev.test_samples || 0,
+          fpGrowthConfig: {
+            minSupport: fp.min_support || 0.01,
+            minConfidence: fp.min_confidence || 0.25,
+            maxLen: fp.max_len || 4,
+            frequentItemsetsCount: fp.frequent_itemsets_count || 0,
+            associationRulesCount: fp.association_rules_count || syncedRules,
+          },
+          coefficients: ev.coefficients || [],
+          trainedBy: userId,
+        });
+      }
     }
+  } catch {
+    // Non-fatal training metadata sync
   }
 
   return { syncedProducts: selectedItems.length, syncedRules };
 }
 
 export async function ensureInitialSeed() {
-  // Seed default Admin user
   const existingAdmin = await User.findOne({ email: env.adminEmail.toLowerCase() });
   let adminUser = existingAdmin;
   if (!existingAdmin) {
@@ -251,7 +311,6 @@ export async function ensureInitialSeed() {
     });
   }
 
-  // Seed a demo customer account for convenience (customers can also register freely)
   const demoCustomerEmail = "customer@propensity.ai";
   const existingCustomer = await User.findOne({ email: demoCustomerEmail });
   if (!existingCustomer) {
@@ -271,8 +330,11 @@ export async function ensureInitialSeed() {
     });
   }
 
-  const productCount = await Product.countDocuments();
-  if (productCount === 0) {
+  const [productCount, ruleCount] = await Promise.all([
+    Product.countDocuments(),
+    AssociationRule.countDocuments(),
+  ]);
+  if (productCount === 0 || ruleCount === 0) {
     await syncCatalogAndMLToMongo(adminUser?._id || null);
   }
 }

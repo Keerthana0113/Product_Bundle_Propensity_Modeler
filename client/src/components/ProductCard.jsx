@@ -30,47 +30,47 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-[#E5EAF3] card-shadow hover:card-shadow-hover hover:border-[#7665E8]/40 transition-all duration-200 flex flex-col overflow-hidden">
+    <div className="group bg-white rounded-2xl border border-[#EAD8C4] card-shadow hover:card-shadow-hover hover:-translate-y-0.5 hover:border-[#C7652B]/70 transition-all duration-200 flex flex-col overflow-hidden">
       <Link to={`/products/${product._id}`} className="block p-3 pb-0 relative">
         <ProductImage
           product={product}
-          className="h-48 w-full"
-          imgClassName="object-contain p-3 group-hover:scale-[1.03] transition-transform duration-300"
+          className="h-52 w-full"
+          imgClassName="object-cover group-hover:scale-105 transition-transform duration-300"
         />
         {product.isFeatured && (
-          <span className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 bg-[#101B36] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
-            <Sparkles className="w-3 h-3 text-[#7665E8]" /> Featured
+          <span className="absolute top-5 left-5 z-20 inline-flex items-center gap-1 bg-[#4A2D22]/90 text-[#FFF8F0] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+            <Sparkles className="w-3 h-3 text-[#E58A45]" /> AAYKE Pick
           </span>
         )}
       </Link>
 
-      <div className="p-4 flex-1 flex flex-col">
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#7665E8] mb-1 truncate">
+      <div className="p-4 flex-1 flex flex-col bg-white">
+        <div className="text-[11px] font-bold uppercase tracking-wide text-[#C7652B] mb-1 truncate">
           {product.categoryName}
         </div>
         <Link
           to={`/products/${product._id}`}
-          className="text-sm font-bold text-[#18233B] line-clamp-2 group-hover:text-[#7665E8] transition-colors min-h-[2.5rem]"
+          className="text-sm font-bold text-[#35251D] line-clamp-2 group-hover:text-[#A9471D] transition-colors min-h-[2.5rem]"
         >
           {product.name}
         </Link>
 
-        <div className="mt-2 flex items-center justify-between text-xs text-[#758198]">
+        <div className="mt-2 flex items-center justify-between text-xs text-[#806D5E]">
           <span>SKU {product.stockCode}</span>
           {product.transactionCount > 0 && (
             <span>{product.transactionCount.toLocaleString()} orders</span>
           )}
         </div>
 
-        <div className="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-[#E5EAF3]">
-          <span className="text-lg font-extrabold text-[#101B36]">
+        <div className="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-[#F3E6D6]">
+          <span className="text-lg font-extrabold text-[#4A2D22]">
             £{Number(product.price).toFixed(2)}
           </span>
           <div className="flex items-center gap-1.5">
             <Link
               to={`/products/${product._id}`}
-              className="p-2 rounded-xl border border-[#E5EAF3] text-[#758198] hover:text-[#101B36] hover:border-[#101B36] transition-colors"
-              title="View details & AI bundles"
+              className="p-2 rounded-xl border border-[#EAD8C4] text-[#76513B] hover:text-[#4A2D22] hover:bg-[#FFF8F0] hover:border-[#C7652B] transition-colors"
+              title="View details & smart bundles"
               aria-label={`View details for ${product.name}`}
             >
               <ArrowUpRight className="w-4 h-4" />
@@ -79,10 +79,10 @@ export default function ProductCard({ product }) {
               type="button"
               onClick={handleQuickAdd}
               disabled={adding || !product.isAvailable}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 ${
                 added
-                  ? "bg-[#16A36A] text-white"
-                  : "bg-[#101B36] text-white hover:bg-[#7665E8]"
+                  ? "bg-[#2E7D4F] text-white"
+                  : "bg-[#C7652B] text-white hover:bg-[#A9471D]"
               }`}
             >
               <ShoppingCart className="w-3.5 h-3.5" />

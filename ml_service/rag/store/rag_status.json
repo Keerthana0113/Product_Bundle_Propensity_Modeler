@@ -1,0 +1,14 @@
+{
+  "indexed": true,
+  "vector_store": "FAISS (IndexFlatIP cosine similarity)",
+  "embedding_model": "TF-IDF + TruncatedSVD (128-dim dense normalized)",
+  "total_documents": 2689,
+  "embedding_dimension": 128,
+  "document_breakdown": {
+    "eda_summary": 1,
+    "preprocessing_summary": 1,
+    "ml_evaluation": 1,
+    "product": 1500,
+    "association_rule": 1186
+  }
+}

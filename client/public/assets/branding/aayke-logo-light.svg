@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" fill="none">
   <defs>
-    <linearGradient id="bagFrontD" x1="16" y1="20" x2="84" y2="88" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4B83F5"/>
-      <stop offset="100%" stop-color="#19294A"/>
+    <linearGradient id="bagFrontWarm" x1="16" y1="20" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E58A45"/>
+      <stop offset="100%" stop-color="#A9471D"/>
     </linearGradient>
-    <linearGradient id="bagSideD" x1="6" y1="26" x2="26" y2="86" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7665E8"/>
-      <stop offset="100%" stop-color="#4F3CC9"/>
+    <linearGradient id="bagSideWarm" x1="6" y1="26" x2="26" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9AD7A"/>
+      <stop offset="100%" stop-color="#76513B"/>
     </linearGradient>
   </defs>
-  <!-- Saffron sparks -->
-  <path d="M79 18L85 8C87 5 91 7 89 11L82 20C80 22 78 20 79 18Z" fill="#F2A93B"/>
-  <path d="M85 25L95 20C98 18 100 22 96 24L87 28C84 29 83 26 85 25Z" fill="#F2A93B"/>
+  <!-- Warm sparks -->
+  <path d="M79 18L85 8C87 5 91 7 89 11L82 20C80 22 78 20 79 18Z" fill="#E58A45"/>
+  <path d="M85 25L95 20C98 18 100 22 96 24L87 28C84 29 83 26 85 25Z" fill="#D9AD7A"/>
   <!-- Bag icon -->
-  <path d="M35 31C35 16 60 16 60 31" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
-  <path d="M21 31L11 76C10 81 14 85 20 85H27L31 31H21Z" fill="url(#bagSideD)"/>
-  <path d="M24 31H73L83 76C84 81 80 85 74 85H23C18 85 15 81 16 76L24 31Z" fill="url(#bagFrontD)" stroke="#4B83F5" stroke-opacity="0.35"/>
-  <path d="M45 41L31 74H39L42 66H56L59 74H67L53 41H45ZM45 59L49 49L53 59H45Z" fill="#FFFFFF"/>
-  <path d="M32 69C42 60 55 53 67 46C63 55 50 64 35 72C33 73 30 71 32 69Z" fill="#F2A93B"/>
+  <path d="M35 31C35 16 60 16 60 31" stroke="#FFF8F0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M21 31L11 76C10 81 14 85 20 85H27L31 31H21Z" fill="url(#bagSideWarm)"/>
+  <path d="M24 31H73L83 76C84 81 80 85 74 85H23C18 85 15 81 16 76L24 31Z" fill="url(#bagFrontWarm)" stroke="#FFF8F0" stroke-opacity="0.25"/>
+  <path d="M45 41L31 74H39L42 66H56L59 74H67L53 41H45ZM45 59L49 49L53 59H45Z" fill="#FFF8F0"/>
+  <path d="M32 69C42 60 55 53 67 46C63 55 50 64 35 72C33 73 30 71 32 69Z" fill="#F3E6D6"/>
 
-  <!-- Wordmark AAYKE (light) -->
-  <text x="108" y="54" font-family="Manrope, Inter, system-ui, sans-serif" font-weight="800" font-size="42" letter-spacing="2" fill="#FFFFFF">AAYKE</text>
-  <circle cx="313" cy="63" r="4.5" fill="#7665E8"/>
-  <circle cx="332" cy="63" r="4.5" fill="#7665E8"/>
-  <line x1="108" y1="74" x2="188" y2="74" stroke="#7665E8" stroke-width="2" stroke-linecap="round"/>
-  <text x="224" y="79" text-anchor="middle" font-family="Noto Sans Kannada, Inter, sans-serif" font-weight="700" font-size="16" fill="#F8FAFC">ಆಯ್ಕೆ</text>
-  <line x1="260" y1="74" x2="342" y2="74" stroke="#7665E8" stroke-width="2" stroke-linecap="round"/>
-  <text x="108" y="99" font-family="Inter, Manrope, system-ui, sans-serif" font-weight="600" font-size="14" fill="#E2E8F0">Your Choice. <tspan fill="#F2A93B">Made Smarter.</tspan></text>
+  <!-- Wordmark AAYKE -->
+  <text x="108" y="54" font-family="Manrope, Inter, system-ui, sans-serif" font-weight="800" font-size="42" letter-spacing="2" fill="#FFF8F0">AAYKE</text>
+  <circle cx="313" cy="63" r="4.5" fill="#E58A45"/>
+  <circle cx="332" cy="63" r="4.5" fill="#E58A45"/>
+  <line x1="108" y1="74" x2="188" y2="74" stroke="#D9AD7A" stroke-width="2" stroke-linecap="round"/>
+  <text x="224" y="79" text-anchor="middle" font-family="Noto Sans Kannada, Inter, sans-serif" font-weight="700" font-size="16" fill="#FFF8F0">ಆಯ್ಕೆ</text>
+  <line x1="260" y1="74" x2="342" y2="74" stroke="#D9AD7A" stroke-width="2" stroke-linecap="round"/>
+  <text x="108" y="99" font-family="Inter, Manrope, system-ui, sans-serif" font-weight="600" font-size="14" fill="#F3E6D6">Your Choice. <tspan fill="#E58A45">Made Smarter.</tspan></text>
 </svg>

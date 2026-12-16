@@ -99,13 +99,16 @@ npm install
 ```
 
 ## 18. Environment Configuration
-Copy `.env.example` to `.env` in the project root and verify:
-- `MONGODB_URI=mongodb://127.0.0.1:27017/bundle_propensity_db`
-- `JWT_SECRET=...`
-- `ML_SERVICE_URL=http://127.0.0.1:8000`
-- Optional `OPENAI_API_KEY` or `GEMINI_API_KEY`
+Copy `.env.example` to `.env` in the project root (and `client/.env.example` to `client/.env` for standalone frontend builds) and configure:
+- `MONGODB_URI` (local MongoDB or MongoDB Atlas `mongodb+srv://...`)
+- `JWT_SECRET` (strong random secret in production)
+- `ML_SERVICE_URL` (`http://127.0.0.1:8000` locally, Render ML service URL in production)
+- `CLIENT_URL` / `CORS_ORIGINS` (Vercel production domain in production)
+- `VITE_API_URL` (Render Node.js backend URL in Vercel)
+- Optional `LLM_PROVIDER`, `OPENAI_API_KEY`, `GEMINI_API_KEY`
 
-## 19. Execution Instructions
+## 19. Execution & Cloud Deployment
+### Local Execution
 Start MongoDB (`mongod` on port 27017), then launch the three services in separate terminals:
 ```powershell
 # Terminal 1: Python FastAPI ML Service
@@ -121,6 +124,9 @@ npm start
 cd client
 npm run dev
 ```
+
+### Cloud Deployment (Vercel + Render + MongoDB Atlas)
+See [docs/deployment_guide.md](docs/deployment_guide.md) and [docs/deployment_audit.md](docs/deployment_audit.md) for the complete step-by-step cloud setup, environment variables, and health-check endpoints.
 
 ## 20. Screenshots & Generated Visual Reports
 Generated analytical plots are viewable in the Admin Dashboard under **Dataset & EDA** and **ML Regression**, and saved on disk at:

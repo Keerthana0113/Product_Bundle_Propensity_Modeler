@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFF8F0"/>
+  <ellipse cx="200" cy="340" rx="115" ry="14" fill="#D9AD7A" fill-opacity="0.35"/>
+  <!-- Velvet jewellery stand -->
+  <path d="M135 280L155 128C157 114 169 104 183 104H217C231 104 243 114 245 128L265 280C266 290 258 298 248 298H152C142 298 134 290 135 280Z" fill="#4A2D22"/>
+  <rect x="122" y="294" width="156" height="20" rx="10" fill="#76513B"/>
+  <!-- Gold necklace -->
+  <path d="M158 138C158 192 242 192 242 138" stroke="#E58A45" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="184" r="13" fill="#C7652B" stroke="#FFF8F0" stroke-width="3"/>
+  <!-- Bracelet & Ring -->
+  <ellipse cx="144" cy="318" rx="34" ry="12" stroke="#C7652B" stroke-width="6" fill="#F3E6D6"/>
+  <circle cx="256" cy="316" r="14" stroke="#E58A45" stroke-width="5" fill="none"/>
+  <polygon points="256,294 264,302 256,310 248,302" fill="#C7652B"/>
+</svg>

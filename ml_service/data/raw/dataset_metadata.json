@@ -1,8 +1,8 @@
 {
   "source_file": "C:\\Users\\mohan\\OneDrive\\Desktop\\5thsem_project\\ml_service\\data\\raw\\online_retail_II.xlsx",
   "file_name": "online_retail_II.xlsx",
-  "file_size_bytes": 45642719,
-  "file_mtime": 1797182023.9033976,
+  "file_size_bytes": 45622278,
+  "file_mtime": 1797432978.7659957,
   "file_format": "xlsx",
   "sheets": [
     {
@@ -49,5 +49,5 @@
     "Customer ID": "float64",
     "Country": "str"
   },
-  "ingested_at": "2026-12-13T17:15:31.081505+00:00"
+  "ingested_at": "2026-12-16T14:59:24.853798+00:00"
 }

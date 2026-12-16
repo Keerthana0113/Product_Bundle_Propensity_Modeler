@@ -1,5 +1,7 @@
+import axios from "axios";
 import cors from "cors";
 import express from "express";
+import mongoose from "mongoose";
 import morgan from "morgan";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -17,21 +19,59 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set("trust proxy", 1);
+
+const devOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
+const allowedOrigins = new Set(
+  env.nodeEnv === "production"
+    ? env.corsOrigins.filter((o) => o !== "*")
+    : [...env.corsOrigins, ...devOrigins]
+);
 
 app.use(
   cors({
-    origin: [env.clientUrl, "http://localhost:5173", "http://127.0.0.1:5173"],
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, "");
+      if (allowedOrigins.has(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS origin not allowed: ${origin}`));
+    },
     credentials: true,
   })
 );
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
-app.use(morgan("dev"));
+app.use(morgan(env.nodeEnv === "production" ? "combined" : "dev"));
 
 app.use("/uploads", express.static(path.resolve(__dirname, "../uploads")));
 
+// Proxy ML service static EDA & regression plots so frontend only needs VITE_API_URL
+app.get("/ml-static/*", async (req, res) => {
+  try {
+    const targetUrl = `${env.mlServiceUrl}${req.originalUrl}`;
+    const response = await axios.get(targetUrl, {
+      responseType: "stream",
+      timeout: 30000,
+    });
+    if (response.headers["content-type"]) {
+      res.setHeader("Content-Type", response.headers["content-type"]);
+    }
+    response.data.pipe(res);
+  } catch (err) {
+    res.status(err.response?.status || 502).json({ message: "Unable to load ML static asset." });
+  }
+});
+
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", service: "Product Bundle Propensity Modeler API" });
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? "ok" : "degraded",
+    service: "AAYKE Product Bundle Propensity Modeler API",
+    database: dbReady ? "connected" : "disconnected",
+    environment: env.nodeEnv,
+  });
 });
 
 app.use("/api/auth", authRoutes);
@@ -49,8 +89,8 @@ app.use((err, _req, res, _next) => {
 async function start() {
   await connectDB();
   await ensureInitialSeed();
-  app.listen(env.port, () => {
-    console.log(`Express API running on http://127.0.0.1:${env.port}`);
+  app.listen(env.port, "0.0.0.0", () => {
+    console.log(`Express API listening on 0.0.0.0:${env.port} (${env.nodeEnv})`);
   });
 }
 

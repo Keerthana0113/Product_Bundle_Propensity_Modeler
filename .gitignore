@@ -1,16 +1,26 @@
+# Dependencies & Environments
 node_modules/
 .venv/
 venv/
-client/dist/
 __pycache__/
 *.pyc
+*.pyo
+
+# Build & Logs
+client/dist/
+*.log
+
+# Environment & Secrets (NEVER commit)
 .env
+.env.*
+!.env.example
+!client/.env.example
+
+# User Runtime Uploads
 server/uploads/
+
+# Oversized Raw / Redundant CSV Datasets (>40 MB; runtime uses cleaned_transactions.parquet)
 ml_service/data/raw/*.xlsx
+ml_service/data/raw/*.xls
 ml_service/data/raw/*.parquet
-ml_service/data/processed/*.parquet
-ml_service/data/processed/*.csv
-ml_service/models/saved/*.joblib
-ml_service/rag/store/*.bin
-ml_service/rag/store/*.joblib
-ml_service/rag/store/*.json
+ml_service/data/processed/cleaned_transactions.csv

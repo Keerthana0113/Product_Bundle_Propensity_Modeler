@@ -27,8 +27,8 @@ export default function ProductImage({
   const handleError = () => {
     if (currentSrc !== fallbackSrc) {
       setCurrentSrc(fallbackSrc);
-    } else if (currentSrc !== "/images/products/general-merchandise.svg") {
-      setCurrentSrc("/images/products/general-merchandise.svg");
+    } else if (currentSrc !== "/images/products/ceramic-kitchen-bowl.jpg") {
+      setCurrentSrc("/images/products/ceramic-kitchen-bowl.jpg");
     } else {
       setLoaded(true);
     }
@@ -36,15 +36,16 @@ export default function ProductImage({
 
   return (
     <div
-      className={`${className} ${rounded} bg-[#F8FAFC] border border-[#E5EAF3] overflow-hidden relative flex items-center justify-center`}
+      className={`${className} ${rounded} bg-[#FFF8F0] border border-[#EAD8C4] overflow-hidden relative flex items-center justify-center`}
     >
       {!loaded && (
-        <div className="absolute inset-0 bg-slate-100/70 animate-pulse pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[#F3E6D6]/60 animate-pulse pointer-events-none" aria-hidden="true" />
       )}
       <img
         ref={imgRef}
         src={currentSrc}
         alt={alt || product?.name || "AAYKE product"}
+        loading="lazy"
         onLoad={() => setLoaded(true)}
         onError={handleError}
         className={`relative z-10 w-full h-full ${imgClassName}`}

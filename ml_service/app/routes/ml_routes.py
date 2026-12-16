@@ -1,20 +1,23 @@
+import io
 import json
 from pathlib import Path
 import shutil
 from typing import Optional
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 import pandas as pd
 
-from algorithms.association_rules import ASSOCIATION_RULES_CSV, load_fp_artifacts
+from algorithms.association_rules import ASSOCIATION_RULES_CSV, FP_ARTIFACTS_PATH, load_fp_artifacts
 from algorithms.fp_growth import FP_REPORT_JSON, FREQUENT_ITEMSETS_CSV, run_fpgrowth_pipeline
 from app.config import (
     CLEANED_CSV,
+    CLEANED_PARQUET,
     DEFAULT_RAW_DATASET,
     EXPLORATION_DIR,
     PREDICTIONS_DIR,
     PROCESSED_DIR,
     PRODUCT_CATALOG_JSON,
+    RAG_DIR,
     RAW_DIR,
     REPORTS_DIR,
 )
@@ -26,11 +29,11 @@ from app.schemas.requests import (
     TrainRegressionRequest,
 )
 from eda.eda_runner import run_eda
-from models.predict import PREDICTIONS_CSV, recommend_bundles_for_product
+from models.predict import PREDICTIONS_CSV, REGRESSION_MODEL_PATH, recommend_bundles_for_product
 from models.train_regression import EVALUATION_METRICS_PATH, train_regression_pipeline
 from preprocessing.cleaner import preprocess_dataset
 from preprocessing.ingestion import get_dataset_metadata, ingest_dataset
-from rag.embeddings import build_rag_index, get_rag_status
+from rag.embeddings import DOCS_PATH, FAISS_INDEX_PATH, build_rag_index, get_rag_status
 from rag.generation import answer_shopping_assistant_query, explain_bundle_recommendation
 from rag.retrieval import retrieve_relevant_context
 
@@ -40,7 +43,18 @@ router = APIRouter()
 
 @router.get("/health")
 def health_check():
-    return {"status": "ok", "service": "Product Bundle Propensity Modeler ML Service"}
+    return {
+        "status": "ok",
+        "service": "AAYKE Product Bundle Propensity Modeler ML Service",
+        "artifacts": {
+            "cleaned_parquet": CLEANED_PARQUET.exists(),
+            "product_catalog": PRODUCT_CATALOG_JSON.exists(),
+            "fp_growth_artifacts": FP_ARTIFACTS_PATH.exists(),
+            "regression_model": REGRESSION_MODEL_PATH.exists(),
+            "faiss_index": FAISS_INDEX_PATH.exists(),
+            "rag_documents": DOCS_PATH.exists(),
+        },
+    }
 
 
 @router.post("/dataset/upload")
@@ -105,9 +119,19 @@ def get_eda_report():
 
 @router.get("/dataset/download-cleaned")
 def download_cleaned_dataset():
-    if not CLEANED_CSV.exists():
-        raise HTTPException(status_code=404, detail="Cleaned CSV not generated yet.")
-    return FileResponse(CLEANED_CSV, media_type="text/csv", filename="cleaned_transactions.csv")
+    if CLEANED_CSV.exists():
+        return FileResponse(CLEANED_CSV, media_type="text/csv", filename="cleaned_transactions.csv")
+    if CLEANED_PARQUET.exists():
+        df = pd.read_parquet(CLEANED_PARQUET)
+        buf = io.StringIO()
+        df.to_csv(buf, index=False)
+        buf.seek(0)
+        return StreamingResponse(
+            iter([buf.getvalue()]),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="cleaned_transactions.csv"'},
+        )
+    raise HTTPException(status_code=404, detail="Cleaned dataset not generated yet.")
 
 
 @router.get("/catalog")
